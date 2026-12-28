@@ -1,17 +1,18 @@
 param([Parameter(Mandatory)][ValidateSet('prepare','train','diagnose','observe','sync','extract04','fit04','physics04','eval04','bridge04','adapt04','trajectory04','isaac04','grasp04','sort04')][string]$Stage,
       [string]$Key=$env:HJEPA_KEY,
-      [string]$Server=$env:HJEPA_SERVER)
+      [string]$Server=$env:HJEPA_SERVER,
+      [switch]$BundleOnly)
 $ErrorActionPreference="Stop"
-. (Join-Path $PSScriptRoot "server-settings.ps1")
+if (-not $BundleOnly) { . (Join-Path $PSScriptRoot "server-settings.ps1") }
 Set-Location -LiteralPath $PSScriptRoot
 $arguments=@("-i",$Key,"-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=15")
 $project="/data/hubo/H-JEPA+INTACT"
 $run=$Stage+"_"+(Get-Date -Format "yyyyMMdd_HHmmss")
 New-Item -ItemType Directory -Path tmp -Force | Out-Null
 $archive="tmp/$run.tar.gz"
-$files=@(Get-ChildItem -File | Where-Object { $_.Extension -in '.py','.sh','.md','.pdf' -or $_.Name -eq 'V04_release.svg' } | Select-Object -ExpandProperty Name)
-tar -czf $archive -- @files
+python -B -m experiments bundle $archive
 if($LASTEXITCODE){throw 'Local archive failed'}
+if ($BundleOnly) { Write-Output (Resolve-Path -LiteralPath $archive).Path; return }
 $hash=(Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant()
 scp @arguments $archive "${Server}:$project/uploads/$run.tar.gz"
 if($LASTEXITCODE){throw 'Upload failed'}
@@ -22,6 +23,9 @@ echo '$hash  uploads/$run.tar.gz' | sha256sum -c -
 mkdir uploads/$run
 tar -xzf uploads/$run.tar.gz -C uploads/$run
 cp uploads/$run/*.py uploads/$run/*.sh src/
+for template in uploads/$run/*.html; do
+  if test -f "`$template"; then cp "`$template" src/; fi
+done
 cp uploads/$run/*.pdf uploads/$run/*.md docs/
 if test -f uploads/$run/V04_release.svg; then cp uploads/$run/V04_release.svg docs/; fi
 sed -i 's/\r$//' src/*.sh

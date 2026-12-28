@@ -53,6 +53,7 @@ class SceneTests(unittest.TestCase):
         # Raw training frames are not distributed with the code. Review sheets
         # have a 384x216 letterboxed front panel. Do not use validation or test here.
         base = Path(__file__).resolve().parent
+        if base.name=="01_foundation": base=base.parents[2]
         roots = (base/"results/artifacts/v01",base.parent/"artifacts/v01")
         root = next((p for p in roots if (p/"review_002.jpg").is_file()),None)
         if root is None:

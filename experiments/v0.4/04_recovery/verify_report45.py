@@ -8,11 +8,15 @@ import re
 
 def main():
     root=Path(__file__).resolve().parent
+    if root.name=='04_recovery': root=root.parents[2]
     if root.name=='src' and (root.parent/'docs').is_dir():
         root=root.parent/'docs'
     md=(root/'V04_recovery.md').read_text(encoding='utf-8')
     links=set(re.findall(r'\]\(([^)]+)\)',md))
     for link in links:
+        if re.fullmatch(r'\w+45\.py', link):
+            assert Path(__file__).with_name(link).is_file(),link
+            continue
         assert (root/link).is_file(),link
     base=root/'results/runs/v045_report'
     tests=set()

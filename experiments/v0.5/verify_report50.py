@@ -7,6 +7,7 @@ from pathlib import Path
 from collections import Counter
 
 here=Path(__file__).resolve().parent
+if here.name=='v0.5': here=here.parents[1]
 server=here.name=='src'
 root=here.parent if server else here
 docs=root/'docs' if server else root

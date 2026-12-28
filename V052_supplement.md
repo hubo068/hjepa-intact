@@ -56,7 +56,7 @@ A10 · ManipArena 官方 `sort_blocks` 仿真 · 同布局分别复位 · 右臂
 
 用三个验证布局的 60 个窗口，从原始相机帧重新走一遍部署路径。条件、历史动作、状态锚点与目标坐标逐项一致。对比特征缓存回放，夹持点指令差均值 0.013 毫米，最大 0.050 毫米。这项检查只衡量代码路径的一致性。
 
-[训练和部署核验](results/logs/v052p_trained.json) · [动作编码与解码](space53.py) · [网络](net53.py) · [闭环控制](trial53.py)
+[训练和部署核验](results/logs/v052p_trained.json) · [动作编码与解码](experiments/v0.5.2/02_paired/space53.py) · [网络](experiments/v0.5.2/02_paired/net53.py) · [闭环控制](experiments/v0.5.2/02_paired/trial53.py)
 
 ### 2.3　三个成功口径
 

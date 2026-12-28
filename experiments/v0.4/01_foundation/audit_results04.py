@@ -5,6 +5,7 @@ import math
 import hashlib
 
 HOME=Path(__file__).resolve().parent
+if HOME.name=="01_foundation": HOME=HOME.parents[2]
 RESULTS=HOME/"results" if (HOME/"results").is_dir() else HOME.parent
 RUNS=RESULTS/"runs"
 INDEX="extract04_20261226_214940"

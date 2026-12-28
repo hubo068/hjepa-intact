@@ -231,4 +231,4 @@ A10 服务器 · 2026 年 12 月 28 日 · ManipArena 官方 `sort_blocks` 仿�
 
 在 A10 的 `/data/hubo/H-JEPA+INTACT` 完成 40 局旧布局复跑、200 局常规开发、200 局弱夹持开发、720 局主试验和 160 局独立登记的挑战试验，共 **1,320 局**。这些执行共享布局，不能合并成一项成功率。常规数据采集完成后在测试等待点主动交接仿真进程，以便补采弱夹持数据。原始任务清单和交接记录均保留，没有中断正在执行的抓取。
 
-[方法与运行说明](V053_supplement_guide.md) · [逐文件清单](results/runs/v53b_report/files.json) · [A10 原始证据校验表](results/logs/v53b_evidence.sha256) · [本地核验脚本](verify55.py)
+[方法与运行说明](V053_supplement_guide.md) · [逐文件清单](results/runs/v53b_report/files.json) · [A10 原始证据校验表](results/logs/v53b_evidence.sha256) · [本地核验脚本](experiments/v0.5.3/02_transport/verify55.py)

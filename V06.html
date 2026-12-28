@@ -207,7 +207,7 @@ setGroup(3)
 <li><strong>将诊断和决策分开。</strong> 有多少个参数不能决定恢复质量。旧标签只回答是否空载，无法告诉模型重抓和换臂哪个更好。需要同一起点下执行不同恢复方案。</li>
 <li><strong>保留可交换性。</strong> V0.6 先冻结模块做归因。V0.7 再联合优化，对比冻结组合，单列联合训练的增量。</li>
 </ol>
-<p>依据见 <a href="skillfit50.py">动作训练</a>、<a href="worker50.py">仿真推理</a>、<a href="execute50.py">闭环执行</a>、<a href="results/runs/v050_report/skillfit.json">条件头记录</a> 与 <a href="results/runs/v050_report/learning.json">恢复记录</a>。本次依据本地代码和已归档结果复核，服务器权重在接入时另做校验。</p>
+<p>依据见 <a href="experiments/v0.5/skillfit50.py">动作训练</a>、<a href="experiments/v0.5/worker50.py">仿真推理</a>、<a href="experiments/v0.5/execute50.py">闭环执行</a>、<a href="results/runs/v050_report/skillfit.json">条件头记录</a> 与 <a href="results/runs/v050_report/learning.json">恢复记录</a>。本次依据本地代码和已归档结果复核，服务器权重在接入时另做校验。</p>
 </article><footer><span>MANIPARENA　 /　 SORT BLOCKS　　 ·　　 研发设计　 /　 待验证</span><b>02　 /　 33</b></footer></section>
 <section class="sheet" id="s03" data-p="03" style="--tone:#965018"><header><span><b>H-JEPA</b>　/　INTACT　　 <em>V0.6</em></span><span>部署验证 　 03</span></header><article><h2>V0.5.1　先让训练和推理走同一路径</h2>
 <p><strong>先实现可复算的在线条件构造器。</strong> 每个仿真槽每拍更新，模型可按需推理。原控制器继续执行，先让新模型只记录预测。禁止找不到新权重就静默改用旧模型。</p>
@@ -241,7 +241,7 @@ setGroup(3)
 </tbody></table>
 <p><strong>控制时钟。</strong> 首轮用当前实测起点和模型按 20 Hz 预测的五步，在 30 Hz 仿真的下五个时刻重采样。旋转作球面插值，离散开合按事件时刻保持。原始预测与重采样命令分别留档。</p>
 <p><strong>接入验收。</strong> 回放 45 条验证轨迹的 5,153 个窗口。相同特征与 FP32 路径下，类别、有效位逐项一致。连续条件最大绝对差初限 10⁻⁵，归一化五步输出初限 10⁻⁴。另测原始 RGB 端到端偏差、首包、跨槽复位、时间错位和修改未来帧。未达标先逐层定位。</p>
-<p>参见 <a href="skillfit50.py">窗口与掩码</a>、<a href="context50.py">旧记忆</a>、<a href="scene04.py">腕部置信度</a>、<a href="control43.py">仿真腕部面积比</a> 和 <a href="actor43.py">旧坐标变换</a>。</p>
+<p>参见 <a href="experiments/v0.5/skillfit50.py">窗口与掩码</a>、<a href="experiments/v0.5/context50.py">旧记忆</a>、<a href="experiments/v0.4/01_foundation/scene04.py">腕部置信度</a>、<a href="experiments/v0.4/02_cross_arm/control43.py">仿真腕部面积比</a> 和 <a href="experiments/v0.4/02_cross_arm/actor43.py">旧坐标变换</a>。</p>
 </article><footer><span>MANIPARENA　 /　 SORT BLOCKS　　 ·　　 研发设计　 /　 待验证</span><b>03　 /　 33</b></footer></section>
 <section class="sheet" id="s04" data-p="04" style="--tone:#965018"><header><span><b>H-JEPA</b>　/　INTACT　　 <em>V0.6</em></span><span>参数消融 　 04</span></header><article><h2>V0.5.1–0.5.2　分开检验部署与解冻</h2>
 <h3>先用原有权重跑两种控制权限</h3>
@@ -1004,7 +1004,7 @@ btns.forEach((b,j)=>b.addEventListener('click',()=>show(j)));show(0);
 </tbody></table></div>
 <p><strong>主要方案。</strong> 观察型验证器记作 Vobs。它读取真实传感器历史、已经执行的命令和当前目标，独立学习结果。主试验四组都用同一份 Vobs。H-JEPA 的预测误差和 INTACT 的内部特征仅进入第 24、29 节的附加试验，分别测量，避免主比较发生信息泄漏。</p>
 <h3>为什么要从夹持扩展到执行验证</h3>
-<p>V0.5.3 的<a href="verifier54.py">初版</a>用了 43 维逻辑回归，<a href="verifier55.py">补充版</a>使用 121 维历史特征和<a href="fitver55.py">随机森林</a>。这两套基线保留。它们主要依靠目标色、手位和腕部图像。夹住勺柄时，勺子中心可能远离夹持点。按键成功时，物体本来就不需要被抬起。新模型要学习当前任务要求的关系。</p>
+<p>V0.5.3 的<a href="experiments/v0.5.3/01_verifier/verifier54.py">初版</a>用了 43 维逻辑回归，<a href="experiments/v0.5.3/02_transport/verifier55.py">补充版</a>使用 121 维历史特征和<a href="experiments/v0.5.3/02_transport/fitver55.py">随机森林</a>。这两套基线保留。它们主要依靠目标色、手位和腕部图像。夹住勺柄时，勺子中心可能远离夹持点。按键成功时，物体本来就不需要被抬起。新模型要学习当前任务要求的关系。</p>
 <p><a href="V053.md">V0.5.3 的观察</a>　同一批 40 个布局的 160 次首抓判断中，判对数从 129 增到 149，新增 20 次全来自强制松爪。另有两次重抓时未主动松爪却发生分离，两版都误判为抓空。专项将自然滑落、原因未明的分离和人为松爪分别计分。</p>
 <blockquote>
 <p><strong>V0.6 的首个交付</strong>　先在相同观测上证明模型能分清“拿住了什么、是否完成、证据是否足够”。再允许它改变技能边界。全程由独立环境评分或外部标注核验。</p>

@@ -1,5 +1,9 @@
 # H-JEPA + INTACT · ManipArena 积木颜色匹配
 
+[按实验编号浏览代码](experiments/README.md) · [本地运行与 A10 打包](experiments/README.md#运行与部署) · [V0.6 规划代码](v06/)
+
+历史源码按版本存放在 `experiments/` 下。报告仍在根目录，部署时自动还原 A10 的 `src/` 文件布局。
+
 **[V0.5.3 最新补充报告 · 搬运失手、恢复策略与多种子消融](V053_supplement.md)**　原有两例漏重抓在旧布局复跑时均已修复。20 个新布局 × 两档速度 × 三个训练种子，六组配对共 720 局。完整组由首抓 **82/120** 恢复到 **118/120**，去掉恢复头中的 INTACT 特征同样为 **118/120**。均值模板 117，BC 116，固定重抓 115，冻结 Actor 110。各项主比较均未证实独立增益。额外 160 局弱夹持挑战单列。37 条开发分离事件中有 27 条严格滑落，训练与验证分开归档。下一步优先处理验证器与决策头冲突、边缘抓取及失手后的动作选择。范围为官方仿真中的右臂单块搬运。45 条真机盲测轨迹仍封存。
 
 [逐局交互复核](results/runs/v53b_report/viewer.html) · [六组对照](results/runs/v53b_report/ablation.png) · [自主恢复实例](results/runs/v53c_report/example.png) · [开发回放](results/runs/v53b_dev_report/cases.mp4) · [失手样本索引](results/runs/v53b_dev_report/bank.csv) · [复核指南](V053_supplement_guide.md)
