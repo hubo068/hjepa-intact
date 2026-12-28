@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V0.5.3 · 同状态恢复实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;padding:28px 4%;font:15px/1.65 "Microsoft YaHei",sans-serif;color:#193446;background:#f4f7fa;font-variant-numeric:tabular-nums}header{color:#10675e;font-weight:bold;letter-spacing:.1em}h1{font-size:28px;margin:.3em 0}p{margin:.45em 0;color:#51687a}section,article{padding:18px 22px;background:white;border-radius:14px;border:1px solid #d3e0e7;margin-top:15px}select,button,input{background:#fff;border:1px solid #becfd9;border-radius:8px;font:inherit;color:inherit;padding:5px 10px}select,button{cursor:pointer}button:hover{background:#e1eeef}.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}h2{font-size:19px;margin:0 0 6px}strong{color:#355299}.right{margin-left:auto}table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid #dce6ed}th:first-child,td:first-child{text-align:left}th,small{font-weight:400;color:#51687a}small{font-size:13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.pick{background:#edf2ff}.bad{color:#ac3920}.yes{color:#006854}svg{display:block;width:100%}b{font-weight:600}#list{max-width:100%}@media(max-width:720px){.pair{display:block}section,article{padding:14px}h1{font-size:22px}}
+</style>
+<header>MANIPARENA　/　V0.5.3　/　A10</header>
+<h1>失手之后，三种恢复各会怎样？</h1>
+<p>120 个独立布局，每个布局两档接近速度。每个状态均实测三个分支，可查看模型在执行前给出的预测。选择不同训练种子时，实测结果保持不变。</p>
+<section>
+<div class="flex">
+<select aria-label="筛选" id="filter"><option value="all">全部状态</option><option value="fail">首抓失败</option><option value="diff">两组决策不同</option><option value="lost">INTACT 最终失败</option><option value="one">只有一个恢复动作成功</option><option value="gain">修正后首抓转为成功</option><option value="harm">修正后首抓转为失败</option></select>
+<label>训练种子 <select id="sd"><option>601</option><option>602</option><option>603</option></select></label>
+<label>布局 <input id="id" type="search" placeholder="输入编号" size="10"></label>
+<button id="reset">重置</button>
+</div>
+<div class="flex" style="margin-top:12px"><button id="prev">上一个</button><select id="list" aria-label="布局和速度"></select><button id="next">下一个</button><span id="count" class="right"></span></div>
+</section>
+<div id="data"></div>
+<p>只有验证器判为持有才直接结束。其余情况选预测效用最高的动作。效用为成功概率减去每步 0.0002 和夹持点每毫米行程 0.00002 的代价。表中步数由动作时长确定。曲线从该段首步开始，普通重抓与扩大搜索均包含 70 步回位。</p>
+<p>通过要求末 25 步均抬高至少 20 毫米、手物距离不超过 40 毫米，且无持续 15 步的其他颜色抓取。三分支从相同可读物理状态恢复，接触缓存和渲染可能引入波动。只评右臂单块搬运。</p>
+<script>
+const panel=__PANEL__, el=x=>document.getElementById(x), moves=['lift','relocate','search'],nameOf={first:'首抓与搬运',accept:'结束',lift:'原位复抬',relocate:'普通重抓',search:'扩大搜索',held:'持有',miss:'抓空',descent:'随手下降',slip:'手物分离',low:'手部下降',weak:'弱夹持',clean:'无扰动',edge:'边缘偏差',far:'大幅偏差',late:'目标移动',high:'高度偏差'}
+const ok=x=>x?'<b class=yes>通过</b>':'<b class=bad>未过</b>',pct=x=>(100*x).toFixed(1)+'%',vote=(r,g)=>r.p[g].find(x=>x.sd==el('sd').value)
+let rows=[]
+function curve(d){
+const X=i=>35+394*i/(d.length-1),Y=v=>130-Math.min(100,Math.max(-10,v))*1.1
+let s='<svg viewBox="0 0 450 165" role="img" aria-label="物体升高与手物距离，毫米"><rect x="'+X(d.length-25)+'" width="'+(429-X(d.length-25))+'" y="10" height="131" fill="#eaf2ec"/>'
+for(const h of [0,20,40,100])s+='<path stroke="#c5d7df" stroke-dasharray="4 3" d="M35 '+Y(h)+'H429"/><text x="29" text-anchor="end" font-size="11" fill="#546f80" y="'+(Y(h)+4)+'">'+h+'</text>'
+for(const k of [1,0])s+='<polyline fill="none" stroke-width="2" stroke="'+(k?'#c46813':'#1875a5')+'" points="'+d.map((a,i)=>X(i).toFixed(2)+','+Y(a[k]).toFixed(2)).join(' ')+'"/>'
+return s+'<g font-size="11" fill="#546f80"><text x="35" y="157">第 1 步</text><text text-anchor="end" x="429" y="157">第 '+d.length+' 步</text></g></svg>'
+}
+function draw(){
+if(!rows.length){el('data').innerHTML='<p>当前没有匹配的状态。</p>';el('count').textContent='0 条';return}
+const r=rows[el('list').selectedIndex],v=vote(r,'INTACT'),o=vote(r,'Obs')
+el('count').textContent=(1+el('list').selectedIndex)+' / '+rows.length
+let s='<section><h2>'+r.id+'　'+(r.c?'绿块':'红块')+' · '+nameOf[r.kind]+' · '+r.a*5+' 步接近</h2>'
+s+='<p>首抓修正前 '+ok(r.raw)+'　修正后 '+ok(r.ok)+'　闭爪前水平偏差 '+r.err.join(' → ')+' 毫米</p>'
+s+='<p>验证器判定 <b>'+nameOf[r.pred]+'</b>　末帧物理分类 '+nameOf[r.truth]+'　持有分数 '+pct(r.obs.held)+'</p>'
+for(const [g,m] of [['INTACT',v],['去特征',o]])s+='<b>'+g+'</b>　<strong>'+nameOf[m.action]+'</strong> '+ok(m.action==='accept'?r.ok:r.real[m.action].ok)+'　　 '
+s+='</section><section style="overflow:auto"><h2>同一决策时刻的三条路径</h2><small>各预测列按 INTACT / 去特征组排列。浅蓝行是 INTACT 实际建议的恢复选择。</small><table><tr><th>动作</th><th>预测成功率</th><th>预测行程 mm</th><th>预测效用</th><th>实测</th><th>行程 mm</th><th>步数</th></tr>'
+for(const k of moves){
+const x=v.pred[k],y=o.pred[k],z=r.real[k]
+s+='<tr class="'+(k===v.action?'pick':'')+'"><td>'+nameOf[k]+'</td><td>'+pct(x.p)+' / '+pct(y.p)+'</td><td>'+Math.round(x.mm)+' / '+Math.round(y.mm)+'</td><td>'+x.utility.toFixed(3)+' / '+y.utility.toFixed(3)+'</td><td>'+ok(z.ok)+'</td><td>'+z.mm.toFixed(1)+'</td><td>'+z.steps+'</td></tr>'
+}
+s+='</table><p>实测顺序为 '+r.order.map(k=>nameOf[k]).join(' → ')+'。每条恢复都重新载入首抓快照。</p></section><p><b style="color:#1875a5">蓝线　积木升高</b>　<b style="color:#b05c10">橙线　手物距离</b>　单位为毫米，超过 100 的部分截顶。浅绿区为末 25 步。</p><div class="pair">'
+for(const k of ['first',...moves])s+='<article><h2>'+nameOf[k]+'　'+ok(k==='first'?r.ok:r.real[k].ok)+'</h2>'+curve(r.charts[k])+'</article>'
+el('data').innerHTML=s+'</div><p><small>来源　'+r.run+'　槽位 '+r.i+'　首抓偏差 XYZ（毫米） '+r.bias.join(' / ')+(r.grip?'　夹持下限 '+r.grip:'')+'</small></p>'
+}
+function fill(){
+const mode=el('filter').value,old=rows[el('list').selectedIndex]
+rows=panel.filter(r=>{
+const v=vote(r,'INTACT').action
+return String(r.id).includes(el('id').value.trim())&&({all:true,fail:!r.ok,diff:v!==vote(r,'Obs').action,lost:!(v==='accept'?r.ok:r.real[v].ok),one:moves.filter(k=>r.real[k].ok).length===1,gain:!r.raw&&r.ok,harm:r.raw&&!r.ok})[mode]})
+el('list').innerHTML=rows.map(r=>'<option>'+r.id+' · '+r.a*5+' 步 · '+nameOf[r.kind]+'</option>').join('')
+if(rows.includes(old))el('list').selectedIndex=rows.indexOf(old)
+draw()
+}
+for(const k of ['filter','sd','id'])el(k).oninput=fill
+el('list').onchange=draw
+for(const k of ['next','prev'])el(k).onclick=()=>{if(rows.length)el('list').selectedIndex=(el('list').selectedIndex+(k==='next'?1:-1)+rows.length)%rows.length;draw()}
+el('reset').onclick=()=>{el('filter').value='all';el('id').value='';el('sd').value='601';rows=[];fill()}
+panel.sort((a,b)=>Number(a.ok)-Number(b.ok)||a.id-b.id||a.a-b.a);fill()
+</script></html>

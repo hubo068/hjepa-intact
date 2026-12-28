@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V0.5.3 补充实验 · 逐布局复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#193347;font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1280px;margin:auto;padding:0 24px 40px}header{background:#102e42;color:white;padding:25px max(24px,calc((100vw - 1230px)/2)) 21px}
+h1{font-size:26px;line-height:1.35;margin:0}h2{font-size:19px;margin:0 0 9px}header p{color:#c8dcdf;margin:6px 0 0}
+section,.filters{background:white;border-radius:12px;margin:16px 0;padding:18px 22px;box-shadow:0 1px 3px #1230460e}
+.filters{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+button,select{display:block;border-radius:7px;font:inherit;cursor:pointer;background:#f2f6f8;border:1px solid #cad8de;color:inherit;padding:7px 13px}
+button:hover,button:focus,select:focus{border-color:#0d776d}label{font-size:14px;color:#476578}select{color:#102e42;margin-top:4px;font-size:15px}
+.hint{color:#4b6575;font-size:14px}#info{margin-left:auto;font-size:14px;max-width:28em}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:7px 11px;text-align:right;border-bottom:1px solid #eaf0f3}th:first-child,td:first-child{text-align:left}th{color:#496679;font-size:14px;background:#f5f8f9;font-weight:500}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f2f8f8}tr.on{background:#e1f4ee;font-weight:600}
+tr.on td:first-child{box-shadow:inset 3px 0 #037764}td button{padding:2px 3px;display:inline-block;background:none;border:none;color:inherit;text-align:left}
+.good{color:#006f61}.bad{color:#af4826}.flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.dot{border-radius:2px;display:inline-block;width:12px;height:4px;margin:0 4px 3px 12px}
+#chart{width:100%;height:295px;display:block;touch-action:pan-y}input{accent-color:#087b6a;width:100%;display:block}
+#status{font-size:16px;font-weight:500}#more{margin-top:9px;color:#406073}
+@media(max-width:780px){main{padding:0 10px}h1{font-size:21px}section,.filters{padding:12px;margin:10px 0}#info{margin-left:0}th,td{font-size:14px;padding:7px}}
+</style></head><body>
+<header><h1>同一布局下，谁抓稳了目标积木？</h1><p>V0.5.3 补充实验　/　官方 sort_blocks 仿真　/　20 个新布局 × 2 档速度 × 3 个训练种子 × 6 组方法</p></header>
+<main><div class="filters">
+<label>独立布局<select id="layout"></select></label>
+<label>接近时长<select id="speed"><option value="7">35 步 · 快</option><option value="10">50 步 · 慢</option></select></label>
+<label>训练种子<select id="seed"><option>601</option><option>602</option><option>603</option></select></label>
+<button id="next">下个布局 →</button><div id="info"></div></div>
+<section><h2>首抓、恢复决定和最终结果</h2><div style="overflow-x:auto"><table><thead><tr><th>方法 · 选择后看曲线</th><th>首抓严格</th><th>末步物理状态</th><th>验证器</th><th>执行决定</th><th>最终严格</th><th>搬运达标</th><th>总步数</th></tr></thead><tbody id="results"></tbody></table></div>
+<div id="more"></div></section>
+<section><div class="flex"><h2 id="title"></h2><div id="legend"></div></div>
+<canvas id="chart"></canvas><input type="range" min="1" id="time" aria-label="仿真控制步">
+<div class="flex"><span id="status"></span><button id="decision">跳至首抓判断</button></div>
+<p class="hint" id="report"></p></section>
+<p class="hint">曲线由每步的物理记录生成，只用于事后评分。高度以目标块第 20 步的落稳位置为零点。纵轴显示 −20 到 160 毫米，超出范围的曲线贴边，读数保留实际数值。浅绿色为各次最后 25 步检查区间，虚线为首抓结束。位移读数以整局第 20 步为参考。抓取成功要求检查期连续 25 步目标升高至少 20 毫米、距夹持点不超过 40 毫米，且未稳定抓起其他颜色。搬运达标另要求目标相对本次抓取开始时水平移位至少 60 毫米，复抬沿用首抓起点。</p>
+<p class="hint">每种方法有 120 次记录，统计比较以 20 个独立布局为单位。固定重抓、去掉内部特征和完整组使用相同版本的动作网络，仿真接触可能在不同执行间变化。均值模板的运动参数固定，恢复头随训练种子变化。全页可离线使用。</p></main>
+<script id="data" type="application/json">__PAYLOAD__</script><script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),order=['Joint','Obs','Fixed','Head','BC','Mean'],
+groups=['联合微调＋学习恢复','移除内部特征','固定回位重抓','冻结 Actor','行为克隆','均值模板'],
+keys={accept:'结束',lift:'原位复抬',relocate:'回位重抓',search:'扩大观察再抓',held:'仍持有',descent:'手部下降',slip:'手物分离',miss:'抓空',clean:'无偏差',offset:'横向偏差',edge:'边缘偏差',high:'偏高抓取',late:'目标晚移',low:'受控下降'},
+cols=['#087767','#3868ae','#c76229'], titles=['积木高度','夹持点高度','手物距离'];
+const desc=['当前种子的联合微调 Actor 生成抓取动作，恢复头读取观测和固定参考 INTACT 的隐藏特征。','与完整组共用动作网络。恢复头在训练和部署时均移除隐藏特征。','与完整组共用动作网络。验证器判为未持有时统一回位重抓。','上一轮 Actor 参数冻结，其他动作条件模块仍训练。共用完整组的恢复头。','直接回归五步动作，共用完整组的恢复头。','使用分组均值动作，共用完整组的恢复头。'];
+let list,sel=0,r,curve;
+for(let seed of data.ids){let k=data.items.find(t=>t.seed===seed);$('layout').add(new Option(seed+' · '+keys[k.case],seed))}
+$('legend').innerHTML=titles.map((s,i)=>'<span class="dot" style="background:'+cols[i]+'"></span>'+s).join('');
+const tag=b=>b?'<span class="good">通过</span>':'<span class="bad">未过</span>';
+function refresh(){
+ list=order.map(g=>data.items.find(x=>x.seed==$('layout').value&&x.A==$('speed').value&&x.sd==$('seed').value&&x.label==g));
+ let m=list[0];$('info').textContent=(m.color==0?'红块':'绿块')+'　人工偏差 (X, Y, Z) = ('+[m.x_mm,m.y_mm,m.z_mm].join(', ')+') mm';
+ $('results').innerHTML=list.map((x,i)=>'<tr><td><button>'+groups[i]+'</button></td><td>'+tag(x.first_strict)+'</td><td>'+keys[x.first_truth]+'</td><td>'+keys[x.first_pred]+'</td><td>'+keys[x.action]+'</td><td>'+tag(x.final)+'</td><td>'+tag(x.carry)+'</td><td>'+x.steps+'</td></tr>').join('');
+ [...$('results').children].forEach((tr,i)=>tr.onclick=()=>pick(i));pick(sel)
+}
+function pick(i){
+ sel=i;r=list[i];curve=r.c;[...$('results').children].forEach((tr,j)=>tr.classList.toggle('on',j===sel));
+ $('title').textContent=groups[i]+' · 逐步记录（毫米）';$('more').textContent=desc[i];
+ $('time').max=r.steps;$('time').value=r.first_end;
+ $('report').textContent='闭爪前水平偏差 '+r.first_preclose_mm.toFixed(1)+' 毫米，首抓搬运时手部实际水平路径 '+r.first_path_mm.toFixed(1)+' 毫米。'+(r.first_drop?'检测到稳定持有后的非主动滑落。':r.first_unforced?'出现非主动手物分离，未满足稳定滑落的全部条件。':'')+(r.first_rechecked?'下降前根据新画面更新了目标。':'');draw()
+}
+function draw(){
+ let t=+$('time').value,c=$('chart'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;
+ let b=c.getContext('2d');b.scale(d,d);
+ const x=i=>44+(w-64)*(i-1)/(r.steps-1),y=v=>h-36-(h-52)*(Math.min(160,Math.max(-20,v))+20)/180;
+ b.fillStyle='#e5f6f0';for(let k of new Set([r.first_end,r.steps]))b.fillRect(x(k-24),16,x(k)-x(k-24),h-52);
+ b.font='12px system-ui';b.textAlign='right';for(let v=-20;v<=160;v+=20){b.fillStyle='#466274';b.fillText(v,35,y(v)+4);b.fillStyle='#cedee6';b.fillRect(44,y(v),w-64,1)}
+ b.textAlign='center';b.fillStyle='#456777';for(let k=0;k<r.steps;k+=w>600?50:100)b.fillText(k||1,x(k||1),h-15);
+ b.strokeStyle='#73909f';b.setLineDash([5,4]);b.beginPath();b.moveTo(x(r.first_end),16);b.lineTo(x(r.first_end),h-36);b.stroke();b.setLineDash([]);
+ cols.forEach((col,i)=>{b.strokeStyle=col;b.lineWidth=2;b.beginPath();curve.forEach((row,k)=>{if(k)b.lineTo(x(k+1),y(row[i]));else b.moveTo(x(k+1),y(row[i]))});b.stroke();b.fillStyle=col;b.beginPath();b.arc(x(t),y(curve[t-1][i]),4,0,Math.PI*2);b.fill()});
+ b.fillStyle='#112a3a';b.fillRect(x(t),13,1,h-47);let a=curve[t-1];
+ $('status').textContent='第 '+t+' / '+r.steps+' 步　'+titles.map((k,i)=>k+' '+a[i].toFixed(1)).join('　')+'　水平位移 '+a[4].toFixed(1)+'　开度 '+a[3].toFixed(2);
+}
+$('time').oninput=draw;$('decision').onclick=()=>{$('time').value=r.first_end;draw()};
+$('chart').onpointermove=e=>{let x=e.clientX-e.target.getBoundingClientRect().left;$('time').value=Math.round(1+(x-44)*(r.steps-1)/(e.target.clientWidth-64));draw()};
+$('next').onclick=()=>{$('layout').selectedIndex=($('layout').selectedIndex+1)%data.ids.length;refresh()};
+for(let k of ['layout','speed','seed'])$(k).onchange=refresh;addEventListener('resize',draw);refresh()
+</script></body></html>

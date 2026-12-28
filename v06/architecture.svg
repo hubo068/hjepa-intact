@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 418" role="img" aria-labelledby="title desc">
+<title id="title">分层视觉规划与双臂动作闭环</title>
+<desc id="desc">H-JEPA 根据物体证据比较计划，成功分支产生子目标，INTACT 生成五步双臂控制。独立验证只读取实测反馈。</desc>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 1L7 4L0 7" fill="#517288"/></marker></defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#12334c;font-size:23px}.label{font-size:27px;font-weight:bold}.tag{font-size:20px;letter-spacing:1px;font-weight:700;fill:#006b5f}.sub{font-size:21px;fill:#3e6177}.edge{fill:none;stroke:#517288;stroke-width:3;stroke-linejoin:round;marker-end:url(#ar)}</style>
+<rect width="1200" height="418" rx="17" fill="#f4f7fa"/>
+<g text-anchor="middle">
+<rect x="24" y="27" width="213" height="217" rx="12" fill="white" stroke="#c0d2de" stroke-width="2"/>
+<text class="tag" x="130" y="65">观测  /  每包</text><text class="label" x="130" y="110">场景与历史</text><text x="130" y="154">三视图 · 双臂</text><text x="130" y="188">物体 · 关系</text><text class="sub" x="130" y="222">已完成与待查项</text>
+<rect x="282" y="27" width="313" height="217" rx="12" fill="#daefeb"/>
+<text class="tag" x="438" y="65">H-JEPA  /  选计划</text>
+<text class="label" x="438" y="108">任务层 F₂ · 192 维</text><text x="438" y="141">比较多项技能的后果</text>
+<path d="M438 147V170" class="edge"/>
+<text class="label" x="438" y="199">技能层 F₁ · 256 维</text><text x="438" y="230" class="sub">预测成功条件下的关系</text>
+<rect x="640" y="27" width="213" height="217" rx="12" fill="#fff0d9"/>
+<text x="746" y="65" class="tag" style="fill:#96510b">目标适配器</text><text class="label" x="746" y="110">技能与意图</text>
+<text x="746" y="154">短目标 g₅</text><text x="746" y="188">技能终点 h₁*</text><text class="sub" x="746" y="222">映射至 384 维</text>
+<rect x="898" y="27" width="278" height="217" rx="12" fill="#e0ebfb"/>
+<text class="tag" x="1037" y="65" style="fill:#2456a1">INTACT  /  每包</text><text class="label" x="1037" y="110">双臂动作 5 × 14</text>
+<text x="1037" y="154">位置 · 姿态 · 夹爪</text><text x="1037" y="188">含第 5 步末点</text><text x="1037" y="222" class="sub">实测历史 + 当前状态</text>
+<path d="M237 135H277M595 135H635M853 135H893M1037 244V295" class="edge"/>
+<rect x="898" y="300" width="278" height="88" rx="12" fill="#14354d"/><text class="label" x="1037" y="337" style="fill:white">安全投影与执行</text><text x="1037" y="370" style="fill:#dbe9f3" class="sub">执行一包后重新观测</text>
+<rect x="282" y="300" width="571" height="88" rx="12" fill="white" stroke="#abc6ce" stroke-width="2"/>
+<text class="label" x="567" y="337">独立验证器 · 读取实测结果</text>
+<text x="567" y="370" class="sub">判断是否持有、放对或需要重新观察</text>
+<path d="M898 344H858M282 344H130V250" class="edge"/>
+<text class="sub" x="206" y="330">更新记忆</text>
+</g></svg>
