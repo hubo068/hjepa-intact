@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="404" viewBox="0 0 1040 404" role="img" aria-labelledby="title desc">
+<title id="title">三任务联合训练的配对位置误差</title>
+<desc id="desc">横线为95%区间。I11 相对 I00 平均位置误差增加0.057毫米，增加前向预测有小幅收益，增加两项逆动力学误差扩大。</desc>
+<rect width="1040" height="404" fill="#f7f8fa" rx="10"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#162a40">
+<text x="28" y="38" font-size="24" font-weight="bold">同一批验证轨迹上，哪些训练目标降低了位置误差？</text>
+<text x="28" y="69" font-size="16" fill="#435a72">36 条真机示范　·　每轨先平均 3 个训练种子　·　差值为前者减后者，横线为 95% 区间</text>
+<g font-size="16" font-weight="bold"><text x="28" y="105">配对比较</text><text x="416" y="105" fill="#11665e" text-anchor="middle">误差减小</text><text x="693" y="105" fill="#933d29" text-anchor="middle">误差增加</text><text x="1010" y="105" text-anchor="end">差值（毫米）</text></g>
+<rect x="289" y="117" width="246" height="220" fill="#e6f2ef"/><rect x="535" y="117" width="369" height="220" fill="#f9eae4"/>
+<path d="M289 117V337" stroke="#cad6df" stroke-width="1"/><text x="289" y="361" text-anchor="middle" font-size="14">-0.06</text>
+<path d="M371 117V337" stroke="#cad6df" stroke-width="1"/><text x="371" y="361" text-anchor="middle" font-size="14">-0.04</text>
+<path d="M453 117V337" stroke="#cad6df" stroke-width="1"/><text x="453" y="361" text-anchor="middle" font-size="14">-0.02</text>
+<path d="M535 117V337" stroke="#28435c" stroke-width="2"/><text x="535" y="361" text-anchor="middle" font-size="14">0</text>
+<path d="M617 117V337" stroke="#cad6df" stroke-width="1"/><text x="617" y="361" text-anchor="middle" font-size="14">0.02</text>
+<path d="M699 117V337" stroke="#cad6df" stroke-width="1"/><text x="699" y="361" text-anchor="middle" font-size="14">0.04</text>
+<path d="M781 117V337" stroke="#cad6df" stroke-width="1"/><text x="781" y="361" text-anchor="middle" font-size="14">0.06</text>
+<path d="M863 117V337" stroke="#cad6df" stroke-width="1"/><text x="863" y="361" text-anchor="middle" font-size="14">0.08</text>
+<text x="28" y="145" font-size="17" font-weight="bold">I11 − I00</text><text x="154" y="145" font-size="16">两项合用</text>
+<path d="M709.9782708773738 139H828.8835648781182 M709.9782708773738 133v12 M828.8835648781182 133v12" stroke="#ad4328" stroke-width="3"/><circle cx="769.6780114240124" cy="139" r="6.5" fill="#ad4328" stroke="white" stroke-width="2"/>
+<text x="1010" y="145" text-anchor="end" font-size="18" font-weight="bold" fill="#ad4328">+0.057</text>
+<text x="28" y="189" font-size="17" font-weight="bold">I11 − I01</text><text x="154" y="189" font-size="16">加前向预测</text>
+<path d="M448.37408814163564 183H471.8214133214614 M448.37408814163564 177v12 M471.8214133214614 177v12" stroke="#0b7569" stroke-width="3"/><circle cx="459.999932956988" cy="183" r="6.5" fill="#0b7569" stroke="white" stroke-width="2"/>
+<text x="1010" y="189" text-anchor="end" font-size="18" font-weight="bold" fill="#0b7569">-0.018</text>
+<text x="28" y="233" font-size="17" font-weight="bold">I11 − I10</text><text x="154" y="233" font-size="16">加逆动力学</text>
+<path d="M753.8737203859724 227H871.5690631070689 M753.8737203859724 221v12 M871.5690631070689 221v12" stroke="#ad4328" stroke-width="3"/><circle cx="813.3124391031856" cy="227" r="6.5" fill="#ad4328" stroke="white" stroke-width="2"/>
+<text x="1010" y="233" text-anchor="end" font-size="18" font-weight="bold" fill="#ad4328">+0.068</text>
+<text x="28" y="277" font-size="17" font-weight="bold">I00 − BC</text><text x="154" y="277" font-size="16">动作结构</text>
+<path d="M349.7900663862207 271H465.01506582606174 M349.7900663862207 265v12 M465.01506582606174 265v12" stroke="#0b7569" stroke-width="3"/><circle cx="407.88597253736236" cy="271" r="6.5" fill="#0b7569" stroke="white" stroke-width="2"/>
+<text x="1010" y="277" text-anchor="end" font-size="18" font-weight="bold" fill="#0b7569">-0.031</text>
+<text x="28" y="321" font-size="17" font-weight="bold">I11 − BC</text><text x="154" y="321" font-size="16">完整模型</text>
+<path d="M592.6331807147703 315H694.4088700697148 M592.6331807147703 309v12 M694.4088700697148 309v12" stroke="#ad4328" stroke-width="3"/><circle cx="642.5639839613748" cy="315" r="6.5" fill="#ad4328" stroke="white" stroke-width="2"/>
+<text x="1010" y="321" text-anchor="end" font-size="18" font-weight="bold" fill="#ad4328">+0.026</text>
+<text x="28" y="389" font-size="15" fill="#435a72">离线五步双手位置误差。五项比较的平均差值均小于 0.1 毫米，闭环影响仍待测量。</text></g></svg>
