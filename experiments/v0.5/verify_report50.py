@@ -1,5 +1,5 @@
 """Check layout pairing, holdout separation, PDFs' adjacent Markdown report and result links.
-Run locally with python verify_report50.py or on A10 with python src/verify_report50.py.
+Run locally with python -m experiments verify_report50.py or on A10 with python src/verify_report50.py.
 No video, trajectory, or table from the robot test split is read.
 """
 import csv,hashlib,json,re,math
@@ -10,7 +10,7 @@ here=Path(__file__).resolve().parent
 if here.name=='v0.5': here=here.parents[1]
 server=here.name=='src'
 root=here.parent if server else here
-docs=root/'docs' if server else root
+docs=root/'docs' if server else root/'reports/v0.5'
 base=(root if server else root/'results')/'runs/v050_report'
 order=('noactor','masked','headonly','full')
 
@@ -100,11 +100,11 @@ def main():
         for line in (base/'checksums.sha256').read_text().splitlines():
             checksum,name=line.split()
             assert sha(base/name)==checksum,name
-    if (docs/'V05.md').is_file():
+    if not server or (docs/'V05.md').is_file():
         md=(docs/'V05.md').read_text(encoding='utf-8')
         links=re.findall(r'\]\(([^)]+)\)',md)
         assert not [url for url in links if not (url.startswith('https://') or (docs/url).is_file())]
-        assert 'V05.md' in (docs/'README.md').read_text(encoding='utf-8')
+        assert 'V05.md' in ((docs if server else root)/'README.md').read_text(encoding='utf-8')
         assert not re.search('TODO|TBD|@@',md)
         print('verified links',len(links))
     print('V0.5 verified',len(complete)+96,'distinct episodes',len(extra),'supplementary layouts')

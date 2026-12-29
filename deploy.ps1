@@ -27,7 +27,7 @@ for template in uploads/$run/*.html; do
   if test -f "`$template"; then cp "`$template" src/; fi
 done
 cp uploads/$run/*.pdf uploads/$run/*.md docs/
-if test -f uploads/$run/V04_release.svg; then cp uploads/$run/V04_release.svg docs/; fi
+if test -d uploads/$run/report_assets; then cp uploads/$run/report_assets/* docs/; fi
 sed -i 's/\r$//' src/*.sh
 sha256sum src/*.py src/*.sh > logs/$run.sha256
 if [ '$Stage' != sync ]; then

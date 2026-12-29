@@ -1,0 +1,26 @@
+# 实验报告索引
+
+[项目首页](../README.md) · [源码索引](../experiments/README.md) · [归档规范](../AGENTS.md#实验归档规范) · [20 项任务研发路线](reference/ManipArena_20任务研发路线_H-JEPA_INTACT.pdf)
+
+按实验编号查找主报告，再从同一行进入复核指南、补充实验或静态图解。联合报告只存一份。表中的 V0.6 是设计方案，实验结果以各轮实测报告为准。
+
+| 实验 | 报告或方案 | 补充材料与复核 |
+|---|---|---|
+| V0.1 | [数据检查、回放与时间对齐](v0.1/V01.md) | [V0.1 至 V0.4 训练与推理图解](v0.4/ManipArena_积木颜色匹配_INTACT_V0.1-V0.4_训练与推理图解.pdf) |
+| V0.2 | [V0.2 至 V0.4 首轮训练对照](v0.2/V02_V04.md) | [数据检查与复现](v0.1/V01.md) |
+| V0.3 | [INTACT 历史动作与误差累积](v0.3/V03_history.md) | [首轮联合对照](v0.2/V02_V04.md) |
+| V0.4 | [重新观测](v0.4/V04_observe.md) · [识别、阶段与目标生成](v0.4/V04.md) · [轨迹约束与官方仿真](v0.4/V04_trajectory.md) | [完整报告 PDF](v0.4/V04_trajectory.pdf) · [抬升与撤臂曲线](v0.4/V04_release.svg) · [首轮联合对照](v0.2/V02_V04.md) |
+| V0.4 扩展 | [布局 43](v0.4/V04_layout43.md) · [跨布局泛化](v0.4/V04_generalization.md) · [异常恢复](v0.4/V04_recovery.md) | [恢复实验代码对照](../experiments/v0.4/04_recovery/README.md) |
+| V0.5 | [阶段历史、原子技能与独立验证](v0.5/V05.md) | [实验源码](../experiments/v0.5/) |
+| V0.5.1 | [任务条件网络与指定目标抓取](v0.5.1/V051_V052.md) | 与 V0.5.2 首轮合并报告 |
+| V0.5.2 | [Actor 解冻与消融](v0.5.1/V051_V052.md) · [成对示范与相对目标](v0.5.2/V052_supplement.md) | [训练说明](v0.5.2/train52.md) · [成对示范复核](v0.5.2/V052_pair_guide.md) |
+| V0.5.3 | [夹持验证与重抓](v0.5.3/V053.md) · [长距离搬运与滑落](v0.5.3/V053_supplement.md) · [同状态恢复决策](v0.5.3/V053_recovery.md) | [首轮指南](v0.5.3/V053_guide.md) · [搬运补测指南](v0.5.3/V053_supplement_guide.md) · [恢复决策指南](v0.5.3/V053_recovery_guide.md) |
+| V0.5.4 | [三任务优先级](v0.5.4/V054_priorities.md) · [三任务首轮实验](v0.5.4/V054.md) | [接口](v0.5.4/V054_interface.md) · [离线回放](v0.5.4/V054_replay.md) · [观测验证](v0.5.4/V054_vobs.md) · [复核指南](v0.5.4/V054_guide.md) |
+| V0.6 设计 | [H-JEPA 分层规划与 INTACT 技能控制](v0.6/V06.md) | [架构图](v0.6/architecture.svg) · [PDF](v0.6/V06.pdf) · [HTML](v0.6/V06.html) · [统计协议](../v06/) |
+
+## 阅读与复核
+
+- 历史报告保留当轮实验条件和结论。先核对评估对象、样本数和环境，再跨版本比较。离线误差、单块夹持、完整分拣与真机得分分别报告。
+- 报告中的 `results/` 链接指向仓库根目录的本地结果副本。GitHub 不存放这些原始数据、日志和回放。PDF 和 HTML 为归档快照，更新以 Markdown 为准。
+- `V04.md` 和 `V04_recovery.md` 按原文归档，文中的旧链接按原目录编写。可直接查阅[恢复代码对照](../experiments/v0.4/04_recovery/README.md)，或在仓库根目录运行 `python -B -m experiments v04-links`，打开 `tmp/v04-links/` 内带有本地链接的阅读副本。
+- 本地从项目根目录运行 `python -B -m experiments list`，按历史脚本名定位文件。复核已取回的数据可运行 `python -B -m experiments verify_report45.py`。

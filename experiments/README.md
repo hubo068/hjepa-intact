@@ -1,25 +1,31 @@
 # 按实验编号查找代码
 
+[按编号查看实验报告](../reports/README.md) · [归档规范](../AGENTS.md#实验归档规范)
+
 先选报告版本，再按研究问题进入子目录。每组的源码、调度脚本、测试和必要的网页模板放在一起，保留原文件名，方便与 A10 日志及历史报告核对。比如要找 V0.5.2 的成对示范，请进入 [02_paired](v0.5.2/02_paired/)，其中脚本的历史尾号为 `53`。
 
 | 实验 | 代码目录 | 主要入口或线索 | 对应说明 |
 |---|---|---|---|
-| V0.1 | [数据与回放](v0.1/) | `audit.py`、`prepare.sh`、`replay.py` | [首轮记录](../README.md) |
-| V0.2 | [视觉特征与策略](v0.2/) | `features.py`、`policy.py` | [首轮记录](../README.md) |
-| V0.3 | [INTACT](v0.3/) | `intact.py`、`test_intact.py` | [首轮记录](../README.md) |
-| V0.4 | [目标、轨迹与仿真](v0.4/01_foundation/) | `goal.py`、`observe.py`、尾号 `04` | [轨迹与仿真](../V04_trajectory.md) |
-| V0.4 | [跨侧抓取](v0.4/02_cross_arm/) | `run43.py`、`control43.py` | [布局 43](../V04_layout43.md) |
-| V0.4 | [随机布局泛化](v0.4/03_generalization/) | `bench44.py`、`protocol44.py` | [泛化测试](../V04_generalization.md) |
-| V0.4 | [异常恢复](v0.4/04_recovery/) | `learn45.py`、`control45.py` | [恢复决策](../V04_recovery.md) |
-| V0.5 | [任务条件与原子技能](v0.5/) | `skillfit50.py`、`execute50.py` | [技能消融](../V05.md) |
-| V0.5.1 | [指定目标与闭环](v0.5.1/) | `condition51.py`、`study51.py` | [联合报告](../V051_V052.md) |
-| V0.5.2 | [解冻微调](v0.5.2/01_finetune/) | `train52.py`、`cache52.py` | [训练说明](../train52.md) |
-| V0.5.2 | [成对示范和相对目标](v0.5.2/02_paired/) | `study53.py`、`net53.py` | [成对示范](../V052_pair_guide.md) |
-| V0.5.3 | [夹持验证与重抓](v0.5.3/01_verifier/) | `verifier54.py`、`trial54.py` | [首轮验证](../V053_guide.md) |
-| V0.5.3 | [长距离搬运与滑落](v0.5.3/02_transport/) | `study55.py`、`trial55.py`、`55c`、`55w` | [搬运补测](../V053_supplement_guide.md) |
-| V0.5.3 | [同状态恢复决策](v0.5.3/03_recovery/) | `trial56.py`、`fitvalue56.py`、`score56.py` | [恢复补测](../V053_recovery_guide.md) |
-| V0.5.4 | 开发中 | 新代码按版本归入 `experiments/v0.5.4/` | [三任务计划](../V054_priorities.md) |
-| V0.6 | [分层规划与统计协议](../v06/) | `protocol60.py` | [设计方案](../V06.md) |
+| V0.1 | [数据与回放](v0.1/) | `audit.py`、`prepare.sh`、`replay.py` | [首轮记录](../reports/v0.1/V01.md) |
+| V0.2 | [视觉特征与策略](v0.2/) | `features.py`、`policy.py` | [首轮记录](../reports/v0.2/V02_V04.md) |
+| V0.3 | [INTACT](v0.3/) | `intact.py`、`test_intact.py` | [首轮记录](../reports/v0.3/V03_history.md) |
+| V0.4 | [目标、轨迹与仿真](v0.4/01_foundation/) | `goal.py`、`observe.py`、尾号 `04` | [轨迹与仿真](../reports/v0.4/V04_trajectory.md) |
+| V0.4 | [跨侧抓取](v0.4/02_cross_arm/) | `run43.py`、`control43.py` | [布局 43](../reports/v0.4/V04_layout43.md) |
+| V0.4 | [随机布局泛化](v0.4/03_generalization/) | `bench44.py`、`protocol44.py` | [泛化测试](../reports/v0.4/V04_generalization.md) |
+| V0.4 | [异常恢复](v0.4/04_recovery/) | `learn45.py`、`control45.py` | [恢复决策](../reports/v0.4/V04_recovery.md) |
+| V0.5 | [任务条件与原子技能](v0.5/) | `skillfit50.py`、`execute50.py` | [技能消融](../reports/v0.5/V05.md) |
+| V0.5.1 | [指定目标与闭环](v0.5.1/) | `condition51.py`、`study51.py` | [联合报告](../reports/v0.5.1/V051_V052.md) |
+| V0.5.2 | [解冻微调](v0.5.2/01_finetune/) | `train52.py`、`cache52.py` | [训练说明](../reports/v0.5.2/train52.md) |
+| V0.5.2 | [成对示范和相对目标](v0.5.2/02_paired/) | `study53.py`、`net53.py` | [成对示范](../reports/v0.5.2/V052_pair_guide.md) |
+| V0.5.3 | [夹持验证与重抓](v0.5.3/01_verifier/) | `verifier54.py`、`trial54.py` | [首轮验证](../reports/v0.5.3/V053_guide.md) |
+| V0.5.3 | [长距离搬运与滑落](v0.5.3/02_transport/) | `study55.py`、`trial55.py`、`55c`、`55w` | [搬运补测](../reports/v0.5.3/V053_supplement_guide.md) |
+| V0.5.3 | [同状态恢复决策](v0.5.3/03_recovery/) | `trial56.py`、`fitvalue56.py`、`score56.py` | [恢复补测](../reports/v0.5.3/V053_recovery_guide.md) |
+| V0.5.4 | [观测与计分](v0.5.4/01_interface/) | `interface57.py`、`test_interface57.py` | [接口与测试](../reports/v0.5.4/V054_interface.md) |
+| V0.5.4 | [旧版仿真示范](v0.5.4/02_offline/) | `replay57.py`、`replay57_verify.py` | [离线回放](../reports/v0.5.4/V054_replay.md) |
+| V0.5.4 | [夹持验证器](v0.5.4/03_verifier/) | `vobs57fit.py`、`vobs57eval.py` | [旁路结果](../reports/v0.5.4/V054_vobs.md) |
+| V0.5.4 | [三任务仿真](v0.5.4/04_isaac/) | `bench57.py`、`sort57.py`、`anchor57.py` | [首轮结果](../reports/v0.5.4/V054.md) |
+| V0.5.4 | [配对复核与图表](v0.5.4/05_analysis/) | `report57.py`、`verify57.py`、`gallery57.py` | [配对与复核](../reports/v0.5.4/V054.md) |
+| V0.6 | [分层规划与统计协议](../v06/) | `protocol60.py` | [设计方案](../reports/v0.6/V06.md) |
 | 跨版本 | [共享入口](shared/) | `env.sh`、`train.py`、`diagnose.py` | [项目说明](../README.md) |
 
 ## 运行与部署

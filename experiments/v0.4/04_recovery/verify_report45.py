@@ -9,16 +9,22 @@ import re
 def main():
     root=Path(__file__).resolve().parent
     if root.name=='04_recovery': root=root.parents[2]
-    if root.name=='src' and (root.parent/'docs').is_dir():
-        root=root.parent/'docs'
-    md=(root/'V04_recovery.md').read_text(encoding='utf-8')
-    links=set(re.findall(r'\]\(([^)]+)\)',md))
+    server = root.name == 'src'
+    docs = root.parent/'docs' if server else root/'reports/v0.4'
+    report = docs/'V04_recovery.md'
+    md = report.read_text(encoding='utf-8')
+    links = set(re.findall(r'\]\(([^)]+)\)', md))
     for link in links:
-        if re.fullmatch(r'\w+45\.py', link):
-            assert Path(__file__).with_name(link).is_file(),link
+        if link.startswith('https://'):
             continue
-        assert (root/link).is_file(),link
-    base=root/'results/runs/v045_report'
+        if not server and link.startswith('results/'):
+            path = root/link
+        elif not server and re.fullmatch(r'\w+45\.py', link):
+            path = Path(__file__).with_name(link)
+        else:
+            path = docs/link
+        assert path.is_file(),link
+    base = (root.parent if server else root/'results')/'runs/v045_report'
     tests=set()
     seeds=set()
     train=set(json.loads((base/'training.json').read_text())['seeds'])
@@ -58,7 +64,7 @@ def main():
             assert any(str(seed) in line and text in line for line in md.splitlines() if line.startswith('|')), (seed,text)
     assert len(tests)==130 and len(seeds)==20
     print(len(tests),'episodes,',len(seeds),'fresh layouts,',len(links),'valid links')
-    print(hashlib.sha256((root/'V04_recovery.md').read_bytes()).hexdigest())
+    print(hashlib.sha256(report.read_bytes()).hexdigest())
 
 
 if __name__=='__main__':
