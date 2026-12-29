@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="780" viewBox="0 0 1190 780" role="img">
+<title>改变训练目标，整局成功率变了多少？</title><desc>每行用前组减后组。点为交接连续整局的配对差，横线为按 20 个布局重采样的 95% 区间。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1190" height="780" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.5    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">改变训练目标，整局成功率变了多少？</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">每行用前组减后组。点为交接连续整局的配对差，横线为按 20 个布局重采样的 95% 区间。</text>
+<text x="32" y="178" font-size="18" text-anchor="start" fill="#142f42" font-weight="700">比较组</text>
+<text x="472" y="178" font-size="18" text-anchor="middle" fill="#142f42" font-weight="700">差值（百分点）</text>
+<text x="880" y="178" font-size="18" text-anchor="middle" fill="#142f42" font-weight="700">配对差  [95% 区间]</text>
+<text x="1100" y="178" font-size="18" text-anchor="middle" fill="#142f42" font-weight="700">校正后 p</text>
+<rect x="24" y="205" width="1136" height="58" rx="0" fill="#f5f8fa"/>
+<rect x="24" y="321" width="1136" height="58" rx="0" fill="#f5f8fa"/>
+<rect x="24" y="437" width="1136" height="58" rx="0" fill="#f5f8fa"/>
+<rect x="24" y="553" width="1136" height="58" rx="0" fill="#f5f8fa"/>
+<rect x="250.0" y="198" width="1" height="470" rx="0" fill="#dee7ed"/>
+<text x="250.0" y="694" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">-30</text>
+<rect x="361.0" y="198" width="1" height="470" rx="0" fill="#dee7ed"/>
+<text x="361.0" y="694" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">-15</text>
+<rect x="472.0" y="198" width="2" height="470" rx="0" fill="#7f91a3"/>
+<text x="472.0" y="694" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">0</text>
+<rect x="583.0" y="198" width="1" height="470" rx="0" fill="#dee7ed"/>
+<text x="583.0" y="694" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">15</text>
+<rect x="694.0" y="198" width="1" height="470" rx="0" fill="#dee7ed"/>
+<text x="694.0" y="694" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">30</text>
+<text x="32" y="240" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split − BC</text>
+<rect x="435.0" y="232" width="160.33333333333337" height="4" rx="0" fill="#116a62"/>
+<rect x="434.0" y="226" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="594.3333333333334" y="226" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="514.3333333333334" y="227" width="14" height="14" rx="7" fill="#116a62"/>
+<text x="880" y="240" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+6.7  [-5.0, +16.7]</text>
+<text x="1100" y="240" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="32" y="298" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split − I00</text>
+<rect x="385.6666666666667" y="290" width="111.0" height="4" rx="0" fill="#a5412a"/>
+<rect x="384.6666666666667" y="284" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="495.6666666666667" y="284" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="440.3333333333333" y="285" width="14" height="14" rx="7" fill="#a5412a"/>
+<text x="880" y="298" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">-3.3  [-11.7, +3.3]</text>
+<text x="1100" y="298" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="32" y="356" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split − I10</text>
+<rect x="410.3333333333333" y="348" width="160.33333333333331" height="4" rx="0" fill="#116a62"/>
+<rect x="409.3333333333333" y="342" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="569.6666666666666" y="342" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="477.3333333333333" y="343" width="14" height="14" rx="7" fill="#116a62"/>
+<text x="880" y="356" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+1.7  [-8.3, +13.3]</text>
+<text x="1100" y="356" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="32" y="414" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">I11 − I00</text>
+<rect x="299.33333333333337" y="406" width="160.33333333333331" height="4" rx="0" fill="#a5412a"/>
+<rect x="298.33333333333337" y="400" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="458.6666666666667" y="400" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="378.6666666666667" y="401" width="14" height="14" rx="7" fill="#a5412a"/>
+<text x="880" y="414" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">-11.7  [-23.3, -1.7]</text>
+<text x="1100" y="414" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">0.750</text>
+<text x="32" y="472" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">I11 − I01</text>
+<rect x="385.6666666666667" y="464" width="172.66666666666669" height="4" rx="0" fill="#116a62"/>
+<rect x="384.6666666666667" y="458" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="557.3333333333334" y="458" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="465.0" y="459" width="14" height="14" rx="7" fill="#116a62"/>
+<text x="880" y="472" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+0.0  [-11.7, +11.7]</text>
+<text x="1100" y="472" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="32" y="530" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">I11 − I10</text>
+<rect x="336.33333333333337" y="522" width="172.66666666666663" height="4" rx="0" fill="#a5412a"/>
+<rect x="335.33333333333337" y="516" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="508.0" y="516" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="415.6666666666667" y="517" width="14" height="14" rx="7" fill="#a5412a"/>
+<text x="880" y="530" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">-6.7  [-18.3, +5.0]</text>
+<text x="1100" y="530" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="32" y="588" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Weak − I11</text>
+<rect x="435.0" y="580" width="135.66666666666663" height="4" rx="0" fill="#116a62"/>
+<rect x="434.0" y="574" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="569.6666666666666" y="574" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="489.6666666666667" y="575" width="14" height="14" rx="7" fill="#116a62"/>
+<text x="880" y="588" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+3.3  [-5.0, +13.3]</text>
+<text x="1100" y="588" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="32" y="646" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split − Weak</text>
+<rect x="435.0" y="638" width="148.0" height="4" rx="0" fill="#116a62"/>
+<rect x="434.0" y="632" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="582.0" y="632" width="2" height="16" rx="0" fill="#116a62"/>
+<rect x="502.0" y="633" width="14" height="14" rx="7" fill="#116a62"/>
+<text x="880" y="646" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+5.0  [-5.0, +15.0]</text>
+<text x="1100" y="646" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="32" y="734" font-size="17" text-anchor="start" fill="#486078" font-weight="400">每个布局先平均三个训练种子的成败，再做双侧精确符号翻转检验。八个主要比较统一做 Holm 校正。</text>
+<text x="32" y="761" font-size="17" text-anchor="start" fill="#486078" font-weight="400">区间未经多重校正。结果只适用于这一批工程筛查布局，未检出差异也不能证明两组等效。</text>
+</svg>
