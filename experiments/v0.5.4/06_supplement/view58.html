@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V0.5.4 · 三色分拣逐局复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f5f7f8;color:#132e40;max-width:1120px;padding:28px 18px 50px;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}h1{font-weight:650;letter-spacing:-.6px;font-size:27px;margin:8px 0}h2{font-size:18px;margin:18px 0 8px}p{color:#475f6c;margin:5px 0 15px}.tag{font-weight:700;font-size:12px;letter-spacing:1px;color:#047568}section,.panel{padding:16px;background:white;border:1px solid #dfe6e9;border-radius:12px;margin-top:12px;overflow:auto}.inputs,.figs{display:flex;flex-wrap:wrap;gap:12px;align-items:center}label{display:flex;gap:7px;align-items:center}select,button{font:inherit;color:inherit;background:white;border:1px solid #bbced4;border-radius:7px;padding:6px 8px}button{cursor:pointer}button:hover,button:focus{border-color:#087c71;background:#edf7f6}.figs>div{flex:auto;padding:10px 15px;border-radius:8px;background:#f4f7f8;min-width:130px}.figs strong{display:block;font-size:24px;font-weight:650}table{min-width:100%;text-align:center;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:6px 9px;border-bottom:1px solid #e7edf0}th{color:#526672;font-size:13px}td:first-child,th:first-child{text-align:left}td>button{min-width:49px;padding:4px 7px;border:none}td>button[aria-pressed=true]{outline:2px solid #284e69;outline-offset:1px}.ok,.win{background:#daf3eb;color:#005445}.no,.loss{background:#fbe8df;color:#923318}.eq{color:#6c808c}small{display:block;font-size:13px;color:#536b7a;margin-top:10px}#detail{padding:2px 0;overflow:auto}#layout{font-weight:600}#grid{overflow:auto}a{color:#006d63}
+</style>
+<body>
+<div class="tag">MANIPARENA　/　V0.5.4　/　ISAAC SIM 延长回合</div>
+<h1>同一起点，哪种方法完成了三色分拣？</h1>
+<p>每栏使用同一批 20 个布局。五组主对照只更换右臂红、绿拾取动作来源。原控制与补充工程组另有时序或撤回差异。</p>
+<section>
+<div class="inputs">
+<label>布局<select id="split"><option value="fresh">新布局</option><option value="dev">开发布局</option></select></label>
+<label>方法 A<select id="a"></select></label><label>方法 B<select id="b"></select></label>
+<label>判据<select id="field"><option value="ok">完整通过</option><option value="run">加严连续通过</option><option value="native">曾触发原生条件</option><option value="placement">末段放稳且撤回</option></select></label>
+</div>
+<p id="criterion"></p>
+<div class="figs" id="figs"></div>
+<small>新增与损失按 A 相对 B 计算。切换方法仅供逐局排查，显著性检验以预设的四项主比较为准。</small>
+</section>
+<section>
+<div class="inputs"><h2>逐色证据</h2><label>布局编号<select id="layout"></select></label></div>
+<div id="detail"></div>
+<small>颜色栏按首次未达标环节显示。连续要求拾取末 15 步与搬运 45 步均近手且抬高。间距为实测双夹持点的最小距离，保护表示命令触发双臂间距限制的步数。</small>
+</section>
+<section>
+<h2>全体配对结果</h2>
+<p>点击任一格，在上方查看该布局。格内数字是间距保护步数。</p>
+<div id="grid"></div>
+</section>
+<small>单训练种子 601。未尝试失败恢复。原生条件命中后继续仿真至撤回，不计为真机成绩。</small>
+<script>
+const data=/*PAIRED*/{};
+const nameOf={Geo:"几何",End:"末点插值",BC:"BC",Head:"冻结 Actor",Full:"微调 Actor",Base:"原控制",Timing:"只改时序",NoEdge:"去边缘修正",Wrist:"只稳腕和高度",Clear:"稳腕＋先抬后撤"};
+const el=id=>document.getElementById(id),val=id=>el(id).value;
+const options=ks=>ks.map(k=>'<option value="'+k+'">'+(nameOf[k]||k)+'</option>').join('');
+function choose(){
+ const d=data[val("split")],names=Object.keys(d);
+ el("a").innerHTML=el("b").innerHTML=options(names);
+ el("a").value="Full";el("b").value=d.Head?"Head":"Base";
+ el("layout").innerHTML=options(Object.keys(d.Full));
+ render();
+}
+function table(headers,body){return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'}
+function render(){
+ const f=val("field"),d=data[val("split")],a=val("a"),b=val("b"),t=val("layout"),s=Object.keys(d[a]);
+ const count=g=>s.filter(g).length,delta=k=>Number(d[a][k][f])-Number(d[b][k][f]);
+ el("criterion").textContent={ok:"逐色都有拾取和搬运证据，末段稳定放置、脱手，双臂撤回。",run:"完整通过，且三色均保持连续 60 步抬高近手。",native:"三色同时位于目标区域且速度达标，可能只命中一瞬。",placement:"只考察最后的稳定位置、脱手和撤回，不要求中途持有证据。"}[f];
+ el("figs").innerHTML=[["A · "+nameOf[a],count(k=>d[a][k][f])+"/20"],["B · "+nameOf[b],count(k=>d[b][k][f])+"/20"],["新增成功",count(k=>delta(k)>0)],["新增失败",count(k=>delta(k)<0)],["净差",5*(count(k=>delta(k)>0)-count(k=>delta(k)<0))+" 个百分点"]].map(p=>'<div>'+p[0]+'<strong>'+p[1]+'</strong></div>').join('');
+ const row=g=>{
+  const r=d[g][t];
+  const colors=["red","yellow","green"].map(c=>{
+   const v=r.colors[c],i=v.slice(0,5).indexOf(false);
+   const label=i<0?(v[5]?"通过":"连续中断"):["目标缺失","拾取","搬运","放稳","释放"][i];
+   return '<td class="'+(i<0&&v[5]?'ok':'no')+'">'+label+'</td>';
+  }).join('');
+  return '<tr><td>'+nameOf[g]+'</td><td>'+r.timing.join(" / ")+'</td>'+colors+'<td>'+r.minmm+' mm</td><td>'+r.sep+'</td><td>'+(r[f]?'通过':'未过')+'</td></tr>';
+ };
+ el("detail").innerHTML=table(["方法","三色起始包","红","黄","绿","最小间距","保护步","所选判据"],[a,b].map(row).join(''));
+ const groups=Object.keys(d);
+ el("grid").innerHTML=table(["布局编号","A 对 B",...groups.map(k=>nameOf[k])],s.map(k=>{
+  const i=delta(k)+1;
+  return '<tr><td>'+k+'</td><td class="'+["loss","eq","win"][i]+'">'+["损失","相同","新增"][i]+'</td>'+groups.map(g=>{
+   const r=d[g][k],m=r[f]?"✓":"×";
+   return '<td><button aria-label="'+nameOf[g]+' '+k+' '+m+'" class="'+(r[f]?'ok':'no')+'" aria-pressed="'+(k===t)+'" data-seed="'+k+'">'+m+'　'+r.sep+'</button></td>';
+  }).join('')+'</tr>';
+ }).join(''));
+}
+el("grid").onclick=e=>{let k=e.target.dataset.seed;if(k){el("layout").value=k;render();el("layout").focus()}};
+el("split").onchange=choose;for(let k of ["a","b","field","layout"])el(k).onchange=render;
+choose();
+</script></body></html>
