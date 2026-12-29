@@ -1,5 +1,7 @@
 # 实验报告索引
 
+[实验报告与对话摘要写作规范](reference/REPORT_TEMPLATE.md)
+
 [项目首页](../README.md) · [源码索引](../experiments/README.md) · [归档规范](../AGENTS.md#实验归档规范) · [20 项任务研发路线](reference/ManipArena_20任务研发路线_H-JEPA_INTACT.pdf)
 
 按实验编号查找主报告，再从同一行进入复核指南、补充实验或静态图解。联合报告只存一份。表中的 V0.6 是设计方案，实验结果以各轮实测报告为准。
