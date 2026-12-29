@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三色分拣 · 首次告警后的恢复选择</title>
+<style>
+:root{--ink:#182f37;--muted:#536974;--line:#dce4e7;--sand:#f3f6f6;--gain:#006954;--loss:#a34024;--mint:#dff3eb;--peach:#faece4;--blue:#3f5199;--accent:#127569;--lav:#eff1fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;margin:auto;padding:23px 3vw 32px}
+header,.row,.tools,.seg,.key{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header,.row{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,2.3vw,30px);line-height:1.4}
+h2{font-size:18px}h3{font-size:15px}
+p,small,.muted{color:var(--muted)}small{font-size:12px}
+.kicker{font-size:12px;color:var(--gain);font-weight:700;letter-spacing:1.6px;margin-bottom:4px}
+header{margin-bottom:16px}
+header p{max-width:540px}
+button,input,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #c8d4d9;background:#fff;border-radius:7px;padding:6px 10px;max-width:100%}
+button:hover,select:hover{border-color:var(--accent);background:#eef8f5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #da9130;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+input{width:132px;cursor:text}
+label,.seg{display:flex;gap:7px;align-items:center;white-space:nowrap}
+.seg{border:1px solid #c9d6db;gap:0;border-radius:7px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:6px 11px;font-weight:600}
+.seg button[aria-pressed=true]{color:#fff;background:var(--ink)}
+section,.panel{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.overview{display:grid;grid-template-columns:1.04fr 1.35fr;gap:14px;margin-bottom:16px}
+.panel{padding:15px 19px}
+.bars{display:grid;gap:6px;margin-top:11px}
+.bar{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:9px;border-radius:4px;background:#e9eff0;overflow:hidden}
+.bar i span{display:block;height:100%;background:#91a6af;border-radius:4px}
+.bar b{text-align:right}
+.bar.focus i span{background:var(--accent)}
+.bar.ref i span{background:#6377bd}
+.ref{color:var(--blue)}.focus,.good{color:var(--gain)}.bad{color:var(--loss)}
+#stats table{margin:6px 0}
+#stats th,#stats td{font-size:13px;padding:6px 5px}
+#stats th:first-child,#stats td:first-child{text-align:left}
+.panel p{font-size:12px}
+.head{padding:14px 17px 10px}
+.head p{font-size:13px;margin-top:5px}
+.tools{gap:9px 16px}
+#chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 17px 12px}
+#chips button{border:1px solid var(--line);border-radius:7px;font-size:13px}
+#chips b{margin-left:8px}
+#chips button[aria-pressed=true]{background:#e8f5f0;border-color:#77b6a4;color:#036653}
+.filters{padding:10px 17px;border-top:1px solid var(--line)}
+.legend{font-size:12px;margin:0 17px 10px}
+.scroll{overflow:auto}
+#list{max-height:62vh}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center;white-space:nowrap}
+th,td{padding:9px 8px;border-bottom:1px solid #e5eaed;line-height:1.5}
+th{font-size:13px;font-weight:600}
+th small,td small{display:block;font-weight:400}
+thead th{background:#f0f4f5;position:sticky;top:0;z-index:2;border-bottom-color:#cfdbdf}
+thead th.ref{background:#e6ebf9}thead th.focus{background:#ddf1ea}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:nth-child(even){background:#fafbfb}
+#matrix tbody tr{cursor:pointer}
+#matrix tbody tr:hover{background:#f1f8f5}
+#matrix td{font-size:13px;padding:8px 7px}
+#matrix td:nth-child(3){background:#eff2fd66}
+#matrix td:nth-child(4){background:#e8f7f288}
+#matrix button{padding:5px 3px;border:none;background:none;font-weight:650;color:#245d79;text-decoration:underline;text-underline-offset:4px}
+#matrix th:first-child,#matrix td:first-child,.detail th:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line);background:white}
+#matrix thead th:first-child,.detail thead th:first-child{z-index:3;background:#f0f4f5}
+#matrix .win td:first-child{box-shadow:inset 4px 0 var(--gain)}
+#matrix .lose td:first-child{box-shadow:inset 4px 0 var(--loss)}
+#matrix .shared td{font-size:13px}
+.cell{display:inline-block;border-radius:5px;min-width:30px;padding:2px 6px;font-weight:650;text-align:center}
+.yes{color:var(--gain);background:var(--mint)}
+.no{color:var(--loss);background:var(--peach)}
+.cell.na{color:#657681;background:#eaf0f2}
+#matrix .hit .cell{outline:2px solid var(--ink);outline-offset:1px}
+.changed{color:#87490a;font-weight:650}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.c0{background:#c73c3c}.c1{background:#e4a813}.c2{background:#20805d}
+#empty{padding:25px;text-align:center}
+footer{font-size:12px;padding:12px 0;color:var(--muted)}
+details{margin:10px 0 0}
+summary{cursor:pointer;color:#245d79}
+details p{margin-top:5px}
+dialog{padding:0;width:min(1160px,96vw);max-height:94dvh;border:0;border-radius:14px;color:inherit;background:white}
+dialog::backdrop{background:#092731a8}
+dialog[open]{display:flex;flex-direction:column}
+.dialogbar{padding:12px 18px;border-bottom:1px solid var(--line);flex:none}
+#body{padding:14px 18px 18px;overflow:auto}
+dialog p{font-size:13px}
+.callout{background:#eef6f4;padding:10px 13px;border-radius:8px;border-left:3px solid var(--accent)}
+.callout p{margin-top:4px}
+.dialogtitle{margin:15px 0 7px}
+.detail{border:1px solid var(--line);border-radius:8px}
+.detail td,.detail th{font-size:13px;padding:7px}
+.detail th:first-child{text-align:left;padding-left:12px}
+.detail .old>*{border-top:2px solid #aab7c0;background:#f5f6f7}
+.detail td small{font-size:11px}
+.pred thead th,.pred thead th:first-child{background:var(--lav)}
+.pred .chosen,.pred .chosen th:first-child{background:#eeeffa;color:#253d88;font-weight:650}
+.detail .ref,.detail .focus{display:inline-block;font-weight:700;margin-left:5px;font-size:12px}
+.detail .note{color:#785221}
+.foot{margin-top:6px;font-size:12px}
+@media(max-width:1000px){.overview{grid-template-columns:1fr}.bars{grid-template-columns:1fr 1fr;gap:6px 22px}.panel{padding:13px}}
+@media(max-width:680px){body{font-size:13px}main{padding:14px 8px}.overview{gap:9px}.bars{grid-template-columns:1fr}.panel,.dialogbar,#body{padding:10px}#stats td,#stats th{font-size:12px;padding:6px 4px}.head,.filters{padding:10px}#chips{padding:0 10px 10px}.tools{gap:7px}.legend{margin:0 10px 10px}label{gap:4px}button,input,select,.seg button{padding:6px 8px}input{width:113px}th,td{padding:7px 5px}h2{font-size:16px}.dialogbar .tools{gap:5px}.dialogbar button{padding:5px 6px}.dialogbar .seg button{padding:5px 6px}#matrix td{padding:7px 5px}.dialogbar .row{gap:6px}.cell{min-width:25px}dialog{width:98vw;max-height:97dvh}.dialogtitle{margin-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker">MANIPARENA　/　ISAAC SIM　/　V0.5.4</div><h1>三色分拣 · 首次告警后的恢复选择</h1></div>
+<p>100 个新布局。只改变首次告警时的动作，后续告警统一按固定规则处理。三色积木放稳脱手、双臂撤回，才算整局通过。</p>
+</header>
+<div class="overview">
+<div class="panel">
+<div class="row"><h2>整局通过率</h2><small>全部 100 个布局</small></div>
+<div id="bars" class="bars"></div>
+</div>
+<div class="panel">
+<div class="row"><h2>INTACT 相对各对照的差异</h2><small>按布局配对</small></div>
+<div id="stats" class="scroll"></div>
+<p>学习组先在每个布局内平均 3 个训练种子，再比较 100 个布局。区间来自配对重抽样，p 值经 Holm 校正。未显著不代表等效。</p>
+</div>
+</div>
+<section>
+<div class="head">
+<div class="row"><h2>逐局复核</h2>
+<div class="tools"><label class="ref">对照 <select id="ref">
+<option value="obs">去 Actor</option><option value="view">固定规则</option>
+<option value="regrab">常规重抓</option><option value="continue">继续搬运</option></select></label>
+<div class="key">训练种子 <div class="seg" id="seed" role="group" aria-label="训练种子"></div></div></div>
+</div>
+<p>下表按所选训练种子展示。无告警时所有方法共用整条轨迹。有告警时各方法共用告警前缀，读取事先选定的实测分支。选同一动作的方法共用结果。</p>
+</div>
+<div id="chips" aria-label="按全部布局计数并筛选"></div>
+<div class="row filters">
+<div class="tools">
+<label>筛选 <select id="filter">
+<option value="all">全部布局</option><option value="event">有告警</option><option value="shared">无告警</option>
+<option value="changed">决策不同</option><option value="diff">整局结果不同</option><option value="win">仅 INTACT 通过</option><option value="lose">仅对照通过</option>
+<option value="same">决策不同，整局同分</option><option value="solved">有分支通过，INTACT 未过</option>
+<option value="none">六个候选都未过</option><option value="switch">换臂分支实际换臂</option>
+<option value="old">新旧让行结果不同</option><option value="restore">继续分支与原轨迹结果不同</option>
+<option value="zero">清零 Actor 后选择改变</option>
+</select></label>
+<label>首告警 <select id="label"><option value="all">全部类型</option><option value="empty">抓空</option><option value="slip">滑落</option><option value="dip">下探</option></select></label>
+<label>布局 <input type="search" id="search" inputmode="numeric" placeholder="输入编号" autocomplete="off"></label>
+<button id="reset">重置筛选</button></div><strong id="count" aria-live="polite"></strong>
+</div>
+<p class="legend">点击编号查看实测与预测。<b class="good">✓ 通过</b>　<b class="bad">× 未过</b>　黑框为 INTACT 选择。右侧六列是首告警分支的整局结果，列头按有告警布局计数。</p>
+<div class="scroll" id="list"><table id="matrix" aria-label="按布局实测的候选结果与恢复选择"></table></div>
+<p id="empty" hidden>没有匹配的布局。请更换筛选条件或训练种子。</p>
+</section>
+<footer>顶部统计始终覆盖全部布局。下表优先显示整局结果不同的布局，其次为动作不同、有告警和无告警的布局。改变训练种子仅切换预先冻结的选择。
+<details><summary>如何理解动作、对照与统计</summary>
+<p>全部组的红绿拾取共用冻结的 Full 601 Actor。去 Actor 组仅在恢复头中屏蔽其特征。黄块由左臂几何控制，Actor 特征为零。两种恢复头各自训练。</p>
+<p>六个首动作依次为继续搬运、原位复抬、常规重抓、抬手让开视线后重抓、改变抓姿、尝试换臂。尝试换臂的分支会检查另一臂是否空闲及可达，可能仍使用原臂。固定规则遇到抓空或滑落时让开视线后重抓，遇到下探时原位复抬。后续告警均沿用固定规则。</p>
+<p>胜、负、平按每个布局的通过比例比较。差值为 INTACT 通过率减对照通过率。95% 区间由 20,000 次配对布局重抽样得到，三项主比较采用双侧精确符号翻转检验。常规重抓另作描述性对照。</p>
+</details></footer>
+</main>
+<dialog id="detail" aria-labelledby="title">
+<div class="dialogbar row">
+<h2 id="title"></h2>
+<div class="tools"><div class="seg" id="seed2" role="group" aria-label="详情训练种子"></div>
+<button id="prev">上一局</button><span id="position"></span><button id="next">下一局</button><button id="close">关闭</button></div>
+</div>
+<div id="body"></div>
+</dialog>
+<script>
+"use strict";
+const db=/*DATA*/{};
+const $=id=>document.getElementById(id), rows=db.layouts, keys=db.actions;
+const names={continue:"继续搬运",relift:"原位复抬",regrab:"常规重抓",view:"让开重抓",pose:"改变抓姿",switch:"尝试换臂",oldguard:"常规重抓 · 旧让行",obs:"去 Actor",intact:"INTACT",fixed:"固定规则"};
+const short=["继续","复抬","重抓","让开重抓","抓姿","换臂"], colors=["红","黄","绿"];
+const states={empty:"抓空",slip:"滑落",dip:"下探",unknown:"未知",held:"持有"};
+const group=m=>m==="view"?names.fixed:names[m];
+const pct=n=>(100*n).toFixed(1)+"%", signed=n=>(n>0?"+":"")+(100*n).toFixed(1);
+const num=(n,d=1)=>n.toFixed(d), sm=s=>"<small>"+s+"</small>";
+const sum=(arr,fn)=>arr.reduce((n,r)=>n+Number(fn(r)),0);
+const success=b=>b?"通过":"未过", grade=b=>b?"good":"bad";
+const badge=(b,long=false)=>'<span class="cell '+(b?"yes":"no")+'" aria-label="'+success(b)+'">'+(b?"✓":"×")+(long?" "+success(b):"")+"</span>";
+const dot=c=>'<i class="dot c'+c+'"></i>'+colors[c]+"块";
+const table=(fields,body)=>"<thead><tr>"+fields.map(f=>'<th scope="col">'+f+"</th>").join("")+"</tr></thead><tbody>"+body+"</tbody>";
+const active=rows.filter(r=>r.event);
+let sd=db.seeds[0], ref="obs", visible=[], at=0, predGroup="intact";
+const model=(m)=>m==="obs"||m==="intact"?m+"_"+sd:m;
+const picked=(r,m)=>keys[r.selected[model(m)]];
+const result=(r,m)=>r.event?r.branch[picked(r,m)]:r.original;
+const delta=r=>Number(result(r,"intact").passed)-Number(result(r,ref).passed);
+const changed=r=>!!r.event&&picked(r,"intact")!==picked(r,ref);
+const wins=r=>keys.filter(a=>r.branch[a].passed);
+const filters={
+ all:r=>true,event:r=>!!r.event,shared:r=>!r.event,changed,
+ diff:r=>delta(r)!==0,win:r=>delta(r)>0,lose:r=>delta(r)<0,
+ same:r=>changed(r)&&!delta(r),solved:r=>r.event&&wins(r).length>0&&!result(r,"intact").passed,
+ none:r=>r.event&&!wins(r).length,switch:r=>r.event&&r.branch.switch.switched,
+ old:r=>r.event&&r.branch.oldguard.passed!==r.branch.regrab.passed,
+ restore:r=>r.event&&r.original.passed!==r.branch.continue.passed,
+ zero:r=>r.event&&r.zero[model("intact")]!==r.selected[model("intact")]
+};
+function overview(){
+ const p=db.primary;
+ $("bars").innerHTML=["intact","obs","view","regrab","continue"].map(m=>{
+  const rate=p.rates[m],cls=m==="intact"?"focus":m==="obs"?"ref":"";
+  return '<div class="bar '+cls+'"><span>'+group(m)+(cls?" · 均值":"")+'</span><i><span style="width:'+pct(rate)+'"></span></i><b>'+pct(rate)+'</b></div>';
+ }).join("");
+ $("stats").innerHTML='<table aria-label="三项主比较">'+table(["对照","胜 / 负 / 平","差值（百分点）","95% 区间","校正 p"],
+ ["obs","view","continue"].map(m=>{
+  const d=p.paired[m];
+  return "<tr><td>"+group(m)+"</td><td>"+[d.wins,d.losses,d.ties].join(" / ")+'</td><td><b class="'+(d.delta?grade(d.delta>0):"")+'">'+signed(d.delta)+"</b></td><td>["+d.ci95.map(signed).join(", ")+"]</td><td>"+(d.p_holm<.001?"&lt;0.001":num(d.p_holm,3))+"</td></tr>";
+ }).join(""))+"</table>";
+}
+function choice(r,m){
+ const b=result(r,m);
+ return badge(b.passed)+" "+(r.event?names[picked(r,m)]:"共用轨迹");
+}
+function cell(r,i){
+ const d=delta(r),e=r.event,cl=d>0?"win":d<0?"lose":"";
+ const status=d>0?"仅 INTACT 通过":d<0?"仅对照通过":result(r,ref).passed?"均通过":"均未过";
+ const sub=changed(r)?'<small class="changed">决策不同</small>':sm(e?"决策相同":"无告警");
+ const observed=e?dot(e.c)+" · "+states[e.label]+sm("第 "+(e.q*5)+" 步后"):"共用轨迹";
+ const cells=e?keys.map(a=>'<td class="'+(picked(r,"intact")===a?"hit":"")+'" title="'+names[a]+" · "+success(r.branch[a].passed)+'">'+badge(r.branch[a].passed)+'</td>').join(""):'<td colspan="6" class="muted">无告警，未执行额外分支</td>';
+ return '<tr data-i="'+i+'" class="'+cl+'"><td><button aria-label="查看布局 '+r.seed+'">'+r.seed+'</button></td><td>'+observed+'</td><td>'+choice(r,ref)+'</td><td>'+choice(r,"intact")+'</td><td><b class="'+(d?grade(d>0):"muted")+'">'+status+'</b>'+sub+'</td>'+cells+'</tr>';
+}
+function seedButtons(){
+ const markup=db.seeds.map(s=>'<button data-s="'+s+'" aria-pressed="'+(sd===s)+'">'+s+'</button>').join("");
+ $("seed").innerHTML=$("seed2").innerHTML=markup;
+}
+function draw(){
+ ref=$("ref").value;
+ const f=$("filter").value,label=$("label").value,text=$("search").value.trim();
+ seedButtons();
+ const tabs={all:"全部",event:"有告警",shared:"无告警",changed:"决策不同",win:"仅 INTACT 通过",lose:"仅对照通过",none:"六个候选都未过"};
+ $("chips").innerHTML=Object.keys(tabs).map(k=>'<button data-f="'+k+'" aria-pressed="'+(f===k)+'">'+tabs[k]+"<b>"+rows.filter(filters[k]).length+"</b></button>").join("");
+ const priority=r=>4*Number(!!delta(r))+2*Number(changed(r))+Number(!!r.event);
+ visible=rows.filter(r=>filters[f](r)&&String(r.seed).includes(text)&&(label==="all"||(r.event&&r.event.label===label))).sort((a,b)=>priority(b)-priority(a)||a.seed-b.seed);
+ $("count").textContent=visible.length+" / "+rows.length+" 个布局";
+ const groupHead=(m,cls)=>'<th scope="col" class="'+cls+'">'+group(m)+sm(sum(rows,r=>result(r,m).passed)+" / "+rows.length)+'</th>';
+ const outcomes=keys.map(a=>'<th scope="col" title="'+names[a]+'">'+names[a]+sm(active.length?sum(active,r=>r.branch[a].passed)+" / "+active.length:"—")+'</th>').join("");
+ $("matrix").innerHTML='<thead><tr><th scope="col">布局编号</th><th scope="col">首次告警</th>'+groupHead(ref,"ref")+groupHead("intact","focus")+'<th scope="col">整局对比</th>'+outcomes+'</tr></thead><tbody>'+visible.map(cell).join("")+'</tbody>';
+ $("empty").hidden=visible.length>0;
+ $("list").scrollTop=0;
+}
+function measured(r){
+ const e=r.event, b=e?[...keys,"oldguard"]:["shared"];
+ const titles=["首动作","整局",...colors.map((c,i)=>dot(i)),"撤臂","首动作步数","定位","换臂","最小间距"+sm("毫米"),"过近步数","后续告警动作"];
+ const body=b.map(a=>{
+  const t=e?r.branch[a]:r.original;
+  const tags=e?["intact",ref].filter(m=>picked(r,m)===a).map(m=>'<span class="'+(m==="intact"?"focus":"ref")+'">'+(m==="intact"?"INTACT":"对照")+'</span>').join(""):"";
+  const name=e?names[a]:"共用轨迹";
+  const after=e?t.later.map(([c,i])=>colors[c]+"·"+short[i]).join("，"):"";
+  const found=e&&t.found!==null?(t.found?"找到":"未找到"):"—";
+  const switched=a==="switch"?(t.switched?"已换臂":"未换臂"):"—";
+  const gap='<td class="'+(t.near?"bad":"")+'">'+num(t.min_mm)+'</td><td>'+t.near+"</td>";
+  const aborted=e&&t.aborted.length?sm(t.aborted.map(c=>colors[c]).join("、")+"让行退出"):"";
+  return '<tr class="'+(a==="oldguard"?"old":"")+'"><th scope="row">'+name+(tags?sm(tags):"")+"</th><td>"+badge(t.passed,true)+"</td>"+[...t.pieces,t.home].map(v=>"<td>"+badge(v)+"</td>").join("")+"<td>"+(e?t.cost:"—")+"</td><td>"+found+"</td><td>"+switched+"</td>"+gap+"<td>"+(after||"—")+aborted+"</td></tr>";
+ }).join("");
+ return '<div class="scroll detail"><table aria-label="实测结果">'+table(titles,body)+'</table></div>';
+}
+function forecast(r){
+ const name=model(predGroup), p=r.pred[name], a=r.selected[name], zero=r.zero[name];
+ const titles=["候选动作","整局成功率","当前块成功率","放好件数","动作步数","选择分数","实测整局"];
+ const body=keys.map((k,i)=>'<tr class="'+(i===a?"chosen":"")+'"><th scope="row">'+names[k]+(i===a?'　✓ 选中':"")+'</th><td>'+pct(p.prob[i])+'</td><td>'+pct(p.piece[i])+'</td><td>'+num(p.count[i],2)+'</td><td>'+num(p.cost[i])+'</td><td>'+num(p.utility[i],4)+'</td><td>'+badge(r.branch[k].passed,true)+'</td></tr>').join("");
+ const note=predGroup==="obs"?"该恢复头的 Actor 输入始终置零。":r.event.c===1?"黄块由左臂执行，Actor 输入为零。":"在同一个恢复头中清零 Actor 特征后"+(zero===a?"仍选":"改选")+names[keys[zero]]+"。";
+ return '<div class="row dialogtitle"><h3 class="ref">告警时的模型预测 · '+sd+'</h3><div class="seg" id="predmodel" role="group" aria-label="预测模型">'+["intact","obs"].map(m=>'<button data-m="'+m+'" aria-pressed="'+(predGroup===m)+'">'+names[m]+'</button>').join("")+'</div></div><div class="scroll detail pred"><table aria-label="模型预测与整局实测">'+table(titles,body)+'</table></div><p class="foot">选择分数 = 整局成功率 + 0.20 × 当前块成功率 + 0.10 × 放好件数 / 3 − 0.10 × 动作步数 / 180。按未舍入的分数取最大值。'+note+'</p>';
+}
+let current;
+function show(r,keep=false){
+ if(!r)return;
+ current=r;
+ at=visible.indexOf(r);
+ const e=r.event, body=$("body"), pos=body.scrollTop;
+ $("title").textContent="布局 "+r.seed+" · "+(e?colors[e.c]+"块"+states[e.label]:"无告警");
+ $("position").textContent=at<0?"已移出筛选":(at+1)+" / "+visible.length;
+ $("prev").disabled=at<=0;
+ $("next").disabled=at<0||at===visible.length-1;
+ let intro, note="";
+ if(e){
+  const passed=wins(r), best=passed.map(a=>names[a]).join("、");
+  const header=dot(e.c)+" · 第 "+e.q*5+" 步后首次告警　在线判断为"+states[e.label]+"，事后运动学判定为"+states[e.truth]+"。";
+  intro='<div class="callout"><b>'+header+'</b><p>'+group(ref)+" 选"+names[picked(r,ref)]+"，"+success(result(r,ref).passed)+"。INTACT 选"+names[picked(r,"intact")]+"，"+success(result(r,"intact").passed)+"。"+(passed.length?"通过整局的候选为 "+best+"。":"六个候选均未通过整局。")+"</p></div>";
+  note='<p class="foot">原轨迹'+success(r.original.passed)+"，恢复快照后继续搬运"+success(r.branch.continue.passed)+"。表内优先比较同一起点的恢复分支。旧让行与常规重抓采用相同首动作，后续全程换用旧版让行器，仅供诊断。过近指实测双夹持点间距小于 105 毫米，不能据此确认碰撞。首动作步数只计该次计划，后续决策不计入。</p>";
+ }else{
+  intro='<div class="callout"><b>没有符合干预条件的首次告警。所有策略共用原轨迹，整局'+success(r.original.passed)+'。</b><p>此布局未触发恢复头，也未执行六个候选分支。共用结果在每种策略的 100 个布局中各计一次。</p></div>';
+ }
+ body.innerHTML=intro+'<div class="row dialogtitle"><h3>仿真实测 · '+(e?"首动作与后续整局结果":"共用轨迹")+'</h3><small>每块积木需放稳且脱手</small></div>'+measured(r)+note+(e?'<div id="pred">'+forecast(r)+'</div>':"");
+ const dialog=$("detail");
+ if(!dialog.open)dialog.showModal();
+ body.scrollTop=keep?pos:0;
+}
+function filter(k){
+ $("filter").value=k;$("label").value="all";$("search").value="";draw();
+}
+$("chips").onclick=e=>{const b=e.target.closest("button");if(b)filter(b.dataset.f)};
+$("reset").onclick=()=>filter("all");
+$("ref").onchange=$("filter").onchange=$("label").onchange=$("search").oninput=draw;
+$("seed").onclick=$("seed2").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ sd=Number(b.dataset.s);draw();
+ if($("detail").open)show(current,true);
+};
+$("matrix").onclick=e=>{const t=e.target.closest("tr[data-i]");if(t)show(visible[Number(t.dataset.i)])};
+$("body").onclick=e=>{
+ const b=e.target.closest("button[data-m]");if(!b)return;
+ predGroup=b.dataset.m;$("pred").innerHTML=forecast(current);
+};
+$("prev").onclick=()=>show(visible[at-1]);$("next").onclick=()=>show(visible[at+1]);
+$("close").onclick=()=>$("detail").close();
+overview();draw();
+</script>
+</body>
+</html>
