@@ -17,6 +17,7 @@
 | V0.5.3 | [夹持验证与重抓](v0.5.3/V053.md) · [长距离搬运与滑落](v0.5.3/V053_supplement.md) · [同状态恢复决策](v0.5.3/V053_recovery.md) | [首轮指南](v0.5.3/V053_guide.md) · [搬运补测指南](v0.5.3/V053_supplement_guide.md) · [恢复决策指南](v0.5.3/V053_recovery_guide.md) |
 | V0.5.4 | [三任务优先级](v0.5.4/V054_priorities.md) · [三任务首轮实验](v0.5.4/V054.md) | [接口](v0.5.4/V054_interface.md) · [离线回放](v0.5.4/V054_replay.md) · [观测验证](v0.5.4/V054_vobs.md) · [复核指南](v0.5.4/V054_guide.md) |
 | V0.5.4 | [绿块下探、双臂交接与五组配对实验](v0.5.4/V054_supplement.md) | [手位与关节曲线](v0.5.4/V054_supplement_diagnosis.svg) · [逐局复核，取回结果后可用](../results/runs/v054s2_report/pairs.html) |
+| V0.5.4 | [自然失手、自主重抓与五组配对](v0.5.4/V054_regrasp.md) | [逐局对照，取回结果后可用](../results/runs/v054c_report/paired.html) · [实验代码](../experiments/v0.5.4/07_regrasp/) |
 | V0.6 设计 | [H-JEPA 分层规划与 INTACT 技能控制](v0.6/V06.md) | [架构图](v0.6/architecture.svg) · [PDF](v0.6/V06.pdf) · [HTML](v0.6/V06.html) · [统计协议](../v06/) |
 
 ## 阅读与复核

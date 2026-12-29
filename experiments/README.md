@@ -26,6 +26,7 @@
 | V0.5.4 | [三任务仿真](v0.5.4/04_isaac/) | `bench57.py`、`sort57.py`、`anchor57.py` | [首轮结果](../reports/v0.5.4/V054.md) |
 | V0.5.4 | [配对复核与图表](v0.5.4/05_analysis/) | `report57.py`、`verify57.py`、`gallery57.py` | [配对与复核](../reports/v0.5.4/V054.md) |
 | V0.5.4 | [下探、时序与五组动作对照](v0.5.4/06_supplement/) | `schedule58.py`、`controller58.py`、`report58.py`、`verify58.py` | [补充实验](../reports/v0.5.4/V054_supplement.md) |
+| V0.5.4 | [滑落、验证器与自主重抓](v0.5.4/07_regrasp/) | `controller59.py`、`schedule59.py`、`report59.py`、`verifyresult59.py` | [重抓与三种子配对](../reports/v0.5.4/V054_regrasp.md) |
 | V0.6 | [分层规划与统计协议](../v06/) | `protocol60.py` | [设计方案](../reports/v0.6/V06.md) |
 | 跨版本 | [共享入口](shared/) | `env.sh`、`train.py`、`diagnose.py` | [项目说明](../README.md) |
 

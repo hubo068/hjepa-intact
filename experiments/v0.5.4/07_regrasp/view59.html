@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三色分拣 · 40 个新布局逐局复核</title>
+<style>
+*{box-sizing:border-box}body{max-width:1170px;margin:auto;padding:30px 14px;color:#18313d;background:#f5f7f6;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+h1{font-size:25px;margin:6px 0}p,small{color:#516976}section{padding:18px;background:white;border:1px solid #dce4e7;border-radius:10px;margin:12px 0;overflow:auto}
+label{display:inline-block;margin:5px 10px 5px 0}select,button{font:inherit;padding:6px;border-radius:5px;color:inherit;border:1px solid #c3d4d9;background:white;cursor:pointer}
+b{color:#007567}table{min-width:100%;font-variant-numeric:tabular-nums;text-align:center;border-collapse:collapse;white-space:nowrap}td,th{padding:5px 8px;border-bottom:1px solid #eaf0ee}th{text-align:center;font-size:13px;color:#566976}td:first-child{text-align:left}td button{width:100%;border:none}
+tr.active{outline:2px solid #487690;outline-offset:-2px}tr:hover{background:#f5f8fc}.ok{background:#d9f2eb;color:#005541}.no{background:#ffede4;color:#84351b}
+#score{background:#eff5f7;padding:12px;font-weight:600;margin:12px 0}
+</style>
+<body><b>MANIPARENA　/　ISAAC SIM　/　V0.5.4</b>
+<h1>同一布局，更换动作来源和训练种子</h1>
+<p>每次只看一个训练种子的 40 局。几何控制共用同一组实测，旁路组只与 601 号微调模型比较。主结果和跨种子的配对检验见实验报告。</p>
+<section>
+<label>训练种子 <select id="sd"><option>601</option><option>602</option><option>603</option></select></label>
+<label>计分 <select id="metric"><option value="passed">完整通过</option><option value="right">红绿均通过</option><option value="fixed60">加严连续 60 步</option><option value="placement">放稳脱手撤回</option><option value="native">命中原生条件</option></select></label>
+<label>布局 <select id="seed"></select></label>
+<div id="score"></div><div id="detail"></div>
+<small>色块下方按“物理复核 → 在线判断”显示首次干预或最后一次检查的状态。↻ 表示触发重抓。未达标时标出最先失败的环节。保护步只统计命令间距保护。</small>
+</section>
+<section>
+<label>显示 <select id="filter"><option value="all">全部布局</option><option value="retry">至少一组重抓</option><option value="diff">方法间有分歧</option><option value="flip">冻结与微调不同</option></select></label>
+<p>点击布局编号在上方查看三种颜色的执行细节。筛选只影响下表。</p>
+<div id="table"></div>
+</section>
+<script>
+const db=/*DATA*/{};
+const $=k=>document.getElementById(k),v=k=>$(k).value;
+const sources=["Geo","End","BC","Head","Full","Off"],names=["几何","末点插值","BC","冻结","微调","微调旁路"];
+const state={slip:"滑落",empty:"抓空",dip:"同降",held:"持有",unknown:"不明"};
+const seeds=Object.keys(db).sort();
+$("seed").innerHTML=seeds.map(k=>'<option>'+k+'</option>').join("");
+function table(headers,rows){return '<table><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr>'+rows.join('')+'</table>'}
+function draw(){
+ const sd=v("sd"),m=v("metric"),id=v("seed"),f=v("filter");
+ const cols=sources.slice(0,sd==="601"?6:5).map(s=>s==="Geo"?"Geo0":s==="Off"?s:s+sd);
+ const title=names.slice(0,cols.length);
+ const score=cols.map((g,i)=>title[i]+" "+seeds.reduce((n,k)=>n+db[k][g][m],0)+"/40");
+ $("score").textContent=score.join("　·　");
+ const badge=r=>'<td class="'+(r[m]?'ok':'no')+'">'+(r[m]?'通过':'未过')+(r.retried?' ↻':'')+'</td>';
+ $("detail").innerHTML=table(["方法","红","黄","绿","保护步","所选判据"],cols.map((g,i)=>{
+   const r=db[id][g];
+   return '<tr><td>'+title[i]+'</td>'+r.colors.map(c=>'<td class="'+(c[0]==="通过"?"ok":"no")+'">'+c[0]+(c[1]?" ↻":"")+'<br><small>'+(c[0]==="缺目标"?'—':state[c[2]]+' → '+state[c[3]]+' · '+c[4])+'</small></td>').join('')+'<td>'+r.limits+'</td>'+badge(r)+'</tr>';
+ }));
+ const show=seeds.filter(k=>{
+   const r=cols.map(g=>db[k][g]);
+   if(f==="retry")return r.some(x=>x.retried);
+   if(f==="flip")return r[3][m]!==r[4][m];
+   if(f==="diff")return r.some(x=>x[m]!==r[0][m]);
+   return true;
+ });
+ $("table").innerHTML=table(["布局 · "+show.length,...title],show.map(k=>'<tr class="'+(k===id?'active':'')+'"><td><button data-id="'+k+'">'+k+'</button></td>'+cols.map(g=>badge(db[k][g])).join('')+'</tr>'));
+}
+$("table").onclick=e=>{if(e.target.dataset.id){$("seed").value=e.target.dataset.id;draw();$("seed").focus()}};
+for(let id of ["sd","metric","seed","filter"])$(id).onchange=draw;
+draw();
+</script></body></html>
