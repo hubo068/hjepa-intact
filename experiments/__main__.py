@@ -73,8 +73,8 @@ def deployed_text(text, doc, targets):
         target = targets.get(path)
         if path.startswith("results/"):
             target = "../" + path[len("results/"):]
-        elif target is None and (path in {"experiments", "v06", "deploy.ps1"}
-                                 or path.startswith(("experiments/", "v06/"))):
+        elif target is None and (path in {"experiments", "v06", "deploy.ps1", "fetch.ps1", "status.ps1"}
+                                 or path.startswith(("experiments/", "v06/", ".agents/"))):
             kind = "tree" if url.endswith("/") else "blob"
             target = f"https://github.com/hubo068/hjepa-intact/{kind}/main/{quote(path)}"
         return lead + target if target else match[0]
@@ -117,6 +117,9 @@ def main(args):
         print(f"{n} source files, {docs} documents -> {rest[0]}")
         return
     files = activate()
+    if op == "research":
+        from science_entry import main as research
+        return research(rest)
     if op == "list":
         for name, p in files.items():
             if not rest or name.startswith(rest[0]):

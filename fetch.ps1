@@ -1,6 +1,16 @@
 param([string]$Key=$env:HJEPA_KEY,
-      [string]$Server=$env:HJEPA_SERVER)
+      [string]$Server=$env:HJEPA_SERVER,
+      [string]$ResearchId, [string]$Approve)
 $ErrorActionPreference="Stop"
+if ($ResearchId) {
+    $entry=Join-Path $PSScriptRoot 'deploy.ps1'
+    if ($Approve) {
+        & $entry -Stage research -Action release -ResearchId $ResearchId -Approve $Approve -Remote -Key $Key -Server $Server
+        return
+    }
+    & $entry -Stage research -Action fetch -ResearchId $ResearchId -Remote -Key $Key -Server $Server
+    return
+}
 . (Join-Path $PSScriptRoot "server-settings.ps1")
 Set-Location -LiteralPath $PSScriptRoot
 $arguments=@("-i",$Key,"-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=15")

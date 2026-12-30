@@ -1,6 +1,12 @@
 param([string]$Key=$env:HJEPA_KEY,
-      [string]$Server=$env:HJEPA_SERVER)
+      [string]$Server=$env:HJEPA_SERVER,
+      [string]$ResearchId)
 $ErrorActionPreference="Stop"
+if ($ResearchId) {
+    $entry=Join-Path $PSScriptRoot 'deploy.ps1'
+    & $entry -Stage research -Action status -ResearchId $ResearchId -Remote -Key $Key -Server $Server
+    return
+}
 . (Join-Path $PSScriptRoot "server-settings.ps1")
 $cmd=@'
 set -e

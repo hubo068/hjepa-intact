@@ -1,8 +1,18 @@
-param([Parameter(Mandatory)][ValidateSet('prepare','train','diagnose','observe','sync','extract04','fit04','physics04','eval04','bridge04','adapt04','trajectory04','isaac04','grasp04','sort04')][string]$Stage,
+param([Parameter(Mandatory)][ValidateSet('prepare','train','diagnose','observe','sync','extract04','fit04','physics04','eval04','bridge04','adapt04','trajectory04','isaac04','grasp04','sort04','research')][string]$Stage,
       [string]$Key=$env:HJEPA_KEY,
       [string]$Server=$env:HJEPA_SERVER,
-      [switch]$BundleOnly)
+      [switch]$BundleOnly,
+      [ValidateSet('inventory','install','doctor','audit055','review055','status','fetch','release','freeze','run','drill')][string]$Action='doctor',
+      [ValidatePattern('^[a-z][a-z0-9_]{2,60}$')][string]$ResearchId='research',
+      [string]$Plan,[string]$Approve,[switch]$Remote,[switch]$Inject,
+      [string]$PythonExe=$env:HJEPA_PYTHON)
 $ErrorActionPreference="Stop"
+if ($Stage -eq 'research') {
+    if ($BundleOnly) { throw 'Use -Stage sync -BundleOnly' }
+    Set-Location -LiteralPath $PSScriptRoot
+    . (Join-Path $PSScriptRoot 'experiments/shared/research/science_bridge.ps1')
+    return
+}
 if (-not $BundleOnly) { . (Join-Path $PSScriptRoot "server-settings.ps1") }
 Set-Location -LiteralPath $PSScriptRoot
 $arguments=@("-i",$Key,"-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=15")
@@ -10,6 +20,13 @@ $project="/data/hubo/H-JEPA+INTACT"
 $run=$Stage+"_"+(Get-Date -Format "yyyyMMdd_HHmmss")
 New-Item -ItemType Directory -Path tmp -Force | Out-Null
 $archive="tmp/$run.tar.gz"
+foreach($script in 'status.ps1','fetch.ps1','experiments/shared/research/science_bridge.ps1') {
+    $errors=$null
+    [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path -LiteralPath $script),[ref]$null,[ref]$errors) | Out-Null
+    if ($errors) { throw "$script failed to parse. $errors" }
+}
+python -B -m experiments research doctor | Out-Null
+if($LASTEXITCODE){throw 'Project research preflight failed'}
 python -B -m experiments bundle $archive
 if($LASTEXITCODE){throw 'Local archive failed'}
 if ($BundleOnly) { Write-Output (Resolve-Path -LiteralPath $archive).Path; return }
@@ -22,6 +39,9 @@ cd '$project'
 echo '$hash  uploads/$run.tar.gz' | sha256sum -c -
 mkdir uploads/$run
 tar -xzf uploads/$run.tar.gz -C uploads/$run
+if test -f src/science_remote.py; then
+  (source src/env.sh; python -B src/science_remote.py --guard)
+fi
 cp uploads/$run/*.py uploads/$run/*.sh src/
 for template in uploads/$run/*.html; do
   if test -f "`$template"; then cp "`$template" src/; fi

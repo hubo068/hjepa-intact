@@ -1,0 +1,111 @@
+# Dot-sourced by deploy.ps1 from the project root. No remote shell from a plan.
+if (-not $PythonExe) {
+    $bundled = Join-Path $HOME '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
+    if (Test-Path -LiteralPath $bundled) { $PythonExe=$bundled } else { $PythonExe='python' }
+}
+if ($Action -in 'run','release' -and $Approve -cnotmatch '^[0-9a-f]{64}$') { throw 'Need exact frozen digest' }
+if ($ResearchId -cnotmatch '^[a-z][a-z0-9_]{2,60}$') {throw 'Invalid run ID'}
+if ($Action -in 'review055','doctor' -or (-not $Remote -and $Action -in 'freeze','run','drill','status')) {
+    $options=@('-B','-X','utf8','-m','experiments','research',$Action,'--id',$ResearchId)
+    if ($Inject) {$options+='--inject'}
+    if ($Plan) {$options+=@('--plan',$Plan)}
+    if ($Approve) {$options+=@('--approve',$Approve)}
+    & $PythonExe @options
+    if ($LASTEXITCODE) {throw "Local research gate stopped at $Action"}
+    return
+}
+. ./server-settings.ps1
+$project='/data/hubo/H-JEPA+INTACT'
+$connect=@('-i',$Key,'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=15')
+$token=[guid]::NewGuid().ToString('N')
+$location="uploads/research_$token"
+$prefix="set -eu; set -C; cd '$project'; test ""`$(pwd -P)"" = '$project'; test ""`$(readlink -f data)"" = /data/hubo/maniparena; for d in src uploads runs logs; do test ""`$(realpath `$d)"" = ""$project/`$d""; done; source src/env.sh; export PYTHONPATH=`$PWD/src:`$PWD/runtime/traj04:`$PWD/runtime/v04 PYOPENGL_PLATFORM=egl MUJOCO_GL=egl"
+function Invoke-ResearchRemote([string]$Command) {
+    ssh @connect $Server ($prefix+"; "+$Command.Replace("`r",""))
+    if ($LASTEXITCODE) {throw "Remote $Action failed"}
+}
+if ($Action -eq 'inventory') {
+    Invoke-ResearchRemote "python -B src/science_remote.py --inventory"
+    return
+}
+if ($Action -eq 'install') {
+    # Only these helpers, excluding active runs, with prior sources kept for comparison.
+    $files=Get-ChildItem -LiteralPath $PSScriptRoot -File -Filter '*.py'
+    $list=foreach ($f in $files) {
+        if ($f.Name -cnotmatch '^[a-z0-9_]+\.py$') {throw 'Unexpected module name'}
+        (Get-FileHash -LiteralPath $f.FullName).Hash.ToLowerInvariant()+'  '+$f.Name
+    }
+    Invoke-ResearchRemote "mkdir $location"
+    scp @connect @($files.FullName) "${Server}:$project/$location/"
+    if ($LASTEXITCODE) {throw 'Stage upload failed'}
+    $lines=$list -join "`n"
+    Invoke-ResearchRemote @"
+cd $location
+sha256sum --quiet -c - <<'MANIFEST'
+$lines
+MANIFEST
+cd ../..
+python -B $location/science_remote.py
+"@
+    return
+}
+if ($Action -in 'fetch','release') {
+    $name='isaac.json'
+    if ($Action -eq 'release') {
+        $name='trial.zip'
+        $reply=Invoke-ResearchRemote "python -B src/science_entry.py exporttrial --id $ResearchId --approve $Approve"
+        if ($reply -cnotmatch "^([a-f0-9]{64}) (uploads/trial_${ResearchId}_$Approve\.zip)$") {throw 'Unexpected trial export'}
+    } else {
+        $reply=Invoke-ResearchRemote "python -B src/science_entry.py export --id $ResearchId"
+        if ($reply -cnotmatch "^([a-f0-9]{64}) (runs/research/$ResearchId/attempts/audit/[12]/out/isaac\.json)$") {throw 'Unexpected export'}
+    }
+    $expected=$Matches[1]
+    $file=$Matches[2]
+    $folder="results/research/$ResearchId"
+    foreach ($item in @('results','results/research',$folder,"$folder/$name","$folder/$name.sha256")) {
+        if ((Test-Path -LiteralPath $item) -and (Get-Item -Force -LiteralPath $item).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+            throw "Indirect local destination $item"
+        }
+    }
+    New-Item -ItemType Directory -Path $folder -Force | Out-Null
+    $target="$folder/$name"
+    if (-not (Test-Path -LiteralPath $target)) {
+        foreach ($attempt in 1,2) {
+            $partial="$target.$token.$attempt.part"
+            scp @connect "${Server}:$project/$file" $partial
+            if ($LASTEXITCODE -eq 0 -and (Get-FileHash -LiteralPath $partial).Hash -eq $expected) {
+                Move-Item -LiteralPath $partial -Destination $target
+                break
+            }
+            Start-Sleep -Seconds 2
+        }
+    }
+    if (-not (Test-Path -LiteralPath $target) -or (Get-FileHash -LiteralPath $target).Hash -ne $expected) {
+        throw 'Transfer mismatch. Preserved prior evidence and incomplete artifacts.'
+    }
+    Set-Content -LiteralPath "$target.sha256" -Value $expected -Encoding ascii
+    Write-Output "Verified $expected"
+    if ($Action -eq 'release') {
+        & $PythonExe -B -X utf8 -m experiments research release --id $ResearchId --approve $Approve
+        if ($LASTEXITCODE){throw 'Local release gate failed'}
+    }
+    return
+}
+$entry="python -B -u src/science_entry.py $Action --id $ResearchId"
+if ($Action -eq 'freeze') {
+    $sha=& $PythonExe -B -X utf8 -m experiments research plancheck --id $ResearchId --plan $Plan
+    if ($LASTEXITCODE -or $sha -cnotmatch '^[0-9a-f]{64}') { throw 'Plan check failed' }
+    $fullPath=(Get-Item -LiteralPath $Plan).FullName
+    Invoke-ResearchRemote "mkdir $location"
+    $location+='/plan'
+    scp @connect $fullPath "${Server}:$project/$location.json"
+    if ($LASTEXITCODE) { throw 'Plan upload failed' }
+    Invoke-ResearchRemote "echo '$sha  $location.json' | sha256sum --quiet -c -; $entry --plan $location.json"
+} elseif ($Action -eq 'status') {
+    Invoke-ResearchRemote $entry
+} elseif ($Action -in 'audit055','run','drill') {
+    if ($Action -eq 'run') { $entry+=" --approve $Approve" }
+    if ($Action -in 'audit055','drill') { $entry="env CUDA_VISIBLE_DEVICES='' $entry" }
+    $log="logs/research_${ResearchId}_$token.log"
+    Invoke-ResearchRemote "nohup $entry </dev/null >$log 2>&1 & echo pid=`$! log=$log"
+} else { throw 'Unsupported research action' }
