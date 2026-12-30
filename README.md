@@ -8,6 +8,8 @@
 
 **[自主科研工作流](reports/reference/RESEARCH_WORKFLOW.md)**　[项目审计与 V0.5.5 回归](reports/v0.5.5/V055_workflow.md)覆盖 1,200 局、136,800 个动作包，含断点与故障演练。新实验从 `deploy.ps1 -Stage research` 进入。
 
+**[V0.5.5 补充（三）· 实测反馈与动力学归因](reports/v0.5.5/V055_feedback.md)**　[50 个新布局、5 个训练种子](reports/v0.5.5/V055_feedback_seeds.svg)上，前向隐状态与物体联合监督从 114/250 提升到 145/250。[12 项主比较](reports/v0.5.5/V055_feedback_pairs.svg)中仅这一项通过校正。学习式技能切换退化，水果和按钮仅验证了离线迁移。
+
 **[V0.5.5 补充（二）· 参考轨迹、技能时钟与动力学消融](reports/v0.5.5/V055_dynamics.md)**　参考系数降到一半后，[40 个新布局、四个种子](reports/v0.5.5/V055_dynamics_layouts.svg)上 Split 通过 106/160，BC 97/160，I00 91/160。[八项配对比较](reports/v0.5.5/V055_dynamics_pairs.svg)经校正均未达显著。20 步失手预测漏掉全部 30 个正窗口。
 
 **[V0.5.5 补充（一）· 从双臂示范到三色分拣闭环](reports/v0.5.5/V055_closed_loop.md)**　固定分臂与技能时序，按 [20 个布局、三个种子](reports/v0.5.5/V055_closed_loop_pairs.svg) 验证完整 5×14 动作。仅动作监督的 INTACT 结构通过 45/60，分头版 43/60，BC 39/60。[配对检验](reports/v0.5.5/V055_closed_loop_results.svg)尚未确认动力学的独立收益。[关节余量调整](reports/v0.5.5/V055_closed_loop_dip.svg)修复一个下探现场，未稳定提高整局成绩。

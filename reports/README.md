@@ -21,6 +21,7 @@
 | V0.5.4 | [绿块下探、双臂交接与五组配对实验](v0.5.4/V054_supplement.md) | [手位与关节曲线](v0.5.4/V054_supplement_diagnosis.svg) · [逐局复核，取回结果后可用](../results/runs/v054s2_report/pairs.html) |
 | V0.5.4 | [自然失手、自主重抓与五组配对](v0.5.4/V054_regrasp.md) | [逐局对照，取回结果后可用](../results/runs/v054c_report/paired.html) · [实验代码](../experiments/v0.5.4/07_regrasp/) |
 | 项目 | [科研工作流审计与 V0.5.5 回归](v0.5.5/V055_workflow.md) | [日常操作指南](reference/RESEARCH_WORKFLOW.md) · [项目科研技能](../.agents/skills/hjepa-research/SKILL.md) |
+| V0.5.5 | [手位反馈、技能切换、动力学消融与跨任务迁移](v0.5.5/V055_feedback.md) | [按种子](v0.5.5/V055_feedback_seeds.svg) · [配对差图](v0.5.5/V055_feedback_pairs.svg) · [实验代码](../experiments/v0.5.5/04_feedback/) |
 | V0.5.5 | [参考、时序、物体预测与动力学独立贡献](v0.5.5/V055_dynamics.md) | [逐布局图](v0.5.5/V055_dynamics_layouts.svg) · [配对差图](v0.5.5/V055_dynamics_pairs.svg) · [实验代码](../experiments/v0.5.5/03_dynamics/) |
 | V0.5.5 | [双臂示范、跨域校准和三色闭环消融](v0.5.5/V055_closed_loop.md) | [下探诊断](v0.5.5/V055_closed_loop_dip.svg) · [逐布局图](v0.5.5/V055_closed_loop_pairs.svg) · [配对差图](v0.5.5/V055_closed_loop_results.svg) · [实验代码](../experiments/v0.5.5/02_closed_loop/) |
 | V0.5.5 | [双臂五步动作生成与三任务联合训练](v0.5.5/V055.md) | [仿真逐局图](v0.5.5/V055_layouts.svg) · [离线消融图](v0.5.5/V055_effects.svg) · [实验代码](../experiments/v0.5.5/01_authority/) |

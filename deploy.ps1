@@ -5,6 +5,7 @@ param([Parameter(Mandatory)][ValidateSet('prepare','train','diagnose','observe',
       [ValidateSet('inventory','install','doctor','audit055','review055','status','fetch','release','freeze','run','drill')][string]$Action='doctor',
       [ValidatePattern('^[a-z][a-z0-9_]{2,60}$')][string]$ResearchId='research',
       [string]$Plan,[string]$Approve,[switch]$Remote,[switch]$Inject,
+      [switch]$Protocol72,
       [string]$PythonExe=$env:HJEPA_PYTHON)
 $ErrorActionPreference="Stop"
 if ($Stage -eq 'research') {
