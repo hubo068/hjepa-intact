@@ -22,6 +22,7 @@
 | V0.5.4 | [自然失手、自主重抓与五组配对](v0.5.4/V054_regrasp.md) | [逐局对照，取回结果后可用](../results/runs/v054c_report/paired.html) · [实验代码](../experiments/v0.5.4/07_regrasp/) |
 | 项目 | [科研工作流审计与 V0.5.5 回归](v0.5.5/V055_workflow.md) | [日常操作指南](reference/RESEARCH_WORKFLOW.md) · [项目科研技能](../.agents/skills/hjepa-research/SKILL.md) |
 | V0.6 先导 | [用第一包动作预测抓放结果](v0.6/V06_pilot.md) | [候选排序图](v0.6/V06_pilot_rank.svg) · [实验代码](../experiments/v0.6/) |
+| V0.5.6 补充（一） | [原始 INTACT、PushT 机制复现与双臂配对](v0.5.6/V056_original.md) | [六项配对差](v0.5.6/V056_original_pairs.svg) · [实验代码](../experiments/v0.5.6/) |
 | V0.5.6 | [前向监督复验、参考与时钟依赖、三任务遗忘](v0.5.6/V056.md) | [配对复验](v0.5.6/V056_pairs.svg) · [迁移与遗忘](v0.5.6/V056_transfer.svg) · [实验代码](../experiments/v0.5.6/) |
 | V0.5.5 | [手位反馈、技能切换、动力学消融与跨任务迁移](v0.5.5/V055_feedback.md) | [按种子](v0.5.5/V055_feedback_seeds.svg) · [配对差图](v0.5.5/V055_feedback_pairs.svg) · [实验代码](../experiments/v0.5.5/04_feedback/) |
 | V0.5.5 | [参考、时序、物体预测与动力学独立贡献](v0.5.5/V055_dynamics.md) | [逐布局图](v0.5.5/V055_dynamics_layouts.svg) · [配对差图](v0.5.5/V055_dynamics_pairs.svg) · [实验代码](../experiments/v0.5.5/03_dynamics/) |

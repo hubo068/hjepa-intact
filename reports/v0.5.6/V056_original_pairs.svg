@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="548" viewBox="0 0 1060 548" role="img">
+<title>同一批布局上，整局成功率相差多少？</title><desc>每行均为前组减后组。点为配对差，横线为 95% 单项区间。向右代表前组成功率更高。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1060" height="548" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.6    /    INTACT    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">同一批布局上，整局成功率相差多少？</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">每行均为前组减后组。点为配对差，横线为 95% 单项区间。向右代表前组成功率更高。</text>
+<rect x="247.0" y="175" width="2" height="293" rx="0" fill="#e4ebf1"/>
+<text x="247.0" y="160" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">-70</text>
+<rect x="392.0" y="175" width="2" height="293" rx="0" fill="#e4ebf1"/>
+<text x="392.0" y="160" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">-35</text>
+<rect x="537.0" y="175" width="2" height="293" rx="0" fill="#8190a0"/>
+<text x="537.0" y="160" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">0</text>
+<rect x="682.0" y="175" width="2" height="293" rx="0" fill="#e4ebf1"/>
+<text x="682.0" y="160" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">+35</text>
+<rect x="827.0" y="175" width="2" height="293" rx="0" fill="#e4ebf1"/>
+<text x="827.0" y="160" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">+70</text>
+<text x="964" y="160" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">差值（百分点）</text>
+<text x="30" y="203" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Hand − Split</text>
+<rect x="298.78571428571433" y="195" width="144.99999999999994" height="4" rx="2" fill="#036967"/>
+<rect x="298.78571428571433" y="189" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="443.7857142857143" y="189" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="364.2857142857143" y="190" width="14" height="14" rx="7" fill="#036967"/>
+<text x="964" y="203" font-size="20" text-anchor="middle" fill="#036967" font-weight="700">-40.0</text>
+<text x="30" y="252" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Hand − I00</text>
+<rect x="278.07142857142856" y="244" width="165.71428571428572" height="4" rx="2" fill="#036967"/>
+<rect x="278.07142857142856" y="238" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="443.7857142857143" y="238" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="353.92857142857144" y="239" width="14" height="14" rx="7" fill="#036967"/>
+<text x="964" y="252" font-size="20" text-anchor="middle" fill="#036967" font-weight="700">-42.5</text>
+<text x="30" y="301" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Hand − BC</text>
+<rect x="329.8571428571429" y="293" width="134.6428571428571" height="4" rx="2" fill="#036967"/>
+<rect x="329.8571428571429" y="287" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="464.5" y="287" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="395.3571428571429" y="288" width="14" height="14" rx="7" fill="#036967"/>
+<text x="964" y="301" font-size="20" text-anchor="middle" fill="#036967" font-weight="700">-32.5</text>
+<text x="30" y="350" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Hand − NoFwd</text>
+<rect x="537.0" y="342" width="2" height="4" rx="2" fill="#425e9b"/>
+<rect x="537.0" y="336" width="2" height="16" rx="0" fill="#425e9b"/>
+<rect x="537.0" y="336" width="2" height="16" rx="0" fill="#425e9b"/>
+<rect x="530.0" y="337" width="14" height="14" rx="7" fill="#425e9b"/>
+<text x="964" y="350" font-size="20" text-anchor="middle" fill="#425e9b" font-weight="700">+0.0</text>
+<text x="30" y="399" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Hand − NoLocal</text>
+<rect x="537.0" y="391" width="2" height="4" rx="2" fill="#425e9b"/>
+<rect x="537.0" y="385" width="2" height="16" rx="0" fill="#425e9b"/>
+<rect x="537.0" y="385" width="2" height="16" rx="0" fill="#425e9b"/>
+<rect x="530.0" y="386" width="14" height="14" rx="7" fill="#425e9b"/>
+<text x="964" y="399" font-size="20" text-anchor="middle" fill="#425e9b" font-weight="700">+0.0</text>
+<text x="30" y="448" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Direct2 − Copy2</text>
+<rect x="537.0" y="440" width="2" height="4" rx="2" fill="#425e9b"/>
+<rect x="537.0" y="434" width="2" height="16" rx="0" fill="#425e9b"/>
+<rect x="537.0" y="434" width="2" height="16" rx="0" fill="#425e9b"/>
+<rect x="530.0" y="435" width="14" height="14" rx="7" fill="#425e9b"/>
+<text x="964" y="448" font-size="20" text-anchor="middle" fill="#425e9b" font-weight="700">+0.0</text>
+<text x="30" y="519" font-size="16" text-anchor="start" fill="#486078" font-weight="400">20 个独立布局，每个布局两个训练种子。主判据为三色完整搬运、放稳、脱手及撤臂。显著性看正文 Holm 校正。</text>
+</svg>

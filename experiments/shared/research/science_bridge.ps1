@@ -6,11 +6,16 @@ if (-not $PythonExe) {
 if ($Action -in 'run','release' -and $Approve -cnotmatch '^[0-9a-f]{64}$') { throw 'Need exact frozen digest' }
 if ($ResearchId -cnotmatch '^[a-z][a-z0-9_]{2,60}$') {throw 'Invalid run ID'}
 if ($Protocol81) {
+    $original90=($ResearchId -in 'v056_core90','v056_push90','v056_fit92','v056_roots93','v056_pair93')
     if ($Protocol72 -or $ResearchId -cnotmatch '^v0(56|6)_[a-z]+[0-9]{2}$') {throw 'Expected a registered study ID'}
     if ($Action -notin 'freeze','run','fetch','review055') {throw 'Unsupported campaign action'}
     if ($Action -in 'freeze','run' -and -not $Remote) {throw 'Study execution is A10-only'}
     if ($Action -eq 'review055') {
-        & $PythonExe -B -X utf8 -m experiments review88.py release $ResearchId
+        if ($original90) {
+            & $PythonExe -B -X utf8 -m experiments review94.py release $ResearchId
+        } else {
+            & $PythonExe -B -X utf8 -m experiments review88.py release $ResearchId
+        }
         if ($LASTEXITCODE) {throw 'Study release failed'}
         return
     }
@@ -71,6 +76,7 @@ if (($Protocol72 -or $Protocol81) -and $Action -eq 'fetch') {
         $exporter='dump81.py'
         if ($ResearchId -in 'v056_anchor89','v056_expand89') { $exporter='export89.py' }
         $folder='results/research81'
+        if ($original90) { $exporter='export94.py' }
     } else {
         if ($ResearchId -cnotmatch '^v055i_([a-z]+)$') {throw 'Expected v055i_<branch>'}
         $branch=$Matches[1]
@@ -127,7 +133,24 @@ if (($Protocol72 -or $Protocol81) -and $Action -eq 'fetch') {
                 Move-Item -LiteralPath "$follow.$token.part" -Destination $follow
             }
         }
-        & $PythonExe -B -X utf8 -m experiments review88.py receipt $ResearchId
+        if ($ResearchId -ceq 'v056_pair93') {
+            $red="$folder/$ResearchId.red95.json"
+            if ((Test-Path -LiteralPath $red) -and (Get-Item -Force -LiteralPath $red).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+                throw 'Redirected red block diagnostic'
+            }
+            if (-not (Test-Path -LiteralPath $red)) {
+                $json=Invoke-ResearchRemote "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=2 python -B src/red95.py"
+                $result=$json | ConvertFrom-Json
+                if ($result.task -cne $ResearchId -or $result.rows.Count -ne 480) {throw 'Incomplete red block diagnostic'}
+                Set-Content -LiteralPath "$red.$token.part" -Value $json -Encoding utf8
+                Move-Item -LiteralPath "$red.$token.part" -Destination $red
+            }
+        }
+        if ($original90) {
+            & $PythonExe -B -X utf8 -m experiments review94.py receipt $ResearchId
+        } else {
+            & $PythonExe -B -X utf8 -m experiments review88.py receipt $ResearchId
+        }
         if ($LASTEXITCODE) {throw 'Campaign verification failed'}
         return
     }
@@ -181,6 +204,7 @@ if ($Action -in 'fetch','release') {
 $entry="python -B -u src/science_entry.py $Action --id $ResearchId"
 if ($Protocol81) {
     $entry="python -B -u src/protocol81.py $Action $ResearchId"
+    if ($original90) { $entry="python -B -u src/protocol90.py $Action $ResearchId" }
     if ($ResearchId -in 'v056_anchor89','v056_expand89') {
         $entry="python -B -u src/extend89.py $Action $ResearchId"
     }
