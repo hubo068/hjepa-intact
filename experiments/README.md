@@ -30,6 +30,8 @@
 | V0.5.4 | [下探、时序与五组动作对照](v0.5.4/06_supplement/) | `schedule58.py`、`controller58.py`、`report58.py`、`verify58.py` | [补充实验](../reports/v0.5.4/V054_supplement.md) |
 | V0.5.4 | [滑落、验证器与自主重抓](v0.5.4/07_regrasp/) | `controller59.py`、`schedule59.py`、`report59.py`、`verifyresult59.py` | [重抓与三种子配对](../reports/v0.5.4/V054_regrasp.md) |
 | 共享 | [实验冻结、接续、核验与交付](shared/research/) | `deploy.ps1 -Stage research`、`science_runner.py`、`science_checks.py`、`science_delivery.py` | [日常指南](../reports/reference/RESEARCH_WORKFLOW.md) · [回归实测](../reports/v0.5.5/V055_workflow.md) |
+| V0.6 先导 | [多时距预测、子目标与候选排序](v0.6/) | `adapt86.py`、`hjepa86.py`、`evidence86.py`、`plots86.py` | [先导报告](../reports/v0.6/V06_pilot.md) |
+| V0.5.6 | [配对复验、参考与时钟、少样本与遗忘](v0.5.6/) | `protocol81.py`、`confirm82.py`、`transfer83.py`、`motion84.py`、`control85.py`、`review88.py` | [报告](../reports/v0.5.6/V056.md) |
 | V0.5.5 | [实测位置反馈、切换、失手、隐状态前向与迁移](v0.5.5/04_feedback/) | `protocol72.py`、`screen72.py`、`analysis72.py`、`transfer75.py`、`review78.py` | [补充报告（三）](../reports/v0.5.5/V055_feedback.md) |
 | V0.5.5 | [参考与尺度、困难纠正、物体预测和时序消融](v0.5.5/03_dynamics/) | `fitpilot68.sh`、`pipeline69.sh`、`dynamics69.py`、`score69.py`、`clock70.py`、`review70.py` | [补充报告（二）](../reports/v0.5.5/V055_dynamics.md) |
 | V0.5.5 | [双臂抓放、目标条件与逆动力学消融](v0.5.5/02_closed_loop/) | `design65.py`、`sensor65.py`、`net65.py`、`fit65.py`、`screen66.sh`、`audit66.py` | [补充报告](../reports/v0.5.5/V055_closed_loop.md) |

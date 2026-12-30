@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="489" viewBox="0 0 1070 489" role="img">
+<title>第一块选对了，整局也会成功吗？</title><desc>回顾留出 10 个根布局，每个布局 5 组选项。每次从 8 条已执行轨迹中选 1 条。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1070" height="489" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.6    /    CANDIDATE REPLAY    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">第一块选对了，整局也会成功吗？</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">回顾留出 10 个根布局，每个布局 5 组选项。每次从 8 条已执行轨迹中选 1 条。</text>
+<text x="34" y="165" font-size="17" text-anchor="start" fill="#486078" font-weight="700">选择方法</text>
+<text x="185" y="165" font-size="17" text-anchor="start" fill="#486078" font-weight="700">红块成功 · 次数 / 50</text>
+<text x="495" y="165" font-size="17" text-anchor="start" fill="#486078" font-weight="700">整局通过 · 次数 / 50</text>
+<text x="803" y="165" font-size="17" text-anchor="start" fill="#486078" font-weight="700">红块概率误差 ↓</text>
+<rect x="18" y="178" width="1035" height="40" rx="6" fill="#edf8f5"/>
+<text x="34" y="204" font-size="18" text-anchor="start" fill="#036967" font-weight="700">HJ</text>
+<rect x="185" y="189" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="185" y="189" width="178.20000000000002" height="14" rx="3" fill="#036967"/>
+<text x="395" y="204" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">45</text>
+<rect x="495" y="189" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="495" y="189" width="83.16" height="14" rx="3" fill="#036967"/>
+<text x="705" y="204" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">21</text>
+<text x="804" y="204" font-size="18" text-anchor="start" fill="#142f42" font-weight="700">0.1783</text>
+<text x="34" y="252" font-size="18" text-anchor="start" fill="#496689" font-weight="700">H0</text>
+<rect x="185" y="237" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="185" y="237" width="174.24" height="14" rx="3" fill="#496689"/>
+<text x="395" y="252" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">44</text>
+<rect x="495" y="237" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="495" y="237" width="87.12" height="14" rx="3" fill="#496689"/>
+<text x="705" y="252" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">22</text>
+<text x="804" y="252" font-size="18" text-anchor="start" fill="#142f42" font-weight="700">0.2310</text>
+<text x="34" y="300" font-size="18" text-anchor="start" fill="#496689" font-weight="700">NoAction</text>
+<rect x="185" y="285" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="185" y="285" width="170.28" height="14" rx="3" fill="#496689"/>
+<text x="395" y="300" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">43</text>
+<rect x="495" y="285" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="495" y="285" width="91.08" height="14" rx="3" fill="#496689"/>
+<text x="705" y="300" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">23</text>
+<text x="804" y="300" font-size="18" text-anchor="start" fill="#142f42" font-weight="700">0.0733</text>
+<text x="34" y="348" font-size="18" text-anchor="start" fill="#496689" font-weight="700">Copy</text>
+<rect x="185" y="333" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="185" y="333" width="170.28" height="14" rx="3" fill="#496689"/>
+<text x="395" y="348" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">43</text>
+<rect x="495" y="333" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="495" y="333" width="91.08" height="14" rx="3" fill="#496689"/>
+<text x="705" y="348" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">23</text>
+<text x="804" y="348" font-size="18" text-anchor="start" fill="#142f42" font-weight="700">0.1200</text>
+<text x="34" y="396" font-size="18" text-anchor="start" fill="#496689" font-weight="700">Permute</text>
+<rect x="185" y="381" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="185" y="381" width="174.24" height="14" rx="3" fill="#496689"/>
+<text x="395" y="396" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">44</text>
+<rect x="495" y="381" width="198" height="14" rx="3" fill="#e1e9f0"/>
+<rect x="495" y="381" width="75.24" height="14" rx="3" fill="#496689"/>
+<text x="705" y="396" font-size="19" text-anchor="start" fill="#142f42" font-weight="700">19</text>
+<text x="804" y="396" font-size="18" text-anchor="start" fill="#142f42" font-weight="700">0.1836</text>
+<text x="34" y="452" font-size="16" text-anchor="start" fill="#486078" font-weight="400">前两列为入选轨迹的实际结果。最右列为全部 400 条候选的 Brier 分数，越低越好。</text>
+</svg>

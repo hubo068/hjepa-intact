@@ -5,6 +5,16 @@ if (-not $PythonExe) {
 }
 if ($Action -in 'run','release' -and $Approve -cnotmatch '^[0-9a-f]{64}$') { throw 'Need exact frozen digest' }
 if ($ResearchId -cnotmatch '^[a-z][a-z0-9_]{2,60}$') {throw 'Invalid run ID'}
+if ($Protocol81) {
+    if ($Protocol72 -or $ResearchId -cnotmatch '^v0(56|6)_[a-z]+[0-9]{2}$') {throw 'Expected a registered study ID'}
+    if ($Action -notin 'freeze','run','fetch','review055') {throw 'Unsupported campaign action'}
+    if ($Action -in 'freeze','run' -and -not $Remote) {throw 'Study execution is A10-only'}
+    if ($Action -eq 'review055') {
+        & $PythonExe -B -X utf8 -m experiments review88.py release $ResearchId
+        if ($LASTEXITCODE) {throw 'Study release failed'}
+        return
+    }
+}
 if ($Protocol72 -and $Action -eq 'review055') {
     if ($ResearchId -cne 'v055i_score' -or $Remote) {throw 'Use the local v055i_score release gate'}
     & $PythonExe -B -X utf8 -m experiments review78.py release
@@ -55,14 +65,22 @@ python -B $location/science_remote.py
 "@
     return
 }
-if ($Protocol72 -and $Action -eq 'fetch') {
-    if ($ResearchId -cnotmatch '^v055i_([a-z]+)$') {throw 'Expected v055i_<branch>'}
-    $branch=$Matches[1]
-    $reply=Invoke-ResearchRemote "python -B src/dump72.py export $branch"
+if (($Protocol72 -or $Protocol81) -and $Action -eq 'fetch') {
+    if ($Protocol81) {
+        $branch=$ResearchId
+        $exporter='dump81.py'
+        if ($ResearchId -in 'v056_anchor89','v056_expand89') { $exporter='export89.py' }
+        $folder='results/research81'
+    } else {
+        if ($ResearchId -cnotmatch '^v055i_([a-z]+)$') {throw 'Expected v055i_<branch>'}
+        $branch=$Matches[1]
+        $exporter='dump72.py'
+        $folder='results/v055i'
+    }
+    $reply=Invoke-ResearchRemote "python -B src/$exporter export $branch"
     if ($reply -cnotmatch "^([a-f0-9]{64}) (uploads/${ResearchId}_[a-f0-9]{64}\.zip)$") {throw 'Unexpected campaign export'}
     $expected=$Matches[1]
     $file=$Matches[2]
-    $folder='results/v055i'
     $target="$folder/$ResearchId.zip"
     foreach($item in @('results',$folder,$target)) {
         if ((Test-Path -LiteralPath $item) -and (Get-Item -Force -LiteralPath $item).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
@@ -80,8 +98,39 @@ if ($Protocol72 -and $Action -eq 'fetch') {
             }
         }
     }
-    & $PythonExe -B -X utf8 -m experiments dump72.py unpack $branch $target $expected
+    & $PythonExe -B -X utf8 -m experiments $exporter unpack $branch $target $expected
     if ($LASTEXITCODE) {throw 'Campaign delivery failed'}
+    if ($Protocol81) {
+        if ($ResearchId -in 'v056_confirm82','v056_control85','v056_expand89') {
+            $proof="$folder/$ResearchId.trace.json"
+            if ((Test-Path -LiteralPath $proof) -and (Get-Item -Force -LiteralPath $proof).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+                throw 'Redirected trace'
+            }
+            if (-not (Test-Path -LiteralPath $proof)) {
+                $json=Invoke-ResearchRemote "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=2 python -B src/trace87.py $ResearchId"
+                $result=$json | ConvertFrom-Json
+                if ($result.task -cne $ResearchId) {throw 'Diagnostic receipt mismatch'}
+                Set-Content -LiteralPath "$proof.$token.part" -Value $json -Encoding utf8
+                Move-Item -LiteralPath "$proof.$token.part" -Destination $proof
+            }
+        }
+        if ($ResearchId -ceq 'v056_control85') {
+            $follow="$folder/$ResearchId.drift.json"
+            if ((Test-Path -LiteralPath $follow) -and (Get-Item -Force -LiteralPath $follow).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+                throw 'Redirected post hoc receipt'
+            }
+            if (-not (Test-Path -LiteralPath $follow)) {
+                $json=Invoke-ResearchRemote "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=2 python -B src/drift89.py"
+                $result=$json | ConvertFrom-Json
+                if (-not $result.red -or -not $result.first) {throw 'Incomplete drift diagnostic'}
+                Set-Content -LiteralPath "$follow.$token.part" -Value $json -Encoding utf8
+                Move-Item -LiteralPath "$follow.$token.part" -Destination $follow
+            }
+        }
+        & $PythonExe -B -X utf8 -m experiments review88.py receipt $ResearchId
+        if ($LASTEXITCODE) {throw 'Campaign verification failed'}
+        return
+    }
     $scope = if ($branch -ceq 'score') {'all'} else {$branch}
     & $PythonExe -B -X utf8 -m experiments review78.py $scope
     if ($LASTEXITCODE) {throw 'Campaign receipt or independent scoring failed'}
@@ -130,6 +179,13 @@ if ($Action -in 'fetch','release') {
     return
 }
 $entry="python -B -u src/science_entry.py $Action --id $ResearchId"
+if ($Protocol81) {
+    $entry="python -B -u src/protocol81.py $Action $ResearchId"
+    if ($ResearchId -in 'v056_anchor89','v056_expand89') {
+        $entry="python -B -u src/extend89.py $Action $ResearchId"
+    }
+    if ($Action -eq 'freeze') {Invoke-ResearchRemote $entry; return}
+}
 if ($Protocol72) {
     if (-not $Remote -or $Action -notin 'freeze','run') {throw 'Campaign needs remote freeze or run'}
     $entry="python -B -u src/protocol72.py $Action $ResearchId"
@@ -148,7 +204,7 @@ if ($Action -eq 'freeze') {
     Invoke-ResearchRemote $entry
 } elseif ($Action -in 'audit055','run','drill') {
     if ($Action -eq 'run') {
-        if ($Protocol72) { $entry+=" $Approve" } else { $entry+=" --approve $Approve" }
+        if ($Protocol72 -or $Protocol81) { $entry+=" $Approve" } else { $entry+=" --approve $Approve" }
     }
     if ($Action -in 'audit055','drill') { $entry="env CUDA_VISIBLE_DEVICES='' $entry" }
     $log="logs/research_${ResearchId}_$token.log"

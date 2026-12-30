@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="468" viewBox="0 0 1110 468" role="img">
+<title>前向联合监督能否提高整局成功率？</title><desc>70 个新根布局，每个布局用五个训练种子配对。横向为 Fwd 减去对照的百分点。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1110" height="468" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.6    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">前向联合监督能否提高整局成功率？</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">70 个新根布局，每个布局用五个训练种子配对。横向为 Fwd 减去对照的百分点。</text>
+<rect x="272.0" y="166" width="2" height="207" rx="0" fill="#deeaef"/>
+<text x="272.0" y="156" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">-40</text>
+<rect x="408.0" y="166" width="2" height="207" rx="0" fill="#deeaef"/>
+<text x="408.0" y="156" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">-20</text>
+<rect x="544.0" y="166" width="2" height="207" rx="0" fill="#738493"/>
+<text x="544.0" y="156" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">0</text>
+<rect x="680.0" y="166" width="2" height="207" rx="0" fill="#deeaef"/>
+<text x="680.0" y="156" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">+20</text>
+<rect x="816.0" y="166" width="2" height="207" rx="0" fill="#deeaef"/>
+<text x="816.0" y="156" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">+40</text>
+<text x="32" y="204" font-size="17" text-anchor="start" fill="#036967" font-weight="700">主指标    Fwd − I00</text>
+<rect x="553.7142857142857" y="196" width="77.71428571428578" height="4" rx="2" fill="#036967"/>
+<rect x="585.5714285714286" y="191" width="14" height="14" rx="7" fill="#036967"/>
+<text x="870" y="204" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">+7.1  [+1.4, +12.9]</text>
+<text x="32" y="248" font-size="17" text-anchor="start" fill="#036967" font-weight="700">主指标    Fwd − BC</text>
+<rect x="563.4285714285714" y="240" width="87.42857142857144" height="4" rx="2" fill="#036967"/>
+<rect x="601.1142857142858" y="235" width="14" height="14" rx="7" fill="#036967"/>
+<text x="870" y="248" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">+9.4  [+2.9, +15.7]</text>
+<text x="32" y="311" font-size="17" text-anchor="start" fill="#476491" font-weight="700">事件    Fwd − I00</text>
+<rect x="545.9428571428572" y="303" width="73.82857142857142" height="4" rx="2" fill="#476491"/>
+<rect x="575.8571428571429" y="298" width="14" height="14" rx="7" fill="#476491"/>
+<text x="870" y="311" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">+5.7  [+0.3, +11.1]</text>
+<text x="32" y="355" font-size="17" text-anchor="start" fill="#476491" font-weight="700">事件    Fwd − BC</text>
+<rect x="553.7142857142857" y="347" width="85.48571428571438" height="4" rx="2" fill="#476491"/>
+<rect x="589.4571428571428" y="342" width="14" height="14" rx="7" fill="#476491"/>
+<text x="870" y="355" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">+7.7  [+1.4, +14.0]</text>
+<text x="32" y="421" font-size="17" text-anchor="start" fill="#486078" font-weight="400">线段为逐项 95% 布局重抽样区间。主指标沿用交接窗口，事件指标独立扫描连续抓搬。</text>
+</svg>

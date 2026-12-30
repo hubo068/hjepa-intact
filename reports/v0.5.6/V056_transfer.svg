@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="513" viewBox="0 0 1100 513" role="img">
+<title>复习旧任务能减少遗忘，也会改变新任务误差</title><desc>Split，每个新任务 6 条真机示范。条长表示双手位置平均误差（毫米），越短越好。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1100" height="513" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.6    /    OFFLINE TRANSFER    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">复习旧任务能减少遗忘，也会改变新任务误差</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">Split，每个新任务 6 条真机示范。条长表示双手位置平均误差（毫米），越短越好。</text>
+<text x="126" y="178" font-size="20" text-anchor="start" fill="#142f42" font-weight="700">积木</text>
+<text x="30" y="233" font-size="19" text-anchor="start" fill="#6c7d92" font-weight="700">顺序</text>
+<rect x="126" y="214" width="230" height="19" rx="3" fill="#e5edf2"/>
+<rect x="126" y="214" width="206.9138628655406" height="19" rx="3" fill="#6c7d92"/>
+<text x="361" y="233" font-size="18" text-anchor="start" fill="#6c7d92" font-weight="700">9.00</text>
+<text x="30" y="303" font-size="19" text-anchor="start" fill="#036967" font-weight="700">回放</text>
+<rect x="126" y="284" width="230" height="19" rx="3" fill="#e5edf2"/>
+<rect x="126" y="284" width="152.40097255906002" height="19" rx="3" fill="#036967"/>
+<text x="361" y="303" font-size="18" text-anchor="start" fill="#036967" font-weight="700">6.63</text>
+<text x="30" y="373" font-size="19" text-anchor="start" fill="#35609c" font-weight="700">联合</text>
+<rect x="126" y="354" width="230" height="19" rx="3" fill="#e5edf2"/>
+<rect x="126" y="354" width="149.61955623453989" height="19" rx="3" fill="#35609c"/>
+<text x="361" y="373" font-size="18" text-anchor="start" fill="#35609c" font-weight="700">6.51</text>
+<text x="436" y="178" font-size="20" text-anchor="start" fill="#142f42" font-weight="700">水果</text>
+<rect x="436" y="214" width="230" height="19" rx="3" fill="#e5edf2"/>
+<rect x="436" y="214" width="155.51932524182118" height="19" rx="3" fill="#6c7d92"/>
+<text x="671" y="233" font-size="18" text-anchor="start" fill="#6c7d92" font-weight="700">6.76</text>
+<rect x="436" y="284" width="230" height="19" rx="3" fill="#e5edf2"/>
+<rect x="436" y="284" width="122.11628933718721" height="19" rx="3" fill="#036967"/>
+<text x="671" y="303" font-size="18" text-anchor="start" fill="#036967" font-weight="700">5.31</text>
+<rect x="436" y="354" width="230" height="19" rx="3" fill="#e5edf2"/>
+<rect x="436" y="354" width="117.52474305379404" height="19" rx="3" fill="#35609c"/>
+<text x="671" y="373" font-size="18" text-anchor="start" fill="#35609c" font-weight="700">5.11</text>
+<text x="746" y="178" font-size="20" text-anchor="start" fill="#142f42" font-weight="700">按钮</text>
+<rect x="746" y="214" width="230" height="19" rx="3" fill="#e5edf2"/>
+<rect x="746" y="214" width="152.86891647019064" height="19" rx="3" fill="#6c7d92"/>
+<text x="981" y="233" font-size="18" text-anchor="start" fill="#6c7d92" font-weight="700">6.65</text>
+<rect x="746" y="284" width="230" height="19" rx="3" fill="#e5edf2"/>
+<rect x="746" y="284" width="155.85297845053313" height="19" rx="3" fill="#036967"/>
+<text x="981" y="303" font-size="18" text-anchor="start" fill="#036967" font-weight="700">6.78</text>
+<rect x="746" y="354" width="230" height="19" rx="3" fill="#e5edf2"/>
+<rect x="746" y="354" width="161.84395606949428" height="19" rx="3" fill="#35609c"/>
+<text x="981" y="373" font-size="18" text-anchor="start" fill="#35609c" font-weight="700">7.04</text>
+<text x="30" y="433" font-size="17" text-anchor="start" fill="#486078" font-weight="400">回放与联合使用的训练窗口总集合相同。顺序组最后一段只练按钮。</text>
+<text x="30" y="468" font-size="17" text-anchor="start" fill="#486078" font-weight="400">每任务 12 条验证轨迹，两次训练取均值。全图为离线误差，不代表仿真或真机成功率。</text>
+</svg>
