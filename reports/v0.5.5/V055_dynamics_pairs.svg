@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1330" height="822" viewBox="0 0 1330 822" role="img">
+<title>训练目标如何影响三色分拣成功率？</title><desc>每行用前组减后组。点为交接连续整局的成功率差，横线为按 40 个布局重采样的 95% 区间。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1330" height="822" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.5    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">训练目标如何影响三色分拣成功率？</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">每行用前组减后组。点为交接连续整局的成功率差，横线为按 40 个布局重采样的 95% 区间。</text>
+<text x="36" y="178" font-size="18" text-anchor="start" fill="#142f42" font-weight="700">比较组</text>
+<text x="440" y="178" font-size="18" text-anchor="middle" fill="#142f42" font-weight="700">成功率差（百分点）</text>
+<text x="855" y="178" font-size="18" text-anchor="middle" fill="#142f42" font-weight="700">配对差  [95% 区间]</text>
+<text x="1110" y="178" font-size="18" text-anchor="middle" fill="#142f42" font-weight="700">布局胜 / 负 / 平</text>
+<text x="1260" y="178" font-size="18" text-anchor="middle" fill="#142f42" font-weight="700">校正后 p</text>
+<rect x="24" y="205" width="1282" height="58" rx="0" fill="#f4f8fa"/>
+<rect x="24" y="321" width="1282" height="58" rx="0" fill="#f4f8fa"/>
+<rect x="24" y="437" width="1282" height="58" rx="0" fill="#f4f8fa"/>
+<rect x="24" y="553" width="1282" height="58" rx="0" fill="#f4f8fa"/>
+<rect x="232.0" y="198" width="1" height="470" rx="0" fill="#dee7ed"/>
+<text x="232.0" y="693" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">-20</text>
+<rect x="336.0" y="198" width="1" height="470" rx="0" fill="#dee7ed"/>
+<text x="336.0" y="693" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">-10</text>
+<rect x="440.0" y="198" width="2" height="470" rx="0" fill="#7f91a3"/>
+<text x="440.0" y="693" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">0</text>
+<rect x="544.0" y="198" width="1" height="470" rx="0" fill="#dee7ed"/>
+<text x="544.0" y="693" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">10</text>
+<rect x="648.0" y="198" width="1" height="470" rx="0" fill="#dee7ed"/>
+<text x="648.0" y="693" font-size="16" text-anchor="middle" fill="#486078" font-weight="400">20</text>
+<text x="36" y="240" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split − BC</text>
+<rect x="433.5" y="232" width="130.0" height="4" rx="0" fill="#036967"/>
+<rect x="432.5" y="226" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="562.5" y="226" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="491.5" y="227" width="14" height="14" rx="7" fill="#036967"/>
+<text x="855" y="240" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+5.62  [-0.62, +11.88]</text>
+<text x="1110" y="240" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">12 / 5 / 23</text>
+<text x="1260" y="240" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">0.826</text>
+<text x="36" y="298" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">I00 − BC</text>
+<rect x="323.0" y="290" width="156.0" height="4" rx="0" fill="#a5412a"/>
+<rect x="322.0" y="284" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="478.0" y="284" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="394.0" y="285" width="14" height="14" rx="7" fill="#a5412a"/>
+<text x="855" y="298" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">-3.75  [-11.25, +3.75]</text>
+<text x="1110" y="298" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">7 / 13 / 20</text>
+<text x="1260" y="298" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="36" y="356" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split − I00</text>
+<rect x="459.5" y="348" width="156.0" height="4" rx="0" fill="#036967"/>
+<rect x="458.5" y="342" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="614.5" y="342" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="530.5" y="343" width="14" height="14" rx="7" fill="#036967"/>
+<text x="855" y="356" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+9.38  [+1.88, +16.88]</text>
+<text x="1110" y="356" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">16 / 4 / 20</text>
+<text x="1260" y="356" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">0.220</text>
+<text x="36" y="414" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split − Inv</text>
+<rect x="466.0" y="406" width="175.5" height="4" rx="0" fill="#036967"/>
+<rect x="465.0" y="400" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="640.5" y="400" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="543.5" y="401" width="14" height="14" rx="7" fill="#036967"/>
+<text x="855" y="414" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+10.62  [+2.50, +19.38]</text>
+<text x="1110" y="414" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">15 / 4 / 21</text>
+<text x="1260" y="414" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">0.220</text>
+<text x="36" y="472" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split − Fwd</text>
+<rect x="414.0" y="464" width="130.0" height="4" rx="0" fill="#036967"/>
+<rect x="413.0" y="458" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="543.0" y="458" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="472.0" y="459" width="14" height="14" rx="7" fill="#036967"/>
+<text x="855" y="472" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+3.75  [-2.50, +10.00]</text>
+<text x="1110" y="472" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">13 / 6 / 21</text>
+<text x="1260" y="472" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="36" y="530" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split − Blind</text>
+<rect x="388.0" y="522" width="156.0" height="4" rx="0" fill="#036967"/>
+<rect x="387.0" y="516" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="543.0" y="516" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="459.0" y="517" width="14" height="14" rx="7" fill="#036967"/>
+<text x="855" y="530" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+2.50  [-5.00, +10.00]</text>
+<text x="1110" y="530" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">12 / 9 / 19</text>
+<text x="1260" y="530" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="36" y="588" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Fwd − I00</text>
+<rect x="427.0" y="580" width="143.0" height="4" rx="0" fill="#036967"/>
+<rect x="426.0" y="574" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="569.0" y="574" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="491.5" y="575" width="14" height="14" rx="7" fill="#036967"/>
+<text x="855" y="588" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">+5.62  [-1.25, +12.50]</text>
+<text x="1110" y="588" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">13 / 6 / 21</text>
+<text x="1260" y="588" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">0.826</text>
+<text x="36" y="646" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Inv − I00</text>
+<rect x="349.0" y="638" width="156.0" height="4" rx="0" fill="#a5412a"/>
+<rect x="348.0" y="632" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="504.0" y="632" width="2" height="16" rx="0" fill="#a5412a"/>
+<rect x="420.0" y="633" width="14" height="14" rx="7" fill="#a5412a"/>
+<text x="855" y="646" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">-1.25  [-8.75, +6.25]</text>
+<text x="1110" y="646" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">11 / 12 / 17</text>
+<text x="1260" y="646" font-size="17" text-anchor="middle" fill="#142f42" font-weight="500">1.000</text>
+<text x="32" y="729" font-size="17" text-anchor="start" fill="#486078" font-weight="400">对同一布局的四个训练种子先求平均，按差值正负统计布局胜负。零差计平，保留在区间估计中。</text>
+<text x="32" y="761" font-size="17" text-anchor="start" fill="#486078" font-weight="400">检验采用双侧精确符号翻转。八项主要比较统一做 Holm 校正，图中的区间未校正。</text>
+<text x="32" y="793" font-size="17" text-anchor="start" fill="#486078" font-weight="400">Split 与 Blind 的差反映物体监督的作用。Split 与 Inv 的差包含前向预测及物体监督两项变化。</text>
+</svg>

@@ -20,6 +20,7 @@
 | V0.5.4 | [三任务优先级](v0.5.4/V054_priorities.md) · [三任务首轮实验](v0.5.4/V054.md) | [接口](v0.5.4/V054_interface.md) · [离线回放](v0.5.4/V054_replay.md) · [观测验证](v0.5.4/V054_vobs.md) · [复核指南](v0.5.4/V054_guide.md) |
 | V0.5.4 | [绿块下探、双臂交接与五组配对实验](v0.5.4/V054_supplement.md) | [手位与关节曲线](v0.5.4/V054_supplement_diagnosis.svg) · [逐局复核，取回结果后可用](../results/runs/v054s2_report/pairs.html) |
 | V0.5.4 | [自然失手、自主重抓与五组配对](v0.5.4/V054_regrasp.md) | [逐局对照，取回结果后可用](../results/runs/v054c_report/paired.html) · [实验代码](../experiments/v0.5.4/07_regrasp/) |
+| V0.5.5 | [参考、时序、物体预测与动力学独立贡献](v0.5.5/V055_dynamics.md) | [逐布局图](v0.5.5/V055_dynamics_layouts.svg) · [配对差图](v0.5.5/V055_dynamics_pairs.svg) · [实验代码](../experiments/v0.5.5/03_dynamics/) |
 | V0.5.5 | [双臂示范、跨域校准和三色闭环消融](v0.5.5/V055_closed_loop.md) | [下探诊断](v0.5.5/V055_closed_loop_dip.svg) · [逐布局图](v0.5.5/V055_closed_loop_pairs.svg) · [配对差图](v0.5.5/V055_closed_loop_results.svg) · [实验代码](../experiments/v0.5.5/02_closed_loop/) |
 | V0.5.5 | [双臂五步动作生成与三任务联合训练](v0.5.5/V055.md) | [仿真逐局图](v0.5.5/V055_layouts.svg) · [离线消融图](v0.5.5/V055_effects.svg) · [实验代码](../experiments/v0.5.5/01_authority/) |
 | V0.5.4 | [同状态直至整局的恢复实验](v0.5.4/V054_full_recovery.md) | [九组配对表，取回后可用](../results/runs/v054e_report/paired.html) · [实验代码](../experiments/v0.5.4/09_full_recovery/) |

@@ -6,6 +6,8 @@
 
 按相同版本号查找 `reports/` 中的报告和 `experiments/` 中的代码。部署包保留 A10 原有的 `docs/` 和 `src/` 布局。`results/` 下的回放、图表和逐局数据仅在本地取回结果后可用。
 
+**[V0.5.5 补充（二）· 参考轨迹、技能时钟与动力学消融](reports/v0.5.5/V055_dynamics.md)**　参考系数降到一半后，[40 个新布局、四个种子](reports/v0.5.5/V055_dynamics_layouts.svg)上 Split 通过 106/160，BC 97/160，I00 91/160。[八项配对比较](reports/v0.5.5/V055_dynamics_pairs.svg)经校正均未达显著。20 步失手预测漏掉全部 30 个正窗口。
+
 **[V0.5.5 补充（一）· 从双臂示范到三色分拣闭环](reports/v0.5.5/V055_closed_loop.md)**　固定分臂与技能时序，按 [20 个布局、三个种子](reports/v0.5.5/V055_closed_loop_pairs.svg) 验证完整 5×14 动作。仅动作监督的 INTACT 结构通过 45/60，分头版 43/60，BC 39/60。[配对检验](reports/v0.5.5/V055_closed_loop_results.svg)尚未确认动力学的独立收益。[关节余量调整](reports/v0.5.5/V055_closed_loop_dip.svg)修复一个下探现场，未稳定提高整局成绩。
 
 **[V0.5.5 首轮 · 双臂五步动作生成与三任务联合训练](reports/v0.5.5/V055.md)**　[积木仿真逐布局对照](reports/v0.5.5/V055_layouts.svg)检查旧控制器把右腕交还给网络后会发生什么。[积木、水果、按钮联合训练](reports/v0.5.5/V055_effects.svg)已输出完整双臂动作包。36 条验证轨上，完整 INTACT 比同结构直接监督组的位置误差高 0.057 毫米，尚未证实联合机制的独立收益。
