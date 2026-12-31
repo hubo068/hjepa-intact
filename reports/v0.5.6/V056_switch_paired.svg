@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="570" viewBox="0 0 1080 570" role="img">
+<title>同一起点下，整局成功率相差多少</title><desc>每项用 Stable 减对应组，圆点是配对差，横线为按 30 个布局聚类的单项 95% 区间。单位为百分点。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1080" height="570" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.6    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">同一起点下，整局成功率相差多少</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">每项用 Stable 减对应组，圆点是配对差，横线为按 30 个布局聚类的单项 95% 区间。单位为百分点。</text>
+<rect x="224.0" y="153" width="2" height="327" rx="0" fill="#e7edf0"/>
+<text x="225.0" y="505" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">-20</text>
+<rect x="374.0" y="153" width="2" height="327" rx="0" fill="#e7edf0"/>
+<text x="375.0" y="505" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">-10</text>
+<rect x="524.0" y="153" width="2" height="327" rx="0" fill="#90a1ad"/>
+<text x="525.0" y="505" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">0</text>
+<rect x="674.0" y="153" width="2" height="327" rx="0" fill="#e7edf0"/>
+<text x="675.0" y="505" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">10</text>
+<rect x="824.0" y="153" width="2" height="327" rx="0" fill="#e7edf0"/>
+<text x="825.0" y="505" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">20</text>
+<text x="30" y="180" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">StableNoF</text>
+<rect x="491.6666666666667" y="172" width="316.6666666666667" height="4" rx="0" fill="#036967"/>
+<rect x="490.6666666666667" y="166" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="807.3333333333334" y="166" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="634.6666666666666" y="167" width="14" height="14" rx="7" fill="#036967"/>
+<text x="862" y="180" font-size="16" text-anchor="start" fill="#142f42" font-weight="600">+7.8  [-2.2, +18.9]</text>
+<text x="30" y="227" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">StableNoI</text>
+<rect x="358.33333333333337" y="219" width="233.33333333333326" height="4" rx="0" fill="#aa4e2b"/>
+<rect x="357.33333333333337" y="213" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="590.6666666666666" y="213" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="468.0" y="214" width="14" height="14" rx="7" fill="#aa4e2b"/>
+<text x="862" y="227" font-size="16" text-anchor="start" fill="#142f42" font-weight="600">-3.3  [-11.1, +4.4]</text>
+<text x="30" y="274" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">StableNone</text>
+<rect x="325.0" y="266" width="300.0" height="4" rx="0" fill="#aa4e2b"/>
+<rect x="324.0" y="260" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="624.0" y="260" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="468.0" y="261" width="14" height="14" rx="7" fill="#aa4e2b"/>
+<text x="862" y="274" font-size="16" text-anchor="start" fill="#142f42" font-weight="600">-3.3  [-13.3, +6.7]</text>
+<text x="30" y="321" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">C101</text>
+<rect x="341.6666666666667" y="313" width="283.3333333333333" height="4" rx="0" fill="#aa4e2b"/>
+<rect x="340.6666666666667" y="307" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="624.0" y="307" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="468.0" y="308" width="14" height="14" rx="7" fill="#aa4e2b"/>
+<text x="862" y="321" font-size="16" text-anchor="start" fill="#142f42" font-weight="600">-3.3  [-12.2, +6.7]</text>
+<text x="30" y="368" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">Split</text>
+<rect x="408.3333333333333" y="360" width="250.00000000000006" height="4" rx="0" fill="#036967"/>
+<rect x="407.3333333333333" y="354" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="657.3333333333334" y="354" width="2" height="16" rx="0" fill="#036967"/>
+<rect x="534.6666666666666" y="355" width="14" height="14" rx="7" fill="#036967"/>
+<text x="862" y="368" font-size="16" text-anchor="start" fill="#142f42" font-weight="600">+1.1  [-7.8, +8.9]</text>
+<text x="30" y="415" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">I00</text>
+<rect x="291.66666666666663" y="407" width="333.33333333333337" height="4" rx="0" fill="#aa4e2b"/>
+<rect x="290.66666666666663" y="401" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="624.0" y="401" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="451.3333333333333" y="402" width="14" height="14" rx="7" fill="#aa4e2b"/>
+<text x="862" y="415" font-size="16" text-anchor="start" fill="#142f42" font-weight="600">-4.4  [-15.6, +6.7]</text>
+<text x="30" y="462" font-size="18" text-anchor="start" fill="#142f42" font-weight="600">BC</text>
+<rect x="308.33333333333337" y="454" width="366.66666666666663" height="4" rx="0" fill="#aa4e2b"/>
+<rect x="307.33333333333337" y="448" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="674.0" y="448" width="2" height="16" rx="0" fill="#aa4e2b"/>
+<rect x="484.6666666666667" y="449" width="14" height="14" rx="7" fill="#aa4e2b"/>
+<text x="862" y="462" font-size="16" text-anchor="start" fill="#142f42" font-weight="600">-2.2  [-14.4, +10.0]</text>
+<text x="30" y="546" font-size="17" text-anchor="start" fill="#486078" font-weight="400">每组 90 局，含三个训练种子。向右表示 Stable 成功率更高。显著性以正文七项 Holm 校正结果为准。</text>
+</svg>
