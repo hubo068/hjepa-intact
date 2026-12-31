@@ -6,12 +6,15 @@ if (-not $PythonExe) {
 if ($Action -in 'run','release' -and $Approve -cnotmatch '^[0-9a-f]{64}$') { throw 'Need exact frozen digest' }
 if ($ResearchId -cnotmatch '^[a-z][a-z0-9_]{2,60}$') {throw 'Invalid run ID'}
 if ($Protocol81) {
+    $second96=($ResearchId -in 'v056_replay96','v056_fit97','v056_dev98','v056_roots98','v056_pair99')
     $original90=($ResearchId -in 'v056_core90','v056_push90','v056_fit92','v056_roots93','v056_pair93')
     if ($Protocol72 -or $ResearchId -cnotmatch '^v0(56|6)_[a-z]+[0-9]{2}$') {throw 'Expected a registered study ID'}
     if ($Action -notin 'freeze','run','fetch','review055') {throw 'Unsupported campaign action'}
     if ($Action -in 'freeze','run' -and -not $Remote) {throw 'Study execution is A10-only'}
     if ($Action -eq 'review055') {
-        if ($original90) {
+        if ($second96) {
+            & $PythonExe -B -X utf8 -m experiments review99.py release $ResearchId
+        } elseif ($original90) {
             & $PythonExe -B -X utf8 -m experiments review94.py release $ResearchId
         } else {
             & $PythonExe -B -X utf8 -m experiments review88.py release $ResearchId
@@ -77,6 +80,7 @@ if (($Protocol72 -or $Protocol81) -and $Action -eq 'fetch') {
         if ($ResearchId -in 'v056_anchor89','v056_expand89') { $exporter='export89.py' }
         $folder='results/research81'
         if ($original90) { $exporter='export94.py' }
+        if ($second96) { $exporter='export99.py' }
     } else {
         if ($ResearchId -cnotmatch '^v055i_([a-z]+)$') {throw 'Expected v055i_<branch>'}
         $branch=$Matches[1]
@@ -146,7 +150,32 @@ if (($Protocol72 -or $Protocol81) -and $Action -eq 'fetch') {
                 Move-Item -LiteralPath "$red.$token.part" -Destination $red
             }
         }
-        if ($original90) {
+        if ($second96) {
+            if ($ResearchId -in 'v056_dev98','v056_pair99') {
+                $diagnostics=@{explain="explain99.py $ResearchId"}
+                $expectedRows=120
+                if ($ResearchId -ceq 'v056_pair99') {
+                    $diagnostics.carry='carry99.py'
+                    $expectedRows=280
+                }
+                foreach ($key in $diagnostics.Keys) {
+                    $out="$folder/$ResearchId.$key.json"
+                    if (Test-Path -LiteralPath $out) {
+                        if ((Get-Item -Force -LiteralPath $out).Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
+                            throw 'Redirected supplement II diagnostic'
+                        }
+                        continue
+                    }
+                    $json=Invoke-ResearchRemote "CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=2 python -B src/$($diagnostics[$key])"
+                    $result=$json | ConvertFrom-Json
+                    $n=if ($key -eq 'carry') {3*$expectedRows} else {$expectedRows}
+                    if ($result.task -cne $ResearchId -or $result.rows.Count -ne $n) {throw "Incomplete $key diagnostic"}
+                    Set-Content -LiteralPath "$out.$token.part" -Value $json -Encoding utf8
+                    Move-Item -LiteralPath "$out.$token.part" -Destination $out
+                }
+            }
+            & $PythonExe -B -X utf8 -m experiments review99.py receipt $ResearchId
+        } elseif ($original90) {
             & $PythonExe -B -X utf8 -m experiments review94.py receipt $ResearchId
         } else {
             & $PythonExe -B -X utf8 -m experiments review88.py receipt $ResearchId
@@ -204,6 +233,7 @@ if ($Action -in 'fetch','release') {
 $entry="python -B -u src/science_entry.py $Action --id $ResearchId"
 if ($Protocol81) {
     $entry="python -B -u src/protocol81.py $Action $ResearchId"
+    if ($second96) { $entry="python -B -u src/protocol96.py $Action $ResearchId" }
     if ($original90) { $entry="python -B -u src/protocol90.py $Action $ResearchId" }
     if ($ResearchId -in 'v056_anchor89','v056_expand89') {
         $entry="python -B -u src/extend89.py $Action $ResearchId"
