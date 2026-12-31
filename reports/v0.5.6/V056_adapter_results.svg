@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="590" viewBox="0 0 1160 590" role="img">
+<title>换目标生成器、降低拟合参考后，能否完成三色分拣</title><desc>每组取两个训练种子的全部结果。柱长表示完整物理事件通过率，右侧标出成功局数和总局数。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1160" height="590" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.6    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">换目标生成器、降低拟合参考后，能否完成三色分拣</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">每组取两个训练种子的全部结果。柱长表示完整物理事件通过率，右侧标出成功局数和总局数。</text>
+<rect x="575" y="145" width="1" height="350" rx="0" fill="#d0dae0"/>
+<text x="30" y="173" font-size="21" text-anchor="start" fill="#142f42" font-weight="650">开发  /  10 个布局，参考均为 25%</text>
+<text x="30" y="226" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">C101</text>
+<rect x="139" y="207" width="279" height="24" rx="4" fill="#edf2f5"/>
+<rect x="139" y="207" width="97.65" height="24" rx="4" fill="#687f97"/>
+<text x="431" y="226" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">7/20  35.0%</text>
+<text x="30" y="281" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">G3</text>
+<rect x="139" y="262" width="279" height="24" rx="4" fill="#edf2f5"/>
+<rect x="139" y="262" width="97.65" height="24" rx="4" fill="#036967"/>
+<text x="431" y="281" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">7/20  35.0%</text>
+<text x="30" y="336" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">G4</text>
+<rect x="139" y="317" width="279" height="24" rx="4" fill="#edf2f5"/>
+<rect x="139" y="317" width="125.55" height="24" rx="4" fill="#036967"/>
+<text x="431" y="336" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">9/20  45.0%</text>
+<text x="30" y="391" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">G5</text>
+<rect x="139" y="372" width="279" height="24" rx="4" fill="#edf2f5"/>
+<rect x="139" y="372" width="139.5" height="24" rx="4" fill="#036967"/>
+<text x="431" y="391" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">10/20  50.0%</text>
+<text x="30" y="446" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">G6·25%</text>
+<rect x="139" y="427" width="279" height="24" rx="4" fill="#edf2f5"/>
+<rect x="139" y="427" width="125.55" height="24" rx="4" fill="#036967"/>
+<text x="431" y="446" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">9/20  45.0%</text>
+<text x="139" y="499" font-size="14" text-anchor="start" fill="#486078" font-weight="400">0%</text>
+<text x="418" y="499" font-size="14" text-anchor="end" fill="#486078" font-weight="400">100%</text>
+<text x="606" y="173" font-size="21" text-anchor="start" fill="#142f42" font-weight="650">新布局  /  20 个布局，后三组共用 G6 权重</text>
+<text x="606" y="226" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">C101</text>
+<rect x="715" y="207" width="279" height="24" rx="4" fill="#edf2f5"/>
+<rect x="715" y="207" width="104.625" height="24" rx="4" fill="#687f97"/>
+<text x="1007" y="226" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">15/40  37.5%</text>
+<text x="606" y="281" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">G6·25%</text>
+<rect x="715" y="262" width="279" height="24" rx="4" fill="#edf2f5"/>
+<rect x="715" y="262" width="195.3" height="24" rx="4" fill="#036967"/>
+<text x="1007" y="281" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">28/40  70.0%</text>
+<text x="606" y="336" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">G6·12.5%</text>
+<rect x="715" y="317" width="279" height="24" rx="4" fill="#edf2f5"/>
+<text x="1007" y="336" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">0/40  0.0%</text>
+<text x="606" y="391" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">G6·0%</text>
+<rect x="715" y="372" width="279" height="24" rx="4" fill="#edf2f5"/>
+<text x="1007" y="391" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">0/40  0.0%</text>
+<text x="715" y="499" font-size="14" text-anchor="start" fill="#486078" font-weight="400">0%</text>
+<text x="994" y="499" font-size="14" text-anchor="end" fill="#486078" font-weight="400">100%</text>
+<text x="31" y="544" font-size="17" text-anchor="start" fill="#486078" font-weight="400">G3 固定跨度，G4 加多跨度，G5 加物体关系，G6 加动作一致性。C101 为保留的旧模型。</text>
+<text x="31" y="571" font-size="17" text-anchor="start" fill="#486078" font-weight="400">左右两栏使用不同布局。只在同一栏内比较，统计结论见按布局配对和 Holm 校正的结果。</text>
+</svg>
