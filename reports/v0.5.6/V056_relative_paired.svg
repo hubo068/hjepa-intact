@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="708" viewBox="0 0 1180 708" role="img">
+<title>减少参考轨迹时，能否完成三色分拣并保持双手间距</title><desc>每组 20 个新根布局 × 2 个训练种子。两栏共用 0 至 40 局刻度。右栏按双手工具中心间距统计。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1180" height="708" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.6    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">减少参考轨迹时，能否完成三色分拣并保持双手间距</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">每组 20 个新根布局 × 2 个训练种子。两栏共用 0 至 40 局刻度。右栏按双手工具中心间距统计。</text>
+<text x="31" y="162" font-size="19" text-anchor="start" fill="#142f42" font-weight="650">模型与参考系数</text>
+<text x="320" y="162" font-size="19" text-anchor="start" fill="#142f42" font-weight="650">整局成功 · 越多越好</text>
+<text x="757" y="162" font-size="19" text-anchor="start" fill="#142f42" font-weight="650">近距局 · 越少越好</text>
+<text x="31" y="207" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">C101   25%</text>
+<rect x="320" y="188" width="300" height="24" rx="4" fill="#e9eef2"/>
+<rect x="320" y="188" width="135.0" height="24" rx="4" fill="#036967"/>
+<text x="636" y="207" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">18/40</text>
+<rect x="757" y="188" width="300" height="24" rx="4" fill="#e9eef2"/>
+<text x="1073" y="207" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="31" y="257" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">G6   25%</text>
+<rect x="320" y="238" width="300" height="24" rx="4" fill="#e9eef2"/>
+<rect x="320" y="238" width="142.5" height="24" rx="4" fill="#036967"/>
+<text x="636" y="257" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">19/40</text>
+<rect x="757" y="238" width="300" height="24" rx="4" fill="#e9eef2"/>
+<text x="1073" y="257" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="31" y="307" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">G6   12.5%</text>
+<rect x="320" y="288" width="300" height="24" rx="4" fill="#e9eef2"/>
+<text x="636" y="307" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<rect x="757" y="288" width="300" height="24" rx="4" fill="#e9eef2"/>
+<rect x="757" y="288" width="52.5" height="24" rx="4" fill="#b9532d"/>
+<text x="1073" y="307" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">7/40</text>
+<text x="31" y="357" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">T12   12.5% · 重训</text>
+<rect x="320" y="338" width="300" height="24" rx="4" fill="#e9eef2"/>
+<rect x="320" y="338" width="210.0" height="24" rx="4" fill="#036967"/>
+<text x="636" y="357" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">28/40</text>
+<rect x="757" y="338" width="300" height="24" rx="4" fill="#e9eef2"/>
+<text x="1073" y="357" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="31" y="407" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">N12   12.5% · 新尺度</text>
+<rect x="320" y="388" width="300" height="24" rx="4" fill="#e9eef2"/>
+<rect x="320" y="388" width="172.5" height="24" rx="4" fill="#036967"/>
+<text x="636" y="407" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">23/40</text>
+<rect x="757" y="388" width="300" height="24" rx="4" fill="#e9eef2"/>
+<text x="1073" y="407" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="31" y="457" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">R12   12.5% · 相对坐标</text>
+<rect x="320" y="438" width="300" height="24" rx="4" fill="#e9eef2"/>
+<rect x="320" y="438" width="210.0" height="24" rx="4" fill="#036967"/>
+<text x="636" y="457" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">28/40</text>
+<rect x="757" y="438" width="300" height="24" rx="4" fill="#e9eef2"/>
+<text x="1073" y="457" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="31" y="507" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">D12   12.5% · 间距损失</text>
+<rect x="320" y="488" width="300" height="24" rx="4" fill="#e9eef2"/>
+<rect x="320" y="488" width="172.5" height="24" rx="4" fill="#036967"/>
+<text x="636" y="507" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">23/40</text>
+<rect x="757" y="488" width="300" height="24" rx="4" fill="#e9eef2"/>
+<text x="1073" y="507" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="31" y="557" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">D0   0% · 间距损失</text>
+<rect x="320" y="538" width="300" height="24" rx="4" fill="#e9eef2"/>
+<rect x="320" y="538" width="52.5" height="24" rx="4" fill="#036967"/>
+<text x="636" y="557" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">7/40</text>
+<rect x="757" y="538" width="300" height="24" rx="4" fill="#e9eef2"/>
+<rect x="757" y="538" width="30.0" height="24" rx="4" fill="#b9532d"/>
+<text x="1073" y="557" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">4/40</text>
+<text x="320" y="595" font-size="15" text-anchor="start" fill="#486078" font-weight="400">0</text>
+<text x="470" y="595" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">20</text>
+<text x="620" y="595" font-size="15" text-anchor="end" fill="#486078" font-weight="400">40</text>
+<text x="757" y="595" font-size="15" text-anchor="start" fill="#486078" font-weight="400">0</text>
+<text x="907" y="595" font-size="15" text-anchor="middle" fill="#486078" font-weight="400">20</text>
+<text x="1057" y="595" font-size="15" text-anchor="end" fill="#486078" font-weight="400">40</text>
+<text x="31" y="644" font-size="17" text-anchor="start" fill="#486078" font-weight="400">近距局为全程至少一次双手间距小于 105 毫米。该指标不能判定是否发生碰撞。</text>
+<text x="31" y="676" font-size="17" text-anchor="start" fill="#486078" font-weight="400">三色搬运、稳定放置、脱手和撤回全部通过才计整局成功。两栏分别做根布局配对和 Holm 校正。</text>
+</svg>

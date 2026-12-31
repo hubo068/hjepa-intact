@@ -1,0 +1,62 @@
+"""Restrict jobs to their frozen ranks and keep device 3 outside the simulation."""
+import json
+import os
+from pathlib import Path
+from unittest.mock import patch
+
+PANELS = {"v056_roots113": (2, 2), "v056_dev113": (24, 3), "v056_pair114": (32, 3)}
+
+
+def indices(stage):
+    count, width = PANELS[stage]
+    return [list(range(rank, count, width)) for rank in range(width)]
+
+
+def jobs(stage, rank):
+    count, width = PANELS[stage]
+    assert 0 <= rank < width
+    assert os.environ["CUDA_VISIBLE_DEVICES"] == ",".join(map(str,range(width)))
+    with (Path(os.environ["PROJECT"])/"runs"/stage/"schedule.json").open() as f:
+        records = json.load(f)
+    assert len(records) == count == len({j["run"] for j in records})
+    assert all(j["run"].startswith(stage+"_") and len(set(j["seeds"]))==len(j["seeds"])==10
+               for j in records)
+    return [records[i] for i in indices(stage)[rank]]
+
+
+def evaluate():
+    import probe68
+    import schedule68
+
+    class Launcher(probe68.AppLauncher):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            import deploy68
+            from live113 import Actor
+            import vision100
+            deploy68.Tap = Actor
+            execute = deploy68.execute
+
+            def with_vision(env,policy,d,j,task,dino):
+                assert j["fallback"] is True and j["use"] == "one" and not j["recovery"]
+                with vision100.installed(d, True):
+                    return execute(env,policy,d,j,task,dino)
+
+            deploy68.execute=with_vision
+
+    with patch.object(probe68, "AppLauncher", Launcher), patch.object(schedule68, "panel", jobs):
+        probe68.main()
+
+
+if __name__ == "__main__":
+    stage = os.environ["STAGE68"]
+    rank = int(os.environ["RANK66"])
+    assigned = jobs(stage,rank)
+    print("VISIBLE",os.environ["CUDA_VISIBLE_DEVICES"], "RANK",rank,
+          "ASSIGNED",[j["run"] for j in assigned],flush=True)
+    if stage == "v056_roots113":
+        import probe72
+        with patch.object(probe72,"jobs",jobs):
+            probe72.main()
+    else:
+        evaluate()

@@ -32,6 +32,7 @@
 | 共享 | [实验冻结、接续、核验与交付](shared/research/) | `deploy.ps1 -Stage research`、`science_runner.py`、`science_checks.py`、`science_delivery.py` | [日常指南](../reports/reference/RESEARCH_WORKFLOW.md) · [回归实测](../reports/v0.5.5/V055_workflow.md) |
 | V0.6 先导 | [多时距预测、子目标与候选排序](v0.6/) | `adapt86.py`、`hjepa86.py`、`evidence86.py`、`plots86.py` | [先导报告](../reports/v0.6/V06_pilot.md) |
 | V0.5.7 | [无网络三色积木策略与独立评分](v0.5.7/) | `hl_trial.py`、`hl_policy.py`、`hl_b.py`、`hl_c.py`、`hl_score.py`、`hl_review.py`、`hl_view.py` | [留出对照](../reports/v0.5.7/V057.md) |
+| V0.5.6 补充（六） | [目标相对运动与双手间距](v0.5.6/) | `protocol112.py`、`policy112.py`、`fit112.py`、`trial113.py`、`stats114.py`、`shadow115.py`、`review114.py` | [报告](../reports/v0.5.6/V056_relative.md) |
 | V0.5.6 补充（五） | [目标适配、物体关系与参考消融](v0.5.6/) | `protocol107.py`、`goal107.py`、`fit107.py`、`policy107.py`、`trial108.py`、`stats109.py`、`review109.py`、`detail110.py` | [报告](../reports/v0.5.6/V056_adapter.md) |
 | V0.5.6 补充（四） | [目标替换、坐标响应与规划器接口](v0.5.6/) | `protocol105.py`、`intents105.py`、`contrast105.py`、`protocol106.py`、`sweep106.py`、`adapter106.py`、`tokens106.py`、`review105.py` | [报告](../reports/v0.5.6/V056_goal.md) |
 | V0.5.6 补充（三） | [分支重演与视觉局部逆向](v0.5.6/) | `protocol100.py`、`branch100.py`、`net101.py`、`trial102.py`、`prefix103.py`、`rev103.py`、`stats104.py`、`publish104.py`、`review104.py` | [报告](../reports/v0.5.6/V056_switch.md) |

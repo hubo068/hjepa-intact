@@ -23,6 +23,7 @@
 | 项目 | [科研工作流审计与 V0.5.5 回归](v0.5.5/V055_workflow.md) | [日常操作指南](reference/RESEARCH_WORKFLOW.md) · [项目科研技能](../.agents/skills/hjepa-research/SKILL.md) |
 | V0.6 先导 | [用第一包动作预测抓放结果](v0.6/V06_pilot.md) | [候选排序图](v0.6/V06_pilot_rank.svg) · [实验代码](../experiments/v0.6/) |
 | V0.5.7 | [三色积木的纯规则迭代与留出对照](v0.5.7/V057.md) | [逐局对照，取回结果后可用](../results/v057/index.html) · [实验代码](../experiments/v0.5.7/) |
+| V0.5.6 补充（六） | [物体相对动作、残差与双手间距](v0.5.6/V056_relative.md) | [成功与近距对照图](v0.5.6/V056_relative_paired.svg) · [实验代码](../experiments/v0.5.6/) |
 | V0.5.6 补充（五） | [多跨度目标、手物关系与动作可执行性](v0.5.6/V056_adapter.md) | [两组闭环对照图](v0.5.6/V056_adapter_results.svg) · [实验代码](../experiments/v0.5.6/) |
 | V0.5.6 补充（四） | [无目标图像的目标生成与动作响应](v0.5.6/V056_goal.md) | [目标替换对照图](v0.5.6/V056_goal_audit.svg) · [实验代码](../experiments/v0.5.6/) |
 | V0.5.6 补充（三） | [前段误差、三色抓取与动力学消融](v0.5.6/V056_switch.md) | [整局配对差](v0.5.6/V056_switch_paired.svg) · [实验代码](../experiments/v0.5.6/) |
