@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="465" viewBox="0 0 1080 465" role="img">
+<title>固定同一动作头，换掉目标会怎样</title><desc>两种子平均，每个种子 10 条开发轨迹、1,110 包。数值为相对记录指令的双臂位置平均误差，越低越好。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1080" height="465" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.6    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">固定同一动作头，换掉目标会怎样</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">两种子平均，每个种子 10 条开发轨迹、1,110 包。数值为相对记录指令的双臂位置平均误差，越低越好。</text>
+<rect x="35" y="143" width="16" height="16" rx="3" fill="#036967"/>
+<text x="60" y="157" font-size="16" text-anchor="start" fill="#142f42" font-weight="400">预测目标</text>
+<rect x="63" y="288.83456676198284" width="42" height="88.16543323801713" rx="3" fill="#036967"/>
+<text x="84" y="279.83456676198284" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">3.83</text>
+<text x="180" y="407" font-size="19" text-anchor="middle" fill="#142f42" font-weight="700">C100</text>
+<rect x="396" y="296.2037980444662" width="42" height="80.79620195553377" rx="3" fill="#036967"/>
+<text x="417" y="287.2037980444662" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">3.51</text>
+<text x="513" y="407" font-size="19" text-anchor="middle" fill="#142f42" font-weight="700">C101</text>
+<rect x="729" y="295.0259880608602" width="42" height="81.97401193913979" rx="3" fill="#036967"/>
+<text x="750" y="286.0259880608602" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">3.56</text>
+<text x="846" y="407" font-size="19" text-anchor="middle" fill="#142f42" font-weight="700">Stable</text>
+<rect x="241" y="143" width="16" height="16" rx="3" fill="#64809b"/>
+<text x="266" y="157" font-size="16" text-anchor="start" fill="#142f42" font-weight="400">三包后教师</text>
+<rect x="127" y="291.1109987028212" width="42" height="85.88900129717884" rx="3" fill="#64809b"/>
+<text x="148" y="282.1109987028212" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">3.73</text>
+<rect x="460" y="273.4562853352108" width="42" height="103.5437146647892" rx="3" fill="#64809b"/>
+<text x="481" y="264.4562853352108" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">4.50</text>
+<rect x="793" y="271.9101633137243" width="42" height="105.08983668627569" rx="3" fill="#64809b"/>
+<text x="814" y="262.9101633137243" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">4.57</text>
+<rect x="447" y="143" width="16" height="16" rx="3" fill="#ba7732"/>
+<text x="472" y="157" font-size="16" text-anchor="start" fill="#142f42" font-weight="400">零意图</text>
+<rect x="191" y="226.82834800695915" width="42" height="150.17165199304085" rx="3" fill="#ba7732"/>
+<text x="212" y="217.82834800695915" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">6.53</text>
+<rect x="524" y="245.33387536305162" width="42" height="131.66612463694838" rx="3" fill="#ba7732"/>
+<text x="545" y="236.33387536305162" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">5.72</text>
+<rect x="857" y="258.92517338024936" width="42" height="118.07482661975062" rx="3" fill="#ba7732"/>
+<text x="878" y="249.92517338024936" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">5.13</text>
+<rect x="653" y="143" width="16" height="16" rx="3" fill="#a84b45"/>
+<text x="678" y="157" font-size="16" text-anchor="start" fill="#142f42" font-weight="400">跨轨置换</text>
+<rect x="255" y="200.49137506370877" width="42" height="176.50862493629123" rx="3" fill="#a84b45"/>
+<text x="276" y="191.49137506370877" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">7.67</text>
+<rect x="588" y="262.32381776670616" width="42" height="114.67618223329384" rx="3" fill="#a84b45"/>
+<text x="609" y="253.32381776670616" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">4.99</text>
+<rect x="921" y="260.9374790173091" width="42" height="116.0625209826909" rx="3" fill="#a84b45"/>
+<text x="942" y="251.9374790173091" font-size="15" text-anchor="middle" fill="#142f42" font-weight="600">5.05</text>
+<text x="34" y="447" font-size="16" text-anchor="start" fill="#486078" font-weight="400">单位为毫米。教师看到了真实未来，仅供离线分析。三组均有参考轨迹与固定派工。</text>
+</svg>

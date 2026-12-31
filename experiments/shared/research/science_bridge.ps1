@@ -6,14 +6,17 @@ if (-not $PythonExe) {
 if ($Action -in 'run','release' -and $Approve -cnotmatch '^[0-9a-f]{64}$') { throw 'Need exact frozen digest' }
 if ($ResearchId -cnotmatch '^[a-z][a-z0-9_]{2,60}$') {throw 'Invalid run ID'}
 if ($Protocol81) {
+    $goal105=($ResearchId -cin 'v056_goal105','v056_sweep106')
     $third100=($ResearchId -in 'v056_fork100','v056_fit101','v056_dev102','v056_roots103','v056_repair103','v056_pair104')
     $second96=($ResearchId -in 'v056_replay96','v056_fit97','v056_dev98','v056_roots98','v056_pair99')
     $original90=($ResearchId -in 'v056_core90','v056_push90','v056_fit92','v056_roots93','v056_pair93')
-    if ($Protocol72 -or (-not $third100 -and $ResearchId -cnotmatch '^v0(56|6)_[a-z]+[0-9]{2}$')) {throw 'Expected a registered study ID'}
+    if ($Protocol72 -or (-not $goal105 -and -not $third100 -and $ResearchId -cnotmatch '^v0(56|6)_[a-z]+[0-9]{2}$')) {throw 'Expected a registered study ID'}
     if ($Action -notin 'freeze','run','fetch','review055') {throw 'Unsupported campaign action'}
     if ($Action -in 'freeze','run' -and -not $Remote) {throw 'Study execution is A10-only'}
     if ($Action -eq 'review055') {
-        if ($third100) {
+        if ($goal105) {
+            & $PythonExe -B -X utf8 -m experiments review105.py release $ResearchId
+        } elseif ($third100) {
             & $PythonExe -B -X utf8 -m experiments review104.py release $ResearchId
         } elseif ($second96) {
             & $PythonExe -B -X utf8 -m experiments review99.py release $ResearchId
@@ -84,6 +87,7 @@ if (($Protocol72 -or $Protocol81) -and $Action -eq 'fetch') {
         $folder='results/research81'
         if ($original90) { $exporter='export94.py' }
         if ($second96) { $exporter='export99.py' }
+        if ($goal105) { $exporter='export105.py' }
         if ($third100) { $exporter='export104.py' }
     } else {
         if ($ResearchId -cnotmatch '^v055i_([a-z]+)$') {throw 'Expected v055i_<branch>'}
@@ -154,7 +158,9 @@ if (($Protocol72 -or $Protocol81) -and $Action -eq 'fetch') {
                 Move-Item -LiteralPath "$red.$token.part" -Destination $red
             }
         }
-        if ($third100) {
+        if ($goal105) {
+            & $PythonExe -B -X utf8 -m experiments review105.py receipt $ResearchId
+        } elseif ($third100) {
             & $PythonExe -B -X utf8 -m experiments review104.py receipt $ResearchId
         } elseif ($second96) {
             if ($ResearchId -in 'v056_dev98','v056_pair99') {
@@ -240,6 +246,8 @@ $entry="python -B -u src/science_entry.py $Action --id $ResearchId"
 if ($Protocol81) {
     $entry="python -B -u src/protocol81.py $Action $ResearchId"
     if ($second96) { $entry="python -B -u src/protocol96.py $Action $ResearchId" }
+    if ($goal105) { $entry="python -B -u src/protocol105.py $Action $ResearchId" }
+    if ($ResearchId -ceq 'v056_sweep106') { $entry="python -B -u src/protocol106.py $Action $ResearchId" }
     if ($third100) { $entry="python -B -u src/protocol100.py $Action $ResearchId" }
     if ($ResearchId -ceq 'v056_roots103') { $entry="python -B -u src/prefix103.py $Action $ResearchId" }
     if ($ResearchId -ceq 'v056_repair103') { $entry="python -B -u src/rev103.py $Action $ResearchId" }
