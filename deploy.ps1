@@ -11,7 +11,7 @@ $ErrorActionPreference="Stop"
 if ($Stage -eq 'research') {
     if ($BundleOnly) { throw 'Use -Stage sync -BundleOnly' }
     Set-Location -LiteralPath $PSScriptRoot
-    if ($ResearchId -cin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair' -and $Action -in 'freeze','run','fetch') {
+    if ($ResearchId -cin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair','v057_hl_movie' -and $Action -in 'freeze','run','fetch') {
         . (Join-Path $PSScriptRoot 'experiments/v0.5.7/hl_bridge.ps1')
         return
     }

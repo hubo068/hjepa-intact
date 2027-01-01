@@ -1,11 +1,12 @@
 # Dot-sourced by deploy.ps1. Inventory and status use the shared research bridge.
 if (-not $Remote -or $Protocol72 -or $Protocol81 -or $Plan -or $Inject -or
-    $ResearchId -cnotin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair' -or
+    $ResearchId -cnotin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair','v057_hl_movie' -or
     $Action -notin 'freeze','run','fetch') { throw 'Expected a registered remote V0.5.7 study' }
 if ($Action -in 'run','fetch' -and $Approve -cnotmatch '\A[a-f0-9]{64}\z') {
     throw 'Need exact frozen digest'
 }
 . ./server-settings.ps1
+$entry=if ($ResearchId -ceq 'v057_hl_movie') {'hl_record_trial.py'} else {'hl_trial.py'}
 $project='/data/hubo/H-JEPA+INTACT'
 $connect=@('-i',$Key,'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=15')
 $token=[guid]::NewGuid().ToString('N')
@@ -32,6 +33,9 @@ if ($Action -eq 'freeze') {
              'hl_trial.py','test_hl_policy.py')
     if ($ResearchId -cin 'v057_hl_b','v057_hl_c','v057_hl_pair') { $names+='hl_b.py' }
     if ($ResearchId -cin 'v057_hl_c','v057_hl_pair') { $names+='hl_c.py' }
+    if ($ResearchId -ceq 'v057_hl_movie') {
+        $names+=@('hl_b.py','hl_c.py','hl_record.py','hl_record_trial.py','hl_record.sh','test_hl_record.py','test_hl_revisions.py')
+    }
     $files=foreach ($name in $names) {
         $f=Get-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Force
         if ($f.PSIsContainer -or $f.Name -cne $name -or $f.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
@@ -70,7 +74,7 @@ sha256sum --quiet -c - <<'MANIFEST'
 $manifest
 MANIFEST
 cd ..
-python -B -u src/hl_trial.py freeze $ResearchId
+python -B -u src/$entry freeze $ResearchId
 "@
     return
 }
@@ -78,11 +82,11 @@ python -B -u src/hl_trial.py freeze $ResearchId
 $check="echo '$Approve  $runDir/plan.json' | sha256sum --quiet -c -"
 if ($Action -eq 'run') {
     $log="logs/research_${ResearchId}_$token.log"
-    Invoke-HlRemote "$check; nohup python -B -u src/hl_trial.py run $ResearchId $Approve </dev/null >$log 2>&1 & echo pid=`$! log=$log"
+    Invoke-HlRemote "$check; nohup python -B -u src/$entry run $ResearchId $Approve </dev/null >$log 2>&1 & echo pid=`$! log=$log"
     return
 }
 
-$reply=@(Invoke-HlRemote "$check; python -B src/hl_trial.py export $ResearchId $Approve")
+$reply=@(Invoke-HlRemote "$check; python -B src/$entry export $ResearchId $Approve")
 if ($reply.Count -ne 1 -or $reply[0] -cnotmatch "\A([0-9a-f]{64}) (uploads/${ResearchId}_[0-9a-f]{64}\.zip)\z") {
     throw 'Unexpected V0.5.7 export'
 }
