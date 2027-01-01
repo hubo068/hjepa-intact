@@ -24,6 +24,7 @@
 | V0.6 先导 | [用第一包动作预测抓放结果](v0.6/V06_pilot.md) | [候选排序图](v0.6/V06_pilot_rank.svg) · [实验代码](../experiments/v0.6/) |
 | V0.5.7 | [三色积木的纯规则迭代与留出对照](v0.5.7/V057.md) | [逐局对照，取回结果后可用](../results/v057/index.html) · [实验代码](../experiments/v0.5.7/) |
 | V0.5.7 演示 | [最终版 C 的单局逐帧录像与核验](v0.5.7/V057_movie.md) | [本地播放器，取回录像后可用](../results/v057/play_full.html) · [录制入口](../experiments/v0.5.7/hl_record.py) |
+| V0.5.7 同步对照 | [同一布局下的 C 与 R12 抓放过程](v0.5.7/V057_compare.md) | [本地同步播放器，取回录像后可用](../results/v057/play_compare.html) · [网络录制入口](../experiments/v0.5.7/net_record.py) |
 | V0.5.6 补充（七） | [手位反馈与跨包误差预实验](v0.5.6/V056_feedback_preflight.md) | [CPU 回放与核验](../experiments/v0.5.6/response119.py) · [正式对照协议](../experiments/v0.5.6/protocol116.py) |
 | V0.5.6 补充（六） | [物体相对动作、残差与双手间距](v0.5.6/V056_relative.md) | [成功与近距对照图](v0.5.6/V056_relative_paired.svg) · [实验代码](../experiments/v0.5.6/) |
 | V0.5.6 补充（五） | [多跨度目标、手物关系与动作可执行性](v0.5.6/V056_adapter.md) | [两组闭环对照图](v0.5.6/V056_adapter_results.svg) · [实验代码](../experiments/v0.5.6/) |

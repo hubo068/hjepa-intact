@@ -1,12 +1,17 @@
 # Dot-sourced by deploy.ps1. Inventory and status use the shared research bridge.
 if (-not $Remote -or $Protocol72 -or $Protocol81 -or $Plan -or $Inject -or
-    $ResearchId -cnotin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair','v057_hl_movie' -or
+    $ResearchId -cnotin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair','v057_hl_movie','v057_net_movie','v057_net_verify' -or
     $Action -notin 'freeze','run','fetch') { throw 'Expected a registered remote V0.5.7 study' }
 if ($Action -in 'run','fetch' -and $Approve -cnotmatch '\A[a-f0-9]{64}\z') {
     throw 'Need exact frozen digest'
 }
 . ./server-settings.ps1
-$entry=if ($ResearchId -ceq 'v057_hl_movie') {'hl_record_trial.py'} else {'hl_trial.py'}
+$entry=switch -CaseSensitive ($ResearchId) {
+    'v057_net_verify' { 'net_verify.py' }
+    'v057_net_movie' { 'net_record_trial.py' }
+    'v057_hl_movie' { 'hl_record_trial.py' }
+    default { 'hl_trial.py' }
+}
 $project='/data/hubo/H-JEPA+INTACT'
 $connect=@('-i',$Key,'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=15')
 $token=[guid]::NewGuid().ToString('N')
@@ -33,8 +38,14 @@ if ($Action -eq 'freeze') {
              'hl_trial.py','test_hl_policy.py')
     if ($ResearchId -cin 'v057_hl_b','v057_hl_c','v057_hl_pair') { $names+='hl_b.py' }
     if ($ResearchId -cin 'v057_hl_c','v057_hl_pair') { $names+='hl_c.py' }
-    if ($ResearchId -ceq 'v057_hl_movie') {
+    if ($ResearchId -cin 'v057_hl_movie','v057_net_movie') {
         $names+=@('hl_b.py','hl_c.py','hl_record.py','hl_record_trial.py','hl_record.sh','test_hl_record.py','test_hl_revisions.py')
+    }
+    if ($ResearchId -ceq 'v057_net_movie') {
+        $names+=@('net_record.py','net_record.sh','net_record_trial.py','test_net_record.py')
+    }
+    if ($ResearchId -ceq 'v057_net_verify') {
+        $names=@('net_verify.py','test_net_verify.py')
     }
     $files=foreach ($name in $names) {
         $f=Get-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Force
