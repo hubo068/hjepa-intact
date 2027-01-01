@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="893" viewBox="0 0 1150 893" role="img">
+<title>参考轨迹、阶段反馈与动力学的独立布局结果</title><desc>每组 20 个根布局 × 2 个种子。右栏为实测双手间距小于 105 毫米的局数，不能直接判断碰撞。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1150" height="893" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.6    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">参考轨迹、阶段反馈与动力学的独立布局结果</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">每组 20 个根布局 × 2 个种子。右栏为实测双手间距小于 105 毫米的局数，不能直接判断碰撞。</text>
+<text x="32" y="166" font-size="18" text-anchor="start" fill="#142f42" font-weight="650">模型 / 参考系数</text>
+<text x="292" y="166" font-size="18" text-anchor="start" fill="#142f42" font-weight="650">三色整局成功</text>
+<text x="715" y="166" font-size="18" text-anchor="start" fill="#142f42" font-weight="650">双手过近</text>
+<text x="32" y="203" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">C101   25%</text>
+<rect x="292" y="186" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="186" width="145.0" height="21" rx="3" fill="#036967"/>
+<text x="595" y="203" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">20/40</text>
+<rect x="715" y="186" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="203" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="32" y="243" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">G6   25%</text>
+<rect x="292" y="226" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="226" width="130.5" height="21" rx="3" fill="#036967"/>
+<text x="595" y="243" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">18/40</text>
+<rect x="715" y="226" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="243" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="32" y="283" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">T12   12.5%</text>
+<rect x="292" y="266" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="266" width="188.5" height="21" rx="3" fill="#036967"/>
+<text x="595" y="283" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">26/40</text>
+<rect x="715" y="266" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="266" width="14.5" height="21" rx="3" fill="#b9532d"/>
+<text x="1018" y="283" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">2/40</text>
+<text x="32" y="323" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">R12   12.5%</text>
+<rect x="292" y="306" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="306" width="210.25" height="21" rx="3" fill="#036967"/>
+<text x="595" y="323" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">29/40</text>
+<rect x="715" y="306" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="323" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="32" y="373" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">Bias   12.5%</text>
+<rect x="292" y="356" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="595" y="373" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<rect x="715" y="356" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="356" width="14.5" height="21" rx="3" fill="#b9532d"/>
+<text x="1018" y="373" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">2/40</text>
+<text x="32" y="413" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">Clean   12.5%</text>
+<rect x="292" y="396" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="396" width="188.5" height="21" rx="3" fill="#036967"/>
+<text x="595" y="413" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">26/40</text>
+<rect x="715" y="396" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="413" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="32" y="453" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">Direct   12.5%</text>
+<rect x="292" y="436" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="436" width="195.75" height="21" rx="3" fill="#036967"/>
+<text x="595" y="453" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">27/40</text>
+<rect x="715" y="436" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="453" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="32" y="503" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">Robust   12.5%</text>
+<rect x="292" y="486" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="486" width="217.5" height="21" rx="3" fill="#036967"/>
+<text x="595" y="503" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">30/40</text>
+<rect x="715" y="486" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="486" width="7.25" height="21" rx="3" fill="#b9532d"/>
+<text x="1018" y="503" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">1/40</text>
+<text x="32" y="543" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">Small   6.25%</text>
+<rect x="292" y="526" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="526" width="108.75" height="21" rx="3" fill="#036967"/>
+<text x="595" y="543" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">15/40</text>
+<rect x="715" y="526" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="526" width="7.25" height="21" rx="3" fill="#b9532d"/>
+<text x="1018" y="543" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">1/40</text>
+<text x="32" y="583" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">Zero   0%</text>
+<rect x="292" y="566" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="566" width="79.75" height="21" rx="3" fill="#036967"/>
+<text x="595" y="583" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">11/40</text>
+<rect x="715" y="566" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="583" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="32" y="623" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">Clock   0%</text>
+<rect x="292" y="606" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="606" width="36.25" height="21" rx="3" fill="#036967"/>
+<text x="595" y="623" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">5/40</text>
+<rect x="715" y="606" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="606" width="29.0" height="21" rx="3" fill="#b9532d"/>
+<text x="1018" y="623" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">4/40</text>
+<text x="32" y="673" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">BC   12.5%</text>
+<rect x="292" y="656" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="595" y="673" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<rect x="715" y="656" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="673" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="32" y="713" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">I00   12.5%</text>
+<rect x="292" y="696" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="595" y="713" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<rect x="715" y="696" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="713" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="32" y="753" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">I10   12.5%</text>
+<rect x="292" y="736" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="736" width="21.75" height="21" rx="3" fill="#036967"/>
+<text x="595" y="753" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">3/40</text>
+<rect x="715" y="736" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="753" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<text x="32" y="793" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">I01   12.5%</text>
+<rect x="292" y="776" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="595" y="793" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<rect x="715" y="776" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="776" width="7.25" height="21" rx="3" fill="#b9532d"/>
+<text x="1018" y="793" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">1/40</text>
+<text x="32" y="833" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">I11   12.5%</text>
+<rect x="292" y="816" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="595" y="833" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+<rect x="715" y="816" width="290" height="21" rx="3" fill="#e9eef2"/>
+<text x="1018" y="833" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">0/40</text>
+</svg>

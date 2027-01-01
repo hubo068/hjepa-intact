@@ -6,6 +6,7 @@ if (-not $PythonExe) {
 if ($Action -in 'run','release' -and $Approve -cnotmatch '^[0-9a-f]{64}$') { throw 'Need exact frozen digest' }
 if ($ResearchId -cnotmatch '^[a-z][a-z0-9_]{2,60}$') {throw 'Invalid run ID'}
 if ($Protocol81) {
+    $branch120=($ResearchId -ceq 'v056_branch120')
     $response119=($ResearchId -ceq 'v056_response119')
     $seventh=($ResearchId -cin 'v056_fit116','v056_dev117','v056_roots117','v056_pair118')
     $spatial112=($ResearchId -cin 'v056_fit112','v056_dev113','v056_roots113','v056_pair114','v056_shadow115')
@@ -14,11 +15,13 @@ if ($Protocol81) {
     $third100=($ResearchId -in 'v056_fork100','v056_fit101','v056_dev102','v056_roots103','v056_repair103','v056_pair104')
     $second96=($ResearchId -in 'v056_replay96','v056_fit97','v056_dev98','v056_roots98','v056_pair99')
     $original90=($ResearchId -in 'v056_core90','v056_push90','v056_fit92','v056_roots93','v056_pair93')
-    if ($Protocol72 -or (-not $response119 -and -not $seventh -and -not $spatial112 -and -not $goal107 -and -not $goal105 -and -not $third100 -and $ResearchId -cnotmatch '^v0(56|6)_[a-z]+[0-9]{2}$')) {throw 'Expected a registered study ID'}
+    if ($Protocol72 -or (-not $branch120 -and -not $response119 -and -not $seventh -and -not $spatial112 -and -not $goal107 -and -not $goal105 -and -not $third100 -and $ResearchId -cnotmatch '^v0(56|6)_[a-z]+[0-9]{2}$')) {throw 'Expected a registered study ID'}
     if ($Action -notin 'freeze','run','fetch','review055') {throw 'Unsupported campaign action'}
     if ($Action -in 'freeze','run' -and -not $Remote) {throw 'Study execution is A10-only'}
     if ($Action -eq 'review055') {
-        if ($response119) {
+        if ($branch120) {
+            & $PythonExe -B -X utf8 -m experiments review120.py release $ResearchId
+        } elseif ($response119) {
             & $PythonExe -B -X utf8 -m experiments review119.py release $ResearchId
         } elseif ($seventh) {
             & $PythonExe -B -X utf8 -m experiments review118.py release $ResearchId
@@ -99,6 +102,7 @@ if (($Protocol72 -or $Protocol81) -and $Action -eq 'fetch') {
         $folder='results/research81'
         if ($original90) { $exporter='export94.py' }
         if ($second96) { $exporter='export99.py' }
+        if ($branch120) { $exporter='export120.py' }
         if ($response119) { $exporter='export119.py' }
         if ($seventh) { $exporter='export118.py' }
         if ($spatial112) { $exporter='export114.py' }
@@ -174,7 +178,9 @@ if (($Protocol72 -or $Protocol81) -and $Action -eq 'fetch') {
                 Move-Item -LiteralPath "$red.$token.part" -Destination $red
             }
         }
-        if ($response119) {
+        if ($branch120) {
+            & $PythonExe -B -X utf8 -m experiments review120.py receipt $ResearchId
+        } elseif ($response119) {
             & $PythonExe -B -X utf8 -m experiments review119.py receipt $ResearchId
         } elseif ($seventh) {
             & $PythonExe -B -X utf8 -m experiments review118.py receipt $ResearchId
@@ -270,6 +276,7 @@ $entry="python -B -u src/science_entry.py $Action --id $ResearchId"
 if ($Protocol81) {
     $entry="python -B -u src/protocol81.py $Action $ResearchId"
     if ($second96) { $entry="python -B -u src/protocol96.py $Action $ResearchId" }
+    if ($branch120) { $entry="python -B -u src/branch120.py $Action $ResearchId" }
     if ($response119) { $entry="python -B -u src/response119.py $Action $ResearchId" }
     if ($seventh) { $entry="python -B -u src/protocol116.py $Action $ResearchId" }
     if ($spatial112) { $entry="python -B -u src/protocol112.py $Action $ResearchId" }

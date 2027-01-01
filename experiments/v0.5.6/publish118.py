@@ -80,9 +80,113 @@ def chart(d,s):
     f.save(d/CHART)
 
 
+def decomposition(data):
+    """Descriptive off-diagonal contrasts; do not append post-hoc significance tests."""
+    import numpy as np
+    from cross99 import _score
+    s=data["statistics"]
+    rows=[r for b in data["records"] for r in b["rows"]]
+    bank={(r["group"],r["seed"],r["training"]):_score(r)[0] for r in rows}
+    roots=s["seeds"]
+    assert len(bank)==len(rows)==640 and len(roots)==20
+    y={g:np.array([[bank[g,r,t] for t in SEEDS] for r in roots],int) for g in MAIN}
+    d=y["I11"]-y["I10"]-y["I01"]+y["I00"]
+    assert np.isclose(d.mean(),s["interaction"]["event"]["delta"])
+    tests=[
+        ("前向，逆向关闭","I10 − I00",y["I10"]-y["I00"]),
+        ("前向，逆向开启","I11 − I01",y["I11"]-y["I01"]),
+        ("逆向，前向关闭","I01 − I00",y["I01"]-y["I00"]),
+        ("逆向，前向开启","I11 − I10",y["I11"]-y["I10"]),
+        ("前向平均","两项前向差均值",(y["I11"]-y["I01"]+y["I10"]-y["I00"])/2),
+        ("逆向平均","两项逆向差均值",(y["I11"]-y["I10"]+y["I01"]-y["I00"])/2),
+        ("交互","I11 − I10 − I01 + I00",d)]
+    boot=np.random.default_rng(650617).integers(20,size=(20000,20))
+    out=[]
+    for label,formula,x in tests:
+        ci=np.quantile(x.mean(1)[boot].mean(1),[.025,.975])
+        if label=="交互":
+            np.testing.assert_allclose(ci,s["interaction"]["event"]["ci"],atol=1.e-10,rtol=0.)
+        out.append([label,formula,*[f"{a*100:+.1f}" for a in (*x.mean(0),x.mean())],
+                    f"[{ci[0]*100:+.1f}, {ci[1]*100:+.1f}]"])
+    return table(["效果","算法","3072","3073","平均 pp","单项 95% 区间"],out)
+
+
+def failures(data):
+    out=[]
+    for g in MAIN:
+        rows=[r for b in data["records"] for r in b["rows"] if r["group"]==g]
+        tally=[0]*6
+        for r in rows:
+            p=r["pieces"]
+            lost=next((i for i,c in enumerate(("red","yellow","green")) if not p[c]["event"]),None)
+            if lost is None:
+                if r["same_hand_overlap"]:lost=3
+                elif not all(v["passed"] for v in p.values()):lost=4
+                elif not r["home"]:lost=5
+            assert r["event"] is (lost is None)
+            if lost is not None:tally[lost]+=1
+        assert sum(tally)==40-data["statistics"]["counts"][g]["event"]
+        out.append([g,*tally,sum(tally)])
+    return table(["组","红缺搬运","黄缺搬运","绿缺搬运","右手重叠","放置或脱手","撤回","合计"],out)
+
+
+def yellow(data):
+    """Descriptive diagnostic, not an additional test. Count nested event sets separately."""
+    rows = [r for batch in data["records"] for r in batch["rows"]]
+    blocks = [o for batch in data["records"] for o in batch["objects"] if o["color"] == "yellow"]
+    def key(r):
+        return r["group"], r["seed"], r["training"]
+    by = {key(o): o for o in blocks}
+    assert len(rows) == len(blocks) == len(by) == len({key(r) for r in rows}) == 640
+    assert set(by) == {key(r) for r in rows}
+    summary, detail = [], []
+    for g in ("BC", "I00", "I10", "I01", "I11", "R12", "Robust", "Small", "Zero", "Clock"):
+        trials = [r for r in rows if r["group"] == g]
+        missing = [r for r in trials if r["pieces"]["red"]["event"] and not r["pieces"]["yellow"]["event"]]
+        no_target = [r for r in missing if not r["targets"][1]]
+        empty = [r for r in missing if r["targets"][1] and r["pieces"]["yellow"]["empty"]]
+        assert len(trials) == 40 and all(by[key(r)]["target"] == r["targets"][1] for r in trials)
+        summary.append([g, len(missing), len(no_target), len(empty), len(missing)-len(no_target)-len(empty)])
+        if g not in ("I10", "I11", "Robust", "Small"):
+            continue
+        valid = [by[key(r)] for r in trials if r["targets"][1] and by[key(r)]["crossing"] is not None]
+        for k, label in (("empty", "抓空"), ("event", "搬运")):
+            v = [o for o in valid if o[k]]
+            detail.append([g, label, len(v), *[f"{median(o[x] for o in v):.2f}" if v else "—"
+                for x in ("miss", "vertical", "stale", "offset", "guard", "track")]])
+    return dict(yellowMissing=table(["组", "红已搬黄未搬", "无目标", "有目标且抓空", "有目标其余"], summary),
+                yellowClose=table(["组", "条件", "个数", "水平", "高度", "目标偏差", "合成偏差", "保护改动", "跟踪偏差"], detail))
+
+
+def gain_cases(data):
+    """All positive I10 episodes in a paired contrast. Keep both arms of each comparison."""
+    rows = {(r["group"], r["seed"], r["training"]): r for b in data["records"] for r in b["rows"]}
+    assert len(rows) == 640
+    pairs = sorted((s,t) for (g,s,t),r in rows.items() if g == "I10" and r["event"])
+    assert len(pairs) == data["statistics"]["counts"]["I10"]["event"]
+    out = []
+    for s,t in pairs:
+        for g in ("I10", "I11"):
+            r = rows[g,s,t]
+            cells = []
+            for color in ("red","yellow","green"):
+                p = r["pieces"][color]
+                if p["event"]:
+                    a,b = p["event_interval"]
+                    cells.append(f"{a}–{b}")
+                else:
+                    cells.append("抓空" if p["empty"] else "无搬运")
+            out.append([s,t,g,*cells,int(r["home"]),int(r["event"])])
+    return table(["根布局", "种子", "组", "红", "黄", "绿", "撤回", "整局"],out)
+
+
 def generate(d):
     dev,main=result(DEV),result(PAIR)
-    t=dict(offline=training(),runs=resources(),prior=prior())
+    import review120
+    f,i=review120.summary(result(review120.FIT))
+    t=dict(offline=training(),runs=resources(),prior=prior(),conditioningF=f,conditioningI=i,
+           interaction=decomposition(main),failures=failures(main))
+    t.update(yellow(main), gainCases=gain_cases(main))
     chart(d,main["statistics"])
     for prefix,r,groups,tests in (("dev",dev,DEVGROUPS,DEVTESTS),("new",main,MAIN,TESTS)):
         s=r["statistics"]
