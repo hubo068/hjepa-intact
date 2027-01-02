@@ -12,7 +12,7 @@ import hl_c
 import hl_score
 from hl_movie import BASE, PREFIX, RUN, TOTAL, frames
 from hl_record import JOB, SEED
-from hl_review import CODE, check, digest, encode
+from hl_review import archived_code, check, digest, encode
 
 
 def verify(z, out):
@@ -27,7 +27,7 @@ def verify(z, out):
     assert plan["plan"]["campaign"]["job"] == JOB and state["events_sha256"] == digest(z.read("events.json"))
     for key,h in plan["files"].items():
         if key.startswith(("src/hl_","src/test_hl_")):
-            assert digest((CODE/Path(key).name).read_bytes()) == h, key
+            assert digest(archived_code(key)) == h, key
     results = {}
     for task in plan["plan"]["tasks"]:
         name = task["id"]

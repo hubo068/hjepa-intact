@@ -1,12 +1,13 @@
 # Dot-sourced by deploy.ps1. Inventory and status use the shared research bridge.
 if (-not $Remote -or $Protocol72 -or $Protocol81 -or $Plan -or $Inject -or
-    $ResearchId -cnotin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair','v057_hl_movie','v057_net_movie','v057_net_verify','v057_shift','v057_shift_audit','v057_shift50' -or
+    $ResearchId -cnotin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair','v057_hl_movie','v057_net_movie','v057_net_verify','v057_shift','v057_shift_audit','v057_shift50','v057_follow' -or
     $Action -notin 'freeze','run','fetch') { throw 'Expected a registered remote V0.5.7 study' }
 if ($Action -in 'run','fetch' -and $Approve -cnotmatch '\A[a-f0-9]{64}\z') {
     throw 'Need exact frozen digest'
 }
 . ./server-settings.ps1
 $entry=switch -CaseSensitive ($ResearchId) {
+    'v057_follow' { 'follow_trial.py' }
     'v057_shift50' { 'shift50_trial.py' }
     'v057_shift_audit' { 'shift_audit.py' }
     'v057_shift' { 'shift_trial.py' }
@@ -59,6 +60,9 @@ if ($Action -eq 'freeze') {
     if ($ResearchId -ceq 'v057_shift50') {
         $names=@('shift50_record.py','shift50_record.sh','shift50_trial.py','test_shift50_record.py')
     }
+    if ($ResearchId -ceq 'v057_follow') {
+        $names=@('follow_record.py','follow_record.sh','follow_trial.py','test_follow_policy.py','hl_c.py')
+    }
     $files=foreach ($name in $names) {
         $f=Get-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Force
         if ($f.PSIsContainer -or $f.Name -cne $name -or $f.Attributes.HasFlag([IO.FileAttributes]::ReparsePoint)) {
@@ -74,6 +78,13 @@ if ($Action -eq 'freeze') {
     $uploadFiles=@($files.FullName)
     scp @connect @uploadFiles "${Server}:$project/$stageDir/"
     if ($LASTEXITCODE) { throw 'V0.5.7 source upload failed' }
+    if ($ResearchId -ceq 'v057_follow') {
+        # The previous hl_c.py is part of the frozen baseline. Bind the new
+        # implementation to a different module name without changing it.
+        Invoke-HlRemote "cd $stageDir; test ! -e follow_policy.py; cp -nT hl_c.py follow_policy.py"
+        $manifest=$manifest.Replace('  hl_c.py','  follow_policy.py')
+        $names=$names -replace '^hl_c\.py$','follow_policy.py'
+    }
     # Check the entire set before copying. Never replace a file used by an older round.
     Invoke-HlRemote @"
 cd $stageDir

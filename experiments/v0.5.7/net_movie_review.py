@@ -17,7 +17,7 @@ import hl_movie as movie
 import hl_record
 import hl_score as score
 import net_record as net
-from hl_review import CODE, check, digest, encode
+from hl_review import archived_code, check, digest, encode
 
 
 GREEN_VIEW = 470  # Post-hoc illustration during descent. Never used by the scorer.
@@ -103,7 +103,7 @@ def start_delta(a, b):
 def check_source_files(frozen):
     for name,h in frozen["files"].items():
         if name.startswith(("src/net_", "src/test_net_", "src/hl_", "src/test_hl_")):
-            assert digest((CODE/Path(name).name).read_bytes()) == h, name
+            assert digest(archived_code(name)) == h, name
 
 
 def offline_score(z, state, stamp):
