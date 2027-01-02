@@ -21,6 +21,8 @@
 | V0.5.4 | [绿块下探、双臂交接与五组配对实验](v0.5.4/V054_supplement.md) | [手位与关节曲线](v0.5.4/V054_supplement_diagnosis.svg) · [逐局复核，取回结果后可用](../results/runs/v054s2_report/pairs.html) |
 | V0.5.4 | [自然失手、自主重抓与五组配对](v0.5.4/V054_regrasp.md) | [逐局对照，取回结果后可用](../results/runs/v054c_report/paired.html) · [实验代码](../experiments/v0.5.4/07_regrasp/) |
 | 项目 | [科研工作流审计与 V0.5.5 回归](v0.5.5/V055_workflow.md) | [日常操作指南](reference/RESEARCH_WORKFLOW.md) · [项目科研技能](../.agents/skills/hjepa-research/SKILL.md) |
+| V0.6 在线规划 | [两段预测与目标适配](v0.6/V06_control.md) | [四组在线对照](../experiments/v0.6/plan127.py) |
+| V0.6 三任务 | [共享学习、遗忘与直接迁移](v0.6/V06_joint.md) | [三任务训练](../experiments/v0.6/mt128.py) · [开度复验](../experiments/v0.6/grip129.py) |
 | V0.6 先导 | [用第一包动作预测抓放结果](v0.6/V06_pilot.md) | [候选排序图](v0.6/V06_pilot_rank.svg) · [实验代码](../experiments/v0.6/) |
 | V0.5.7 | [三色积木的纯规则迭代与留出对照](v0.5.7/V057.md) | [逐局对照，取回结果后可用](../results/v057/index.html) · [实验代码](../experiments/v0.5.7/) |
 | V0.5.7 演示 | [最终版 C 的单局逐帧录像与核验](v0.5.7/V057_movie.md) | [本地播放器，取回录像后可用](../results/v057/play_full.html) · [录制入口](../experiments/v0.5.7/hl_record.py) |
@@ -28,6 +30,7 @@
 | V0.5.7 红块移位 | [伸手时将红块横移 3 厘米](v0.5.7/V057_shift.md) | [本地同步慢放，取回录像后可用](../results/v057/play_shift.html) · [扰动入口](../experiments/v0.5.7/shift_record.py) |
 | V0.5.7 复查后移位 | [第 50 帧移开红块，比较 C 和 R12](v0.5.7/V057_shift50.md) | [本地同步慢放，取回录像后可用](../results/v057/play_shift50.html) · [扰动入口](../experiments/v0.5.7/shift50_record.py) |
 | V0.5.7 新旧 C | [每五帧复查与对准后闭爪](v0.5.7/V057_follow.md) | [本地同步播放两局新录像](../results/v057/play_follow.html) · [控制器](../experiments/v0.5.7/hl_c.py) · [核查程序](../experiments/v0.5.7/follow_review.py) |
+| V0.5.6 补充（八） | [黄块抓空与正逆动力学](v0.5.6/V056_spatial.md) | [闭环配对图](v0.5.6/V056_spatial_paired.svg) · [训练模型](../experiments/v0.5.6/dyn122.py) · [统计](../experiments/v0.5.6/stats124.py) |
 | V0.5.6 补充（七） | [实测反馈、参考轨迹与 INTACT 正逆动力学](v0.5.6/V056_feedback.md) | [16 组闭环配对](v0.5.6/V056_feedback_paired.svg) · [动力学训练](../experiments/v0.5.6/dyn116.py) · [分支复核](../experiments/v0.5.6/branch120.py) |
 | V0.5.6 补充（七） | [手位反馈与跨包误差预实验](v0.5.6/V056_feedback_preflight.md) | [CPU 回放与核验](../experiments/v0.5.6/response119.py) · [正式对照协议](../experiments/v0.5.6/protocol116.py) |
 | V0.5.6 补充（六） | [物体相对动作、残差与双手间距](v0.5.6/V056_relative.md) | [成功与近距对照图](v0.5.6/V056_relative_paired.svg) · [实验代码](../experiments/v0.5.6/) |

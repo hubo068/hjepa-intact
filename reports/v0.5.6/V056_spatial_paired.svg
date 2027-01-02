@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="809" viewBox="0 0 1150 809" role="img">
+<title>哪一步限制了三色分拣？</title><desc>每行 20 个新布局 × 2 个训练种子。黄块搬运只检查单块，整局要求三色均搬运、放稳脱手并撤回。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1150" height="809" rx="0" fill="#ffffff"/>
+<text x="32" y="37" font-size="16" text-anchor="start" fill="#036967" font-weight="700">V0.5.6  /  V0.6    /    SORT_BLOCKS    /    A10</text>
+<text x="32" y="85" font-size="30" text-anchor="start" fill="#142f42" font-weight="700">哪一步限制了三色分拣？</text>
+<text x="32" y="122" font-size="18" text-anchor="start" fill="#486078" font-weight="400">每行 20 个新布局 × 2 个训练种子。黄块搬运只检查单块，整局要求三色均搬运、放稳脱手并撤回。</text>
+<text x="32" y="166" font-size="18" text-anchor="start" fill="#142f42" font-weight="650">低层控制</text>
+<text x="292" y="166" font-size="18" text-anchor="start" fill="#142f42" font-weight="650">黄块搬运</text>
+<text x="715" y="166" font-size="18" text-anchor="start" fill="#142f42" font-weight="650">整局成功</text>
+<text x="32" y="205" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">BC</text>
+<rect x="292" y="188" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="188" width="239.25" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="205" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">33/40</text>
+<rect x="715" y="188" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="188" width="203.0" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="205" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">28/40</text>
+<text x="32" y="249" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">I00</text>
+<rect x="292" y="232" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="232" width="217.5" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="249" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">30/40</text>
+<rect x="715" y="232" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="232" width="181.25" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="249" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">25/40</text>
+<text x="32" y="293" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">I10</text>
+<rect x="292" y="276" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="276" width="232.0" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="293" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">32/40</text>
+<rect x="715" y="276" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="276" width="174.0" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="293" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">24/40</text>
+<text x="32" y="337" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">I01</text>
+<rect x="292" y="320" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="320" width="224.75" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="337" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">31/40</text>
+<rect x="715" y="320" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="320" width="174.0" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="337" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">24/40</text>
+<text x="32" y="381" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">I11</text>
+<rect x="292" y="364" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="364" width="224.75" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="381" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">31/40</text>
+<rect x="715" y="364" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="364" width="181.25" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="381" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">25/40</text>
+<text x="32" y="425" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">Direct</text>
+<rect x="292" y="408" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="408" width="224.75" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="425" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">31/40</text>
+<rect x="715" y="408" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="408" width="137.75" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="425" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">19/40</text>
+<text x="32" y="469" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">R12</text>
+<rect x="292" y="452" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="452" width="224.75" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="469" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">31/40</text>
+<rect x="715" y="452" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="452" width="159.5" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="469" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">22/40</text>
+<text x="32" y="513" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">Robust</text>
+<rect x="292" y="496" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="496" width="217.5" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="513" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">30/40</text>
+<rect x="715" y="496" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="496" width="123.25" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="513" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">17/40</text>
+<text x="32" y="578" font-size="18" text-anchor="start" fill="#142f42" font-weight="650">高低层搭配</text>
+<text x="32" y="618" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">A   H0 + BC</text>
+<rect x="292" y="601" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="601" width="224.75" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="618" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">31/40</text>
+<rect x="715" y="601" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="601" width="159.5" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="618" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">22/40</text>
+<text x="32" y="662" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">B   HJ + BC</text>
+<rect x="292" y="645" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="645" width="232.0" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="662" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">32/40</text>
+<rect x="715" y="645" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="645" width="210.25" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="662" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">29/40</text>
+<text x="32" y="706" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">C   H0 + I11</text>
+<rect x="292" y="689" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="689" width="224.75" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="706" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">31/40</text>
+<rect x="715" y="689" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="689" width="217.5" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="706" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">30/40</text>
+<text x="32" y="750" font-size="17" text-anchor="start" fill="#142f42" font-weight="600">D   HJ + I11</text>
+<rect x="292" y="733" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="292" y="733" width="224.75" height="21" rx="3" fill="#bb7925"/>
+<text x="595" y="750" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">31/40</text>
+<rect x="715" y="733" width="290" height="21" rx="3" fill="#e9eef2"/>
+<rect x="715" y="733" width="188.5" height="21" rx="3" fill="#036967"/>
+<text x="1018" y="750" font-size="17" text-anchor="start" fill="#142f42" font-weight="650">26/40</text>
+</svg>

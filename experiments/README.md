@@ -30,6 +30,8 @@
 | V0.5.4 | [下探、时序与五组动作对照](v0.5.4/06_supplement/) | `schedule58.py`、`controller58.py`、`report58.py`、`verify58.py` | [补充实验](../reports/v0.5.4/V054_supplement.md) |
 | V0.5.4 | [滑落、验证器与自主重抓](v0.5.4/07_regrasp/) | `controller59.py`、`schedule59.py`、`report59.py`、`verifyresult59.py` | [重抓与三种子配对](../reports/v0.5.4/V054_regrasp.md) |
 | 共享 | [实验冻结、接续、核验与交付](shared/research/) | `deploy.ps1 -Stage research`、`science_runner.py`、`science_checks.py`、`science_delivery.py` | [日常指南](../reports/reference/RESEARCH_WORKFLOW.md) · [回归实测](../reports/v0.5.5/V055_workflow.md) |
+| V0.6 在线规划 | [高层预测与目标适配](v0.6/) | `learn126.py`、`plan127.py`、`auditplan127.py` | [200 局规划报告](../reports/v0.6/V06_control.md) |
+| V0.6 三任务 | [联合训练与跨域执行](v0.6/) | `mt128.py`、`mt128live.py`、`mt128audit.py`、`path129.py`、`grip129.py`、`publish129.py` | [150 局迁移报告](../reports/v0.6/V06_joint.md) |
 | V0.6 先导 | [多时距预测、子目标与候选排序](v0.6/) | `adapt86.py`、`hjepa86.py`、`evidence86.py`、`plots86.py` | [先导报告](../reports/v0.6/V06_pilot.md) |
 | V0.5.7 | [无网络三色积木策略与独立评分](v0.5.7/) | `hl_trial.py`、`hl_policy.py`、`hl_b.py`、`hl_c.py`、`hl_score.py`、`hl_review.py`、`hl_view.py` | [留出对照](../reports/v0.5.7/V057.md) |
 | V0.5.7 演示 | [单局逐帧录制](v0.5.7/hl_record.py) | `hl_record_trial.py`、`hl_movie.py`、`hl_movie_review.py` | [录像与复核](../reports/v0.5.7/V057_movie.md) |
@@ -37,6 +39,7 @@
 | V0.5.7 红块移位 | [仿真环境注入一次横移](v0.5.7/shift_record.py) | `shift_trial.py`、`shift_audit.py`、`shift_video.py`、`shift_review.py` | [抓取过程与扰动复核](../reports/v0.5.7/V057_shift.md) |
 | V0.5.7 复查后移位 | [第 50 帧移开红块](v0.5.7/shift50_record.py) | `shift50_trial.py`、`shift50_video.py`、`shift50_review.py`、`shift50_overlay.py` | [复查时机与抓取纠偏](../reports/v0.5.7/V057_shift50.md) |
 | V0.5.7 新旧 C | [每五帧复查与对准后闭爪](v0.5.7/hl_c.py) | `follow_trial.py`、`follow_record.py`、`follow_review.py`、`follow_video.py` | [控制器与核查](../reports/v0.5.7/V057_follow.md) |
+| V0.5.6 补充（八） | [黄块定位、正逆动力学](v0.5.6/) | `protocol121.py`、`scene121.py`、`dyn122.py`、`live123.py`、`stats124.py`、`close129.py`、`review121.py` | [400 局低层报告](../reports/v0.5.6/V056_spatial.md) |
 | V0.5.6 补充（七） | [反馈、技能与正逆动力学](v0.5.6/) | `dyn116.py`、`spatial116.py`、`live117.py`、`branch120.py`、`review120.py`、`publish118.py` | [840 局正式报告](../reports/v0.5.6/V056_feedback.md) |
 | V0.5.6 补充（七） | [手位反馈与跨包误差](v0.5.6/) | `response119.py`、`protocol116.py`、`fit116.py`、`trial117.py`、`stats118.py`、`review118.py` | [预实验](../reports/v0.5.6/V056_feedback_preflight.md) |
 | V0.5.6 补充（六） | [目标相对运动与双手间距](v0.5.6/) | `protocol112.py`、`policy112.py`、`fit112.py`、`trial113.py`、`stats114.py`、`shadow115.py`、`review114.py` | [报告](../reports/v0.5.6/V056_relative.md) |
