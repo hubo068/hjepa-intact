@@ -1,12 +1,13 @@
 # Dot-sourced by deploy.ps1. Inventory and status use the shared research bridge.
 if (-not $Remote -or $Protocol72 -or $Protocol81 -or $Plan -or $Inject -or
-    $ResearchId -cnotin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair','v057_hl_movie','v057_net_movie','v057_net_verify','v057_shift','v057_shift_audit' -or
+    $ResearchId -cnotin 'v057_hl_a','v057_hl_b','v057_hl_c','v057_hl_pair','v057_hl_movie','v057_net_movie','v057_net_verify','v057_shift','v057_shift_audit','v057_shift50' -or
     $Action -notin 'freeze','run','fetch') { throw 'Expected a registered remote V0.5.7 study' }
 if ($Action -in 'run','fetch' -and $Approve -cnotmatch '\A[a-f0-9]{64}\z') {
     throw 'Need exact frozen digest'
 }
 . ./server-settings.ps1
 $entry=switch -CaseSensitive ($ResearchId) {
+    'v057_shift50' { 'shift50_trial.py' }
     'v057_shift_audit' { 'shift_audit.py' }
     'v057_shift' { 'shift_trial.py' }
     'v057_net_verify' { 'net_verify.py' }
@@ -54,6 +55,9 @@ if ($Action -eq 'freeze') {
     }
     if ($ResearchId -ceq 'v057_shift_audit') {
         $names=@('shift_audit.py','test_shift_audit.py')
+    }
+    if ($ResearchId -ceq 'v057_shift50') {
+        $names=@('shift50_record.py','shift50_record.sh','shift50_trial.py','test_shift50_record.py')
     }
     $files=foreach ($name in $names) {
         $f=Get-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Force
