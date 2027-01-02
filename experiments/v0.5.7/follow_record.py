@@ -8,10 +8,13 @@ KEY = "v057_follow"
 
 
 def main():
-    assert os.environ["HJ_RUN_ID"] == KEY and os.environ["HJ_TASK_ID"] == "follow"
+    stage = os.environ["HJ_TASK_ID"]
+    assert os.environ["HJ_RUN_ID"] == KEY and stage in ("baseline","follow")
     capture = early.hl_record.record
 
     def run(sim,policy,out):
+        if stage == "baseline":
+            return early.inject(sim,out,capture,policy)
         # Import the versioned copy only after Isaac has installed src on sys.path.
         import hl_c
         import follow_policy

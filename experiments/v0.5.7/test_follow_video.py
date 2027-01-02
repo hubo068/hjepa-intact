@@ -1,4 +1,4 @@
-"""Synthetic two-archive fixtures for the synchronized old/new C comparison."""
+"""Synthetic paired recordings for the synchronized old/new C comparison."""
 from hashlib import sha256
 from importlib.util import find_spec
 from io import BytesIO
@@ -21,17 +21,18 @@ class FollowVideo(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.base = Path(tmp.name)
 
-    def fixture(self,left,*,dy=29.4,step=50,state="done",frames=0,bad_state=False,
-                offset=False,variant="C",corrupt=False):
+    def fixture(self,*,dy=29.4,step=50,state="done",frames=0,bad_state=False,
+                offset=False,variant="C",corrupt=False,baseline="baseline",swapped=False,
+                repeated=False,misreported=False):
         import cv2
         import numpy as np
 
         v = self.v
-        run,stage,target = (v.EARLY,"c",v.BASELINE) if left else (v.RUN,"follow",v.ARCHIVE)
+        run,target = v.RUN,v.ARCHIVE
         n = v.h.TOTAL
         plan = json.dumps(dict(plan=dict(run_id=run))).encode()
         stamp = sha256(plan).hexdigest()
-        accepted = {}
+        accepted,results = {},{}
         with ZipFile(self.base/target,"x") as z:
             z.writestr("plan.json",plan)
             z.writestr("events.json",b"[]")
@@ -43,57 +44,68 @@ class FollowVideo(unittest.TestCase):
                 receipt = dict(plan=stamp,attempt=path,hashes=hashes,result="accepted")
                 z.writestr(path+"/receipt.json",json.dumps(receipt))
                 for name,data in files.items():
-                    if (bad_state and name=="state.npz") or (corrupt and name=="front/0050.jpg"):
+                    if key=="follow" and ((bad_state and name=="state.npz") or (corrupt and name=="front/0050.jpg")):
                         data += b"changed"
                     z.writestr(path+"/out/"+name,data)
 
-            job = dict(variant=variant,task="sort_blocks",camera="camera_front",packets=n//5,seeds=[182507980])
-            cfg = dict(objects=["red_brick"],task="sort_blocks",job=job,dt=1/v.h.FPS)
-            arm = np.zeros((n,1,14))
-            arm[:,0,7] = -.154
-            if offset:
-                arm[19,0,7] += .01
-            objects = np.zeros((n,1,1,10))
-            objects[:,:,0,6] = 1.
-            objects[step-1:,0,0,1] = dy/1000
-            event = dict(v.EVENT,step=step,before=objects[step-2,0,0,:7].tolist(),
-                         requested=[0.,.03,0.,0.,0.,0.,1.])
-            rows = [dict(q=q,meta=dict(recheck=dict(color=0))) for q in range(n//5)]
-            binary = BytesIO()
-            np.savez(binary,arm=arm,objects=objects)
-            files = {"config.json":json.dumps(cfg).encode(),"trace.jsonl":"\n".join(map(json.dumps,rows)).encode(),
-                     "shift.json":json.dumps(event).encode(),"state.npz":binary.getvalue()}
-            if left:
-                self.enterContext(patch.object(v,"PLAN_SHA",stamp))
-                self.enterContext(patch.object(v,"BASELINE_STATE",sha256(files["state.npz"]).hexdigest()))
-            for t in range(1,frames+1):
-                img = np.full((720,1280,3),t+(45 if left else 125),np.uint8)
-                x = 600 if t < step else 480
-                img[280:400,x:x+120] = [10,25,225]
-                img[50:140,100:900] = [75,138,87]
-                files[f"front/{t:04d}.jpg"] = cv2.imencode(".jpg",img)[1].tobytes()
-            record(stage,files)
-            record("verify",{"result.json":b"{}"})
+            for stage in (baseline,"follow"):
+                left = stage==baseline
+                job = dict(variant="C" if left else variant,task="sort_blocks",camera="camera_front",
+                           packets=n//5,seeds=[182507980])
+                cfg = dict(objects=["red_brick"],task="sort_blocks",job=job,dt=1/v.h.FPS)
+                arm = np.zeros((n,1,14))
+                arm[:,0,7] = -.154
+                if offset and not left:
+                    arm[19,0,7] += .01
+                objects = np.zeros((n,1,1,10))
+                objects[:,:,0,6] = 1.
+                at = 50 if left else step
+                objects[at-1:,0,0,1] = (29.4 if left else dy)/1000
+                event = dict(v.EVENT,step=at,before=objects[at-2,0,0,:7].tolist(),
+                             requested=[0.,.03,0.,0.,0.,0.,1.])
+                rows = [dict(q=q,meta=dict(recheck=dict(color=0)) if left or repeated
+                             else dict(tracking=dict(step=q*5))) for q in range(n//5)]
+                binary = BytesIO()
+                np.savez(binary,arm=arm,objects=objects)
+                files = {"config.json":json.dumps(cfg).encode(),"trace.jsonl":"\n".join(map(json.dumps,rows)).encode(),
+                         "shift.json":json.dumps(event).encode(),"state.npz":binary.getvalue()}
+                for t in range(1,frames+1):
+                    img = np.full((720,1280,3),t+(45 if left else 125),np.uint8)
+                    x = 600 if t < at else 480
+                    img[280:400,x:x+120] = [10,25,225]
+                    img[50:140,100:900] = [75,138,87]
+                    files[f"front/{t:04d}.jpg"] = cv2.imencode(".jpg",img)[1].tobytes()
+                record(stage,files)
+                measured = 29.4 if left else dy + int(misreported)
+                results[stage] = dict(disturbance=dict(command_mm=[0.,30.,0.],jump_mm=[0.,measured,0.],
+                    post_step_within_tolerance=abs(measured-30.)<=.2,post_step_tolerance_mm=.2))
+            if swapped:
+                accepted["baseline"],accepted["follow"] = accepted["follow"],accepted["baseline"]
+            audit = dict(plan=stamp,stage="verify",result=results)
+            record("verify",{"result.json":json.dumps(audit).encode()})
             z.writestr("state.json",json.dumps(dict(run_id=run,status=state,accepted=accepted,
                                          events_sha256=sha256(b"[]").hexdigest(),plan_sha256=stamp)))
 
     def test_pair_with_measured_labels(self):
         v = self.v
-        self.fixture(True)
-        self.fixture(False,dy=29.46)
-        with ZipFile(self.base/v.BASELINE) as a,ZipFile(self.base/v.ARCHIVE) as b:
-            meta,tracks = v.metadata(a,b)
+        self.fixture(dy=29.46)
+        with ZipFile(self.base/v.ARCHIVE) as z:
+            meta,tracks = v.metadata(z)
+        self.assertEqual(meta["measurements"]["C"]["stage"],"baseline")
+        self.assertEqual(meta["measurements"]["new"]["stage"],"follow")
+        self.assertEqual(meta["measurements"]["C"]["plan_sha256"],meta["measurements"]["new"]["plan_sha256"])
         self.assertIn("原 29.40 / 新 29.46",meta["caption"])
         self.assertEqual(tracks[1][50-45][-1],29.46)
         self.assertFalse(meta["measurements"]["C"]["post_step_within_tolerance"])
 
     def test_reject_invalid_inputs(self):
-        self.fixture(True)
         for changes,message in [({"variant":"R12"},"Policy"),({"step":49},"shift"),
                                 ({"bad_state":True},"Digest"),({"state":"running"},"Unsealed"),
+                                ({"baseline":"c"},"Missing paired"),({"swapped":True},"Wrong receipt"),
+                                ({"repeated":True},"New C tracking"),({"misreported":True},"Recorded disturbance"),
                                 ({"offset":True},"Initial")]:
             with self.subTest(changes=changes):
-                self.fixture(False,**changes)
+                self.fixture(**changes)
                 with self.assertRaisesRegex(ValueError,message):
                     self.v.export(self.base)
                 (self.base/self.v.ARCHIVE).unlink()
@@ -112,8 +124,8 @@ class FollowVideo(unittest.TestCase):
         self.enterContext(patch.object(v.overlay,"track",padded))
         if not (SKILLS/"deliverable-check/scripts/media_check.py").exists():
             self.enterContext(patch.object(v,"check"))
-        self.fixture(True,frames=55)
-        self.fixture(False,frames=55)
+        self.fixture(frames=55)
+        (self.base/"v057_shift50.zip").write_bytes(b"Old archives must not be opened")
         result = v.export(self.base)
         self.assertEqual(result["checks"],220)
         self.assertEqual(result["screenshots"],18)
@@ -139,11 +151,10 @@ class FollowVideo(unittest.TestCase):
     def test_corrupt_frame(self):
         v = self.v
         self.enterContext(patch.object(v.h,"TOTAL",50))
-        self.fixture(True,frames=50)
-        self.fixture(False,frames=50,corrupt=True)
-        with ZipFile(self.base/v.BASELINE) as a,ZipFile(self.base/v.ARCHIVE) as b:
+        self.fixture(frames=50,corrupt=True)
+        with ZipFile(self.base/v.ARCHIVE) as z:
             with self.assertRaisesRegex(ValueError,"Digest mismatch"):
-                for _ in v.pair_frames((a,b)):
+                for _ in v.pair_frames(z):
                     pass
 
     @unittest.skipUnless(shutil.which("node"), "Node.js")

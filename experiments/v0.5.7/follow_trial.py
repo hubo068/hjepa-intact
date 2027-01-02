@@ -1,4 +1,4 @@
-"""Compare a single new C rollout to the sealed step-50 baseline."""
+"""Rerecord both versions of C in the sealed step-50 scenario."""
 import json
 import os
 from pathlib import Path
@@ -17,7 +17,7 @@ from shift50_record import KEY as EARLY, EVENT
 from follow_record import KEY
 
 ORIGINAL = "07878c83e50d01cf47673af2d6d1d74f00b73238dfa3d4440b6441950ff2b504"
-STAGES = ("unit","pilot","fit","follow","verify")
+STAGES = ("unit","pilot","fit","baseline","follow","verify")
 SCHEDULE = dict(event=EVENT,policy="TrackingRule",baseline=ORIGINAL,job=movie.JOB)
 SECONDS = 300
 
@@ -47,12 +47,12 @@ def design():
         cost,names = {"cpu":1},["result.json"]
         if stage == "fit":
             names += ["schedule.json","job.json"]
-        if stage == "follow":
+        if stage in ("baseline","follow"):
             cost = dict(gpu_seconds=SECONDS,episodes=1)
             names = next(t["outputs"] for t in parent["tasks"] if t["id"]=="c")
         tasks.append(dict(id=stage,script="src/follow_trial.py",args=[stage],cost=cost,
                           outputs=names,needs=[t["id"] for t in tasks],attempts=1))
-    return dict(run_id=KEY,inputs=sorted(files),tasks=tasks,budget=dict(cpu=4,gpu_seconds=SECONDS,episodes=1),
+    return dict(run_id=KEY,inputs=sorted(files),tasks=tasks,budget=dict(cpu=4,gpu_seconds=2*SECONDS,episodes=2),
         campaign=dict(objective="After a late shift, compare five-step tracking and alignment to frozen C.",
             hypothesis="Reacquiring the red target before descending can restore the pickup and placement.",
             criterion="Red transfer and stable placement by step 590. Retain the first 21-135 step pickup metric, "
@@ -61,7 +61,7 @@ def design():
             previous_gpu_seconds=spent,previous_episodes=76,schedule=SCHEDULE,gpu=3,
             blind_access=False,training=[],family=[],retries=0,
             limitations="One familiar layout, bundled changes to perception timing and motion, descriptive only.",
-            stop="Only one new episode, retain any failures. No model training or additional shots.",
+            stop="Two fresh takes, one per controller. Retain failures. No training or additional shots.",
             next="Compare both recordings by simulation step and audit the delivered frames."))
 
 
@@ -104,7 +104,7 @@ def score(d):
 
 
 def task(stage,out):
-    if stage not in ("follow",):
+    if stage not in ("baseline","follow"):
         os.environ["CUDA_VISIBLE_DEVICES"] = ""
     if stage == "unit":
         movie.task("unit",out)
@@ -120,7 +120,7 @@ def task(stage,out):
         return dict(training=False,updates=0,policy=sha(ROOT/"src/follow_policy.py"))
     paths = {k:Path(v) for k,v in json.loads(os.environ["HJ_NEEDS"]).items()}
     assert read(paths["fit"]/"schedule.json")==SCHEDULE and read(paths["fit"]/"job.json")==movie.JOB
-    if stage == "follow":
+    if stage in ("baseline","follow"):
         start = time.monotonic()
         subprocess.run(["timeout","-k","5",str(SECONDS-6),"bash","src/follow_record.sh","3",
                         str(out),str(paths["fit"]/"job.json")],check=True)
@@ -128,7 +128,7 @@ def task(stage,out):
         assert elapsed <= SECONDS and read(out/"hl_complete.json")==dict(job=movie.JOB,frames=590,gpu=3)
         return dict(episodes=1,gpu_seconds=elapsed,frames=590)
     assert stage == "verify"
-    baseline,a = score(output(EARLY,"c"))
+    baseline,a = score(paths["baseline"])
     follow,b = score(paths["follow"])
     for left,right in zip(a,b):
         np.testing.assert_array_equal(left,right)

@@ -20,7 +20,7 @@
 
 [复查结束后，第 50 帧再移开红块](reports/v0.5.7/V057_shift50.md) · [本地同步慢放](results/v057/play_shift50.html)
 
-[新版 C 每五帧复查与对准后闭爪](reports/v0.5.7/V057_follow.md) · [控制器](experiments/v0.5.7/hl_c.py)
+[新版 C 每五帧复查与对准后闭爪](reports/v0.5.7/V057_follow.md) · [控制器](experiments/v0.5.7/hl_c.py) · [本地同步播放两局新录像](results/v057/play_follow.html)
 
 **[V0.5.6 补充（七）· 840 局反馈与动力学对照](reports/v0.5.6/V056_feedback.md)**　20 个新布局、两个种子。Robust 为 30/40，参考从 12.5% 降至 6.25% 后为 15/40。从头训练仅前向组为 3/40，双损失与 BC 均为 0/40，尚未证实动力学的独立整局收益。
 

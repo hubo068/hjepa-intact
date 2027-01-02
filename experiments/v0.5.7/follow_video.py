@@ -1,6 +1,6 @@
 """Export and verify the original C and five-frame controller from their sealed recordings.
 
-Run python -B -m experiments follow_video.py after fetching both archives.
+Run python -B -m experiments follow_video.py after fetching v057_follow.zip.
 """
 from functools import partial
 from hashlib import sha256
@@ -17,40 +17,45 @@ import numpy as np
 from hl_review import check
 import shift_video as video
 import shift50_overlay as overlay
-from shift50_record import EVENT, KEY as EARLY
-from shift50_review import PLAN_SHA, SAMPLES
+from shift50_record import EVENT
+from shift50_review import SAMPLES
 from shift50_video import footer
 from shift_video import TOP, BOTTOM, GAP, canvas_size, decoded, font, frames, h, require, source, verified
 
 
 RUN, STEP = "v057_follow", EVENT["step"]
-ARCHIVE, BASELINE = RUN+".zip", EARLY+".zip"
+ARCHIVE = RUN+".zip"
 PAIR, QA, PLAYER = "V057_follow.mp4", "V057_follow.json", "play_follow.html"
 CLIPS = {"C":"V057_follow_C.mp4","new":"V057_follow_new.mp4"}
 TITLES = ("原版 C","新版 C · 每 5 帧复查")
 NOTES = ("第 35 帧复查红块","对准后闭爪")
-BASELINE_STATE = "443104e2495fa5d430754686e654e2a975524040da0d4153ab6b593b8ead2a9f"
 
 
-def take(z,run,stage):
+def manifest(z):
     require(len(z.namelist()) == len(set(z.namelist())), "Repeated archive member")
     plan = z.read("plan.json")
     stamp = sha256(plan).hexdigest()
     state = json.loads(z.read("state.json"))
-    require(state["run_id"] == json.loads(plan)["plan"]["run_id"] == run and
+    require(state["run_id"] == json.loads(plan)["plan"]["run_id"] == RUN and
             state["status"] == "done" and state["plan_sha256"] == stamp and
-            state["events_sha256"] == sha256(z.read("events.json")).hexdigest(), "Unsealed run "+run)
-    for key in (stage,"verify"):
+            state["events_sha256"] == sha256(z.read("events.json")).hexdigest(), "Unsealed run "+RUN)
+    require({"baseline","follow","verify"} <= set(state["accepted"]), "Missing paired recordings")
+    for key in ("baseline","follow","verify"):
         folder = f"attempts/{key}/1"
         record = state["accepted"][key]
         receipt = json.loads(z.read(folder+"/receipt.json"))
         require(record["path"] == receipt["attempt"] == folder and
                 receipt["result"] == "accepted" and receipt["plan"] == stamp and
                 receipt["hashes"] == record["hashes"], "Wrong receipt "+key)
-    verified(z,folder+"/out/",record["hashes"],"result.json")
+        if key == "verify":
+            audit = json.loads(verified(z,folder+"/out/",record["hashes"],"result.json"))
+    require(audit["plan"] == stamp and audit["stage"] == "verify" and
+            set(audit["result"]) == {"baseline","follow"}, "Paired physics receipt")
+    return stamp,audit["result"]
+
+
+def take(z,stage,stamp,score):
     prefix,hashes = source(z,stage)
-    if run == EARLY:
-        require(stamp == PLAN_SHA and hashes["state.npz"] == BASELINE_STATE, "Wrong C reference")
     cfg = json.loads(verified(z,prefix,hashes,"config.json"))
     job = cfg["job"]
     require(job["variant"] == "C" and job["seeds"] == [182507980] and
@@ -58,8 +63,11 @@ def take(z,run,stage):
             and job["camera"] == "camera_front" and abs(cfg["dt"]-1/h.FPS) < 1.e-7, "Policy or clock")
     rows = verified(z,prefix,hashes,"trace.jsonl").splitlines()
     require([json.loads(row)["q"] for row in rows] == list(range(job["packets"])), "Packet clock")
-    if run == EARLY:
-        require(json.loads(rows[7])["meta"]["recheck"]["color"] == 0, "Original C recheck")
+    meta = json.loads(rows[7])["meta"]
+    if stage == "baseline":
+        require(meta.get("recheck",{}).get("color") == 0 and "tracking" not in meta, "Original C recheck")
+    else:
+        require(meta.get("tracking",{}).get("step") == 35, "New C tracking")
     event = json.loads(verified(z,prefix,hashes,"shift.json"))
     require(all(event[k] == v for k,v in EVENT.items()),"Wrong shift")
     with np.load(BytesIO(verified(z,prefix,hashes,"state.npz")),allow_pickle=False) as data:
@@ -72,20 +80,26 @@ def take(z,run,stage):
     jump = (block[STEP-1,:3]-block[STEP-2,:3])*1000
     require(np.isfinite(jump).all(), "Invalid displacement")
     within = bool(np.allclose(jump,np.array(EVENT["delta_m"])*1000,rtol=0,atol=.2))
-    info = dict(run_id=run,stage=stage,plan_sha256=stamp,state_sha256=hashes["state.npz"],
+    recorded = score["disturbance"]
+    require(np.allclose(recorded["jump_mm"],jump,atol=1.e-5,rtol=0.) and
+            np.allclose(recorded["command_mm"],command[:3]*1000,atol=1.e-5,rtol=0.) and
+            recorded["post_step_within_tolerance"] is within and recorded["post_step_tolerance_mm"] == .2,
+            "Recorded disturbance "+stage)
+    info = dict(run_id=RUN,stage=stage,plan_sha256=stamp,state_sha256=hashes["state.npz"],
                 trace_sha256=hashes["trace.jsonl"],command_mm=(command[:3]*1000).tolist(),
                 jump_mm=jump.tolist(),post_step_within_tolerance=within,post_step_tolerance_mm=.2)
     return info,overlay.track(arm,block),cfg["objects"],obj[19],arm[19]
 
 
-def metadata(old,new):
-    a,b = take(old,EARLY,"c"),take(new,RUN,"follow")
+def metadata(z):
+    stamp,scores = manifest(z)
+    a,b = (take(z,stage,stamp,scores[stage]) for stage in ("baseline","follow"))
     require(a[2] == b[2] and np.array_equal(a[3],b[3]) and np.array_equal(a[4],b[4]), "Initial states")
     aa,bb = (f'{item[0]["jump_mm"][1]:.2f}' for item in (a,b))
     label = f"第 {STEP} 帧移位 · 指令 {EVENT['delta_m'][1]*1000:g} mm · 步末 "
     label += (aa if aa==bb else f"原 {aa} / 新 {bb}")+" mm"
     meta = dict(run_id=RUN,seed=182507980,step=STEP,event_pts_s=(STEP-1)/h.FPS,caption=label,
-                titles=list(TITLES),notes=list(NOTES),plan_sha256=b[0]["plan_sha256"],
+                titles=list(TITLES),notes=list(NOTES),plan_sha256=stamp,
                 measurements=dict(C=a[0],new=b[0]))
     return meta,[a[1],b[1]]
 
@@ -111,24 +125,24 @@ def player(label,tracks):
     return page
 
 
-def pair_frames(archives):
-    return zip(frames(archives[0],"c"),frames(archives[1],"follow"),strict=True)
+def pair_frames(z):
+    return zip(frames(z,"baseline"),frames(z,"follow"),strict=True)
 
 
-def compose(archives,*,strip):
+def compose(z,*,strip):
     width,height = canvas_size()
     screen = np.empty((height,width,3),np.uint8)
     screen[:] = (44,28,16)
     screen[:TOP] = video.header()
     small,bold = font(31),font(33,True)
-    for t,(a,b) in enumerate(pair_frames(archives),1):
+    for t,(a,b) in enumerate(pair_frames(z),1):
         screen[TOP:-BOTTOM,:h.SIZE[0]] = a
         screen[TOP:-BOTTOM,h.SIZE[0]+GAP:] = b
         screen[-BOTTOM:] = strip(t,small,bold)
         yield screen,a,b
 
 
-def verify(archives,paths,strip,out):
+def verify(z,paths,strip,out):
     """Decode all streams. Check both halves, both standalone films and frame timestamps."""
     views = [decoded(p,canvas_size() if i==0 else h.SIZE) for i,p in enumerate(paths)]
     errors = {k:[] for k in ("left","right","C","new")}
@@ -137,7 +151,7 @@ def verify(archives,paths,strip,out):
     samples = {"compare":[],"C":[],"new":[]}
     w = h.SIZE[0]
     heading = video.header().copy()
-    for t,((a,b),screen,c,d) in enumerate(zip(pair_frames(archives),*views,strict=True),1):
+    for t,((a,b),screen,c,d) in enumerate(zip(pair_frames(z),*views,strict=True),1):
         for key,src,img in (("left",a,screen[TOP:-BOTTOM,:w]),("right",b,screen[TOP:-BOTTOM,w+GAP:]),
                             ("C",a,c),("new",b,d)):
             err = h.mae(src,img)
@@ -175,8 +189,8 @@ def export(base):
     cv2.setNumThreads(1)
     paths = [base/name for name in (PAIR,*CLIPS.values())]
     receipt = base/QA
-    with ZipFile(base/BASELINE) as old, ZipFile(base/ARCHIVE) as new, TemporaryDirectory(dir=base) as temp:
-        meta,tracks = metadata(old,new)
+    with ZipFile(base/ARCHIVE) as z, TemporaryDirectory(dir=base) as temp:
+        meta,tracks = metadata(z)
         page = player(meta["caption"],tracks)
         strip = partial(footer,label=meta["caption"])
         count = sum(p.exists() for p in paths)
@@ -184,8 +198,8 @@ def export(base):
         candidates = paths if count else [Path(temp)/p.name for p in paths]
         with patch.multiple(video,TITLES=TITLES,NOTES=NOTES,compose=partial(compose,strip=strip)):
             if not count:
-                video.encode((old,new),candidates)
-            evidence = verify((old,new),candidates,strip,base/RUN)
+                video.encode(z,candidates)
+            evidence = verify(z,candidates,strip,base/RUN)
         result = dict(meta,**evidence,player_sha256=sha256(page.encode()).hexdigest())
         if receipt.exists():
             require(json.loads(receipt.read_bytes())==result,"Movie receipt mismatch")

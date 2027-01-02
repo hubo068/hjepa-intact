@@ -95,32 +95,48 @@ class FollowReview(unittest.TestCase):
                 lines = [json.loads(t) for t in (folder/"results.jsonl").read_text().splitlines()]
                 self.assertEqual([row["score"] for row in lines],expected)
                 self.assertEqual([row["id"] for row in lines],[f"{self.r.SEED}_{v}" for v in self.r.LABELS])
-            self.assertEqual(check.call_args_list[-1].args[-1]["progress"]["expected_total"],len(self.r.STAGES))
+            self.assertEqual(check.call_args_list[-1].args[-1]["progress"]["expected_total"],6)
+            self.assertEqual(len(self.r.LABELS),2)
+
+    def manifest(self,z,baseline_seconds=200,stages=None):
+        r = self.r
+        stages = stages or r.STAGES
+        tasks = [dict(id=k,outputs=["result.json"],attempts=1,
+                      cost=dict(episodes=1,gpu_seconds=300) if k in r.LABELS else dict(cpu=1))
+                 for k in stages]
+        plan = dict(plan=dict(run_id=r.KEY,tasks=tasks,budget=dict(cpu=4,episodes=2,gpu_seconds=600)))
+        raw = json.dumps(plan).encode()
+        z.writestr("plan.json",raw)
+        stamp = r.digest(raw)
+        events = json.dumps([dict(run_id=r.KEY,version=stamp,state="done",completed=len(tasks))]).encode()
+        z.writestr("events.json",events)
+        state = dict(run_id=r.KEY,plan_sha256=stamp,status="done",owner=None,active=None,remaining={},
+                     attempts=[],accepted={},events_sha256=r.digest(events))
+        for k in stages:
+            p = f"attempts/{k}/1"
+            result = dict(episodes=1,gpu_seconds=baseline_seconds if k=="baseline" else 200,
+                          frames=590,training=False,updates=0)
+            value = json.dumps(dict(plan=stamp,stage=k,result=result)).encode()
+            z.writestr(p+"/out/result.json",value)
+            hashes = {"result.json":r.digest(value)}
+            item = dict(plan=stamp,attempt=p,result="accepted",hashes=hashes)
+            z.writestr(p+"/receipt.json",json.dumps(item))
+            state["attempts"].append(dict(item,path=p,task=k))
+            state["accepted"][k] = dict(path=p,hashes=hashes)
+        z.writestr("state.json",json.dumps(state))
 
     def test_manifest_and_output_hashes(self):
         r = self.r
         with ZipFile(BytesIO(),"w") as z:
-            tasks = [dict(id=k,outputs=["result.json"],attempts=1) for k in r.STAGES]
-            plan = dict(plan=dict(run_id=r.KEY,tasks=tasks,budget=dict(episodes=1,gpu_seconds=300)))
-            raw = json.dumps(plan).encode()
-            z.writestr("plan.json",raw)
-            stamp = r.digest(raw)
-            events = json.dumps([dict(run_id=r.KEY,version=stamp,state="done",completed=len(tasks))]).encode()
-            z.writestr("events.json",events)
-            state = dict(run_id=r.KEY,plan_sha256=stamp,status="done",owner=None,active=None,remaining={},
-                         attempts=[],accepted={},events_sha256=r.digest(events))
-            for k in r.STAGES:
-                p = f"attempts/{k}/1"
-                value = json.dumps(dict(plan=stamp,stage=k,result=dict(episodes=1,gpu_seconds=200,
-                                                                     frames=590,training=False))).encode()
-                z.writestr(p+"/out/result.json",value)
-                hashes = {"result.json":r.digest(value)}
-                item = dict(plan=stamp,attempt=p,result="accepted",hashes=hashes)
-                z.writestr(p+"/receipt.json",json.dumps(item))
-                state["attempts"].append(dict(item,path=p,task=k))
-                state["accepted"][k] = dict(path=p,hashes=hashes)
-            z.writestr("state.json",json.dumps(state))
-            self.assertEqual(tuple(r.records(z)[1]),r.STAGES)
+            self.manifest(z)
+            self.assertEqual(tuple(r.records(z)[1]),("unit","pilot","fit","baseline","follow","verify"))
             z.writestr("extra.txt",b"x")
             with self.assertRaises(AssertionError):
                 r.records(z)
+
+    def test_requires_fresh_baseline_and_both_time_limits(self):
+        for kwargs in (dict(baseline_seconds=301),dict(stages=("unit","pilot","fit","follow","verify"))):
+            with ZipFile(BytesIO(),"w") as z:
+                self.manifest(z,**kwargs)
+                with self.assertRaises(AssertionError):
+                    self.r.records(z)

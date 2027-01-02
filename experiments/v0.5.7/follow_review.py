@@ -27,13 +27,13 @@ import shift50_review as late
 
 
 KEY = "v057_follow"
-OLD_SHA = "3855a5346f2db5455ebb0c33bc27bb9468994e2032f72519b3fce7f92f392c9d"
-STAGES = ("unit","pilot","fit","follow","verify")
+PLAN_SHA = "50402efd9e58b82ba894f4b1ca1a877d2b0728e2b1cde9ed80d7a0ddc2d7328b"
 LABELS = ("baseline","follow")
+STAGES = ("unit","pilot","fit",*LABELS,"verify")
 
 
 def records(z):
-    """The old pair contains two takes, this run only the new C take."""
+    """Both recordings must have separate first-attempt receipts in this run."""
     frozen = json.loads(z.read("plan.json"))
     state = json.loads(z.read("state.json"))
     plan, stamp = frozen["plan"], digest(z.read("plan.json"))
@@ -42,6 +42,7 @@ def records(z):
     assert state["owner"] is None and state["active"] is None and not any(state["remaining"].values())
     assert tuple(t["id"] for t in plan["tasks"]) == tuple(r["task"] for r in state["attempts"]) == STAGES
     assert set(state["accepted"]) == set(STAGES)
+    assert plan["budget"] == dict(cpu=4,episodes=2,gpu_seconds=600)
     events = json.loads(z.read("events.json"))
     assert all(e["run_id"] == KEY and e["version"] == stamp for e in events)
     assert events[-1]["state"] == "done" and events[-1]["completed"] == len(STAGES)
@@ -57,7 +58,7 @@ def records(z):
         assert receipt["hashes"] == r["hashes"] == item["hashes"]
         assert set(t["outputs"]) == set(item["hashes"])
         for name,sha in item["hashes"].items():
-            if k == "follow" and name == "hl_sim.log":
+            if k in LABELS and name == "hl_sim.log":
                 continue
             key = path+"/out/"+name
             inventory.add(key)
@@ -65,10 +66,13 @@ def records(z):
         data = json.loads(z.read(path+"/out/result.json"))
         assert data["plan"] == stamp and data["stage"] == k
         results[k] = data["result"]
+        if k in LABELS:
+            assert t["cost"] == dict(episodes=1,gpu_seconds=300)
+            assert results[k]["episodes"] == 1 and results[k]["frames"] == TOTAL
+            assert 0 < results[k]["gpu_seconds"] <= t["cost"]["gpu_seconds"]
     assert len(z.namelist()) == len(inventory) and set(z.namelist()) == inventory
-    assert results["follow"]["frames"] == TOTAL and not results["fit"]["training"]
-    assert plan["budget"]["episodes"] == results["follow"]["episodes"] == 1
-    assert 0 < results["follow"]["gpu_seconds"] <= plan["budget"]["gpu_seconds"]
+    assert not results["fit"]["training"] and results["fit"]["updates"] == 0
+    assert sum(results[v]["gpu_seconds"] for v in LABELS) <= plan["budget"]["gpu_seconds"]
     return frozen,results
 
 
@@ -173,6 +177,7 @@ def held_spans(arm,red):
 
 
 def inspect(z,stage,folder,score,old=None):
+    assert stage in LABELS and (old is None) == (stage == "baseline")
     prefix = f"attempts/{stage}/1/out/"
     folder.mkdir(exist_ok=True,parents=True)
     for name in ("config.json","state.npz","tx62.npz","trace.jsonl","shift.json"):
@@ -180,6 +185,9 @@ def inspect(z,stage,folder,score,old=None):
     assert sorted(k for k in z.namelist() if k.startswith(prefix+"front/")) == [
         prefix+frame_name(i) for i in range(1,TOTAL+1)]
     rows = [json.loads(row) for row in z.read(prefix+"trace.jsonl").splitlines()]
+    if stage == "baseline":
+        assert not any("tracking" in row["meta"] for row in rows)
+        assert rows[7]["meta"]["recheck"]["color"] == 0
     with patch.object(h,"N",1),runtime_projection():
         cfg,arrays,err = h._panel(folder,[SEED],TOTAL)
         targets,dispatches,_ = h._trace(folder,arrays,cfg["start"])
@@ -248,45 +256,40 @@ def review(base=BASE):
     cv2.setNumThreads(1)
     out = base/KEY
     out.mkdir(exist_ok=True)
-    old = base/late.video.ARCHIVE
-    assert digest(old.read_bytes()) == OLD_SHA
-    with ZipFile(old) as previous,ZipFile(base/(KEY+".zip")) as z:
-        assert digest(previous.read("plan.json")) == late.PLAN_SHA
-        pre = json.loads(previous.read("plan.json"))
-        old_records = late.records(previous,pre,json.loads(previous.read("state.json")))
+    with ZipFile(base/(KEY+".zip")) as z:
+        assert digest(z.read("plan.json")) == PLAN_SHA
         frozen,stages = records(z)
         campaign = frozen["plan"]["campaign"]
         files = frozen["files"]
         schedule = dict(event=EVENT,policy="TrackingRule",baseline=late.PLAN_SHA,job=JOB)
         assert json.loads(z.read("attempts/fit/1/out/schedule.json")) == campaign["schedule"] == schedule
         assert json.loads(z.read("attempts/fit/1/out/job.json")) == JOB
-        budget = frozen["plan"]["budget"]
-        take = next(t for t in frozen["plan"]["tasks"] if t["id"] == "follow")
-        assert budget["cpu"] == 4 and take["cost"] == dict(episodes=1,gpu_seconds=budget["gpu_seconds"])
+        assert files["runs/research/"+late.KEY+"/plan.json"] == late.PLAN_SHA
         assert not campaign["blind_access"] and not campaign["training"] and campaign["retries"] == 0
         assert campaign["previous_episodes"] == 76
-        elapsed = pre["plan"]["campaign"]["previous_gpu_seconds"]
-        elapsed += sum(old_records[v]["gpu_seconds"] for v in ("c","r12"))
-        assert elapsed == campaign["previous_gpu_seconds"] and elapsed <= 3600.
-        assert all(files[k] == sha for k,sha in pre["files"].items())
+        elapsed = campaign["previous_gpu_seconds"]
+        assert 0 < elapsed <= 3600.
         for name,sha in files.items():
-            if name.startswith("runs/research/"+late.KEY+"/"):
-                assert digest(previous.read(name.split("/",3)[-1])) == sha,name
-            if name.startswith(("src/follow_","src/test_follow_")):
+            if name.startswith(("src/follow_","src/test_follow_","src/shift","src/test_shift")):
                 local = "hl_c.py" if name == "src/follow_policy.py" else Path(name).name
                 assert digest((CODE/local).read_bytes()) == sha,name
         policy = (CODE/"hl_c.py").read_bytes()
         assert files["src/follow_policy.py"] == stages["fit"]["policy"] == digest(policy)
-        assert files["src/hl_c.py"] == digest(policy.partition(b"\n\nclass TrackingRule(")[0])
+        assert files["src/hl_c.py"] == digest(policy.partition(b"\n\nclass TrackingRule(")[0]) == (
+            "0389f275a0171df70d6856e1592bb580f68e9fb0c2637765d5331189ba705c13")
         scores = stages["verify"]
-        summary = dict(run_id=KEY,plan_sha256=digest(z.read("plan.json")),baseline_plan=late.PLAN_SHA,
-                       baseline_zip=OLD_SHA,episodes=1,gpu_seconds=stages["follow"]["gpu_seconds"],
+        assert set(scores) == set(LABELS)
+        used = sum(stages[v]["gpu_seconds"] for v in LABELS)
+        summary = dict(run_id=KEY,plan_sha256=digest(z.read("plan.json")),configuration_plan=late.PLAN_SHA,
+                       episodes=2,gpu_seconds=used,remaining_gpu_seconds=600-used,
                        previous_gpu_seconds=elapsed,previous_episodes=76,
                        additional_budget=frozen["plan"]["budget"])
-        summary["baseline"],a,recording,names = inspect(previous,"c",out/"baseline",scores["baseline"])
+        summary["baseline"],a,recording,names = inspect(z,"baseline",out/"baseline",scores["baseline"])
         summary["follow"],b,_,other = inspect(z,"follow",out/"follow",scores["follow"],recording)
         assert names == other
-        assert scores["baseline"]["physical"]["event"] == old_records["verify"]["C"]["physical"]["event"]
+        for v in LABELS:
+            summary[v]["seconds"] = stages[v]["gpu_seconds"]
+            summary[v]["source"] = f"attempts/{v}/1/out/"
         summary["initial"] = prior.start_delta(a,b)
         summary["initial"]["direction"] = "follow minus baseline"
         assert summary["initial"]["all_objects_equal"] and summary["initial"]["full_arm_equal"]
