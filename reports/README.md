@@ -25,6 +25,7 @@
 | V0.5.7 | [三色积木的纯规则迭代与留出对照](v0.5.7/V057.md) | [逐局对照，取回结果后可用](../results/v057/index.html) · [实验代码](../experiments/v0.5.7/) |
 | V0.5.7 演示 | [最终版 C 的单局逐帧录像与核验](v0.5.7/V057_movie.md) | [本地播放器，取回录像后可用](../results/v057/play_full.html) · [录制入口](../experiments/v0.5.7/hl_record.py) |
 | V0.5.7 同步对照 | [同一布局下的 C 与 R12 抓放过程](v0.5.7/V057_compare.md) | [本地同步播放器，取回录像后可用](../results/v057/play_compare.html) · [网络录制入口](../experiments/v0.5.7/net_record.py) |
+| V0.5.7 红块移位 | [伸手时将红块横移 3 厘米](v0.5.7/V057_shift.md) | [本地同步慢放，取回录像后可用](../results/v057/play_shift.html) · [扰动入口](../experiments/v0.5.7/shift_record.py) |
 | V0.5.6 补充（七） | [实测反馈、参考轨迹与 INTACT 正逆动力学](v0.5.6/V056_feedback.md) | [16 组闭环配对](v0.5.6/V056_feedback_paired.svg) · [动力学训练](../experiments/v0.5.6/dyn116.py) · [分支复核](../experiments/v0.5.6/branch120.py) |
 | V0.5.6 补充（七） | [手位反馈与跨包误差预实验](v0.5.6/V056_feedback_preflight.md) | [CPU 回放与核验](../experiments/v0.5.6/response119.py) · [正式对照协议](../experiments/v0.5.6/protocol116.py) |
 | V0.5.6 补充（六） | [物体相对动作、残差与双手间距](v0.5.6/V056_relative.md) | [成功与近距对照图](v0.5.6/V056_relative_paired.svg) · [实验代码](../experiments/v0.5.6/) |

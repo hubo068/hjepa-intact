@@ -34,6 +34,7 @@
 | V0.5.7 | [无网络三色积木策略与独立评分](v0.5.7/) | `hl_trial.py`、`hl_policy.py`、`hl_b.py`、`hl_c.py`、`hl_score.py`、`hl_review.py`、`hl_view.py` | [留出对照](../reports/v0.5.7/V057.md) |
 | V0.5.7 演示 | [单局逐帧录制](v0.5.7/hl_record.py) | `hl_record_trial.py`、`hl_movie.py`、`hl_movie_review.py` | [录像与复核](../reports/v0.5.7/V057_movie.md) |
 | V0.5.7 同步对照 | [R12 单局逐帧录制](v0.5.7/net_record.py) | `net_record_trial.py`、`hl_compare_video.py`、`net_movie_review.py` | [C 与 R12 的同步录像与复核](../reports/v0.5.7/V057_compare.md) |
+| V0.5.7 红块移位 | [仿真环境注入一次横移](v0.5.7/shift_record.py) | `shift_trial.py`、`shift_audit.py`、`shift_video.py`、`shift_review.py` | [抓取过程与扰动复核](../reports/v0.5.7/V057_shift.md) |
 | V0.5.6 补充（七） | [反馈、技能与正逆动力学](v0.5.6/) | `dyn116.py`、`spatial116.py`、`live117.py`、`branch120.py`、`review120.py`、`publish118.py` | [840 局正式报告](../reports/v0.5.6/V056_feedback.md) |
 | V0.5.6 补充（七） | [手位反馈与跨包误差](v0.5.6/) | `response119.py`、`protocol116.py`、`fit116.py`、`trial117.py`、`stats118.py`、`review118.py` | [预实验](../reports/v0.5.6/V056_feedback_preflight.md) |
 | V0.5.6 补充（六） | [目标相对运动与双手间距](v0.5.6/) | `protocol112.py`、`policy112.py`、`fit112.py`、`trial113.py`、`stats114.py`、`shadow115.py`、`review114.py` | [报告](../reports/v0.5.6/V056_relative.md) |
